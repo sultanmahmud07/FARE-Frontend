@@ -1,0 +1,126 @@
+
+"use client"
+import Image from "next/image";
+import defaultImage from "@@/assets/default-img/default-img.png"
+import f1 from "@@/assets/single-hotel/room-img/aminities/1.png"
+import f2 from "@@/assets/single-hotel/room-img/aminities/2.png"
+import f3 from "@@/assets/single-hotel/room-img/aminities/3.png"
+import f4 from "@@/assets/single-hotel/room-img/aminities/4.png"
+import f5 from "@@/assets/single-hotel/room-img/aminities/5.png"
+import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
+import { useContext, useState } from "react";
+import { AuthContext } from "@/Context/AuthProvider";
+import { useRouter, useSearchParams } from "next/navigation";
+
+const SelectedRoomCard = ({ room }) => {
+    const router = useRouter()
+    const searchParams = useSearchParams()
+    const total_rooms = searchParams.get('total_rooms');
+    const [totalRoomAccess, setTotalRoomAccess] = useState(total_rooms)
+    const {selectedRoom, setSelectedRoom} = useContext(AuthContext)
+
+
+
+    const handleSelectRoom = () => {
+        setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
+    };
+
+    const handleRemoveRoom = () => {
+        setSelectedRoom((prevSelectedRooms) =>
+            prevSelectedRooms.filter((selectedRoom) => selectedRoom._id !== room._id)
+        );
+    };
+
+
+
+    const { _id, roomId, title, food_package, hotel_id, adult, availability, child, roomPrice, roomFacilities, images } = room;
+    const aminities = [
+        {
+            title: "400 sq. ft.",
+            icon: f1
+        },
+        {
+            title: "Free Wifi",
+            icon: f2
+        },
+        {
+            title: "Free Breakfast",
+            icon: f3
+        },
+        {
+            title: "Free Parking",
+            icon: f4
+        },
+        {
+            title: "Sleeps 3",
+            icon: f5
+        },
+        {
+            title: "1 King Bed",
+            icon: f6
+        },
+    ]
+
+    return (
+        <div className="bg-white  shadow-md w-full rounded">
+            <div className="h-44 md:h-40 lg:min-h-64 ">
+                {
+                    images[0]?.imageUrl ?
+                        <Image
+                            src={images[0]?.imageUrl}
+                            alt="logo"
+                            width={400}
+                            height={400}
+                            className="w-full h-full md:rounded-t-md"
+                        />
+                        :
+                        <Image
+                            src={defaultImage}
+                            alt="logo"
+                            width={400}
+                            height={400}
+                            className="w-full h-full md:rounded-t-md"
+                        />
+
+                }
+            </div>
+
+            <div className="p-3 md:p-4">
+                <h3 className="md:text-xl">{title}</h3>
+                <div className="room_aminities grid grid-cols-2 gap-2 md:gap-y-3 py-2 md:mt-2">
+                    {
+                        aminities.map((item, i) => {
+                            return (
+                                <div key={i} className="flex items-center gap-2 md:gap-3">
+                                    <Image
+                                        src={item.icon}
+                                        alt="logo"
+                                        width={100}
+                                        height={100}
+                                        className="w-3 md:w-4"
+                                    />
+                                    <span className="text-xs font-semibold">{item.title}.</span>
+                                </div>
+                            )
+                        })
+                    }
+                    <p className="text-primary text-xs cursor-pointer font-semibold "><span>SEE MORE</span></p>
+                </div>
+                <div className="policy my-2">
+                    <p className="font-semibold text-black">Cancellation Policy</p>
+                </div>
+                <div className="border-t-2 mt-2 pt-1">
+                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">55% OFF </span>
+                    <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
+                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {Number(roomPrice) + 1400}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
+                        <button disabled={totalRoomAccess == selectedRoom.length}  onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default SelectedRoomCard

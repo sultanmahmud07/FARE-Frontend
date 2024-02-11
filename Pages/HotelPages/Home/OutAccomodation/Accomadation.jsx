@@ -1,0 +1,71 @@
+import Rating from '@/Pages/Shared/Rating/Rating';
+import Image from 'next/image';
+import { IoLocationSharp } from "react-icons/io5";
+import defaultImage from "@@/assets/default-img/default-img.png"
+import f1 from "@@/assets/home-img/our-accomodation/facilities/1.png"
+import f2 from "@@/assets/home-img/our-accomodation/facilities/2.png"
+import f3 from "@@/assets/home-img/our-accomodation/facilities/3.png"
+import f4 from "@@/assets/home-img/our-accomodation/facilities/4.png"
+import f5 from "@@/assets/home-img/our-accomodation/facilities/5.png"
+import f6 from "@@/assets/home-img/our-accomodation/facilities/6.png"
+
+const Accomadation = ({ data }) => {
+    // console.log("Top Hotels:", data)
+    const { images, id, description, name, rating, address, price, logo } = data;
+    const facilities = [f1, f2, f3, f4, f5, f6]
+    return (
+        <div className='p-1 rounded-md bg-white'>
+            <div className="img relative lg:h-60">
+                <div className="absolute top-2 right-2 bg-white flex items-center gap-2 rounded-2xl px-2 font-semibold text-sm">
+                    <Rating rating={rating}></Rating> <span>({rating})</span>
+                </div>
+                {
+                    images[0]?.imageUrl ?
+                        <Image
+                            src={images[0]?.imageUrl}
+                            alt="logo"
+                            width={300}
+                            height={100}
+                            className="w-full h-full md:rounded-t-md"
+                        />
+                        :
+                        <Image
+                            src={defaultImage}
+                            alt="logo"
+                            width={300}
+                            height={200}
+                            className="w-full h-full md:rounded-t-md"
+                        />
+
+                }
+            </div>
+            <div className="facilities bg-[#EAFBFB] flex items-center justify-between gap-2  p-2 ">
+                {
+                    facilities.map((facility, i) => {
+                        return (
+                            <div key={i} className="">
+                                <Image
+                                    src={facility}
+                                    alt="logo"
+                                    width={50}
+                                    className="w-6  rounded-t-md"
+                                />
+                            </div>
+                        )
+                    })
+                }
+            </div>
+            <div className="containt p-2">
+                <h3 className='text-[#204F5E] text-xl md:py-2 uppercase '>{name}</h3>
+                <p className='text-sm text-[#5A8695]'>{description.slice(0, 70)}</p>
+                <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2 md:mt-3'><span className='text-base'><IoLocationSharp /></span><span>{address}</span></p>
+            </div>
+            <div className="bottom flex justify-between items-center border-t-2 p-2 text-[#204F5E] text-xl  font-semibold">
+                <p> BDT {price}<span className='text-sm font-normal'>/per night</span></p>
+                <button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button>
+            </div>
+        </div>
+    )
+}
+
+export default Accomadation

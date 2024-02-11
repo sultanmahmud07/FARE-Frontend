@@ -1,0 +1,293 @@
+"use client"
+
+import Image from "next/image";
+import Link from "next/link";
+import { BsExclamationCircle } from "react-icons/bs";
+import { useEffect, useState } from "react";
+import FormDataHandle from "./FormDataHandle/FormDataHandle";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { BASEURL } from "@/Constant";
+import defaultImage from "@@/assets/default-img/default-img.png"
+import axios from 'axios';
+
+import Cookies from 'js-cookie';
+
+const HotelCheckOut = () => {
+    const [token, setToken] = useState(Cookies.get('token'))
+    // console.log(token)
+    const router = useRouter()
+    const searchParams = useSearchParams()
+    const checkIn = searchParams.get('checkin');
+    const checkOut = searchParams.get('checkout');
+    const rooms = searchParams.get('rooms');
+    const adult = searchParams.get('adult');
+    const child = searchParams.get('child');
+    const pathname = usePathname();
+   
+    if(!token){
+        const queryParams = `checkin=${checkIn}&checkout=${checkOut}&rooms=${rooms}&adult=${adult}&child=${child}`;
+     const preRoute =  `/hotel/hotel-chekout?${queryParams}`
+     if (typeof window !== 'undefined') {
+     localStorage.setItem("pre_route", preRoute);
+     router.push("/login")
+     }
+    //  console.log(preRoute)
+    }
+    const [fromPrimaryData, setFromPrimaryData] = useState({
+        name: "",
+        number: "",
+    })
+    const [agreedToTerms, setAgreedToTerms] = useState(false);
+    const [userId, setUserId] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const userIdFromLocalStorage = localStorage.getItem('user_id');
+                return userIdFromLocalStorage
+            }
+        }
+    );
+    const [selectedRooms, setSelectedRoom] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const roomDataFromLocalStorage = localStorage.getItem('selected_rooms');
+                return roomDataFromLocalStorage
+                    && JSON.parse(roomDataFromLocalStorage)
+            }
+        }
+    );
+    const [userData, setUserData] = useState(null);
+    const [hotelData, setHotelData] = useState(null);
+    // Convert the date strings to Date objects
+    const startDateString = checkIn;
+    const endDateString = checkOut;
+    const startDate = new Date(startDateString);
+    const endDate = new Date(endDateString);
+    const timeDifference = endDate - startDate;
+    const daysDifference = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
+
+    // Convert the input date string to a Date object
+    const checkInDateObject = new Date(checkIn);
+    const checkOutDateObject = new Date(checkOut);
+    const options = {
+        weekday: 'short', // Short day name (e.g., Fri)
+        day: 'numeric',   // Numeric day of the month (e.g., 9)
+        month: 'short',   // Short month name (e.g., Jan)
+        year: 'numeric',  // Numeric year (e.g., 2024)
+    };
+    const formattedCheckIn = checkInDateObject.toLocaleDateString('en-US', options);
+    const formattedCheckOut = checkOutDateObject.toLocaleDateString('en-US', options);
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await axios.get(`${BASEURL}/user/${userId}`,
+                    {
+                        headers: {
+                            Accept: 'application/json',
+                            'Content-Type': 'application/json',
+                            Authorization: localStorage.getItem("token")
+                        }
+                    }
+                );
+                setUserData(response?.data?.data);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+        const fetchHotelData = async () => {
+            try {
+                const response = await axios.get(`${BASEURL}/user/hotel/${selectedRooms[0]?.hotel_id}`,
+                    {
+                        headers: {
+                            Accept: 'application/json',
+                            'Content-Type': 'application/json',
+                            Authorization: localStorage.getItem("token")
+                        }
+                    }
+                );
+                setHotelData(response?.data?.data);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        };
+
+        fetchData();
+        fetchHotelData();
+    }, [userId, selectedRooms]);
+    // Calculate the total price using reduce
+    const totalPrice = selectedRooms?.reduce((acc, room) => {
+        // Parse the roomPrice to a number and add it to the accumulator
+        return acc + parseFloat(room.roomPrice);
+    }, 0); // Initial accumulator value is 0
+
+    const roomIds = selectedRooms?.map(room => ({ room: room._id }));
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setAgreedToTerms(false)
+        const totalRoom = selectedRooms?.length
+        const bookingData = {
+            check_in_date: checkIn,
+            check_out_date: checkOut,
+            couponCode: "",
+            primaryContact: fromPrimaryData,
+            totalPrice: totalPrice,
+            hotel: hotelData?._id,
+            user: userData?._id,
+            total_room: totalRoom,
+            total_child: Number(child),
+            total_adult: Number(adult),
+            rooms: roomIds,
+            services: [
+                // {
+                //     service_id: "id"
+                // }
+            ],
+            request: [
+                "",
+            ]
+        }
+        try {
+            const response = await axios.post(`${BASEURL}/user/booking`, bookingData,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: localStorage.getItem("token")
+                    }
+                }
+            );
+            console.log(response?.data);
+            if (response?.data?.success) {
+                // console.log(response?.data?.message)
+              
+                window.alert(response?.data?.message)
+                // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}`;
+                router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.orderId}`)
+            }
+        } catch (error) {
+            setAgreedToTerms(true)
+            console.error('Error Booking data:', error?.response?.data);
+            if(error.response.data){
+                error.response.data.errorMessages.map(msg =>  window.alert(msg?.message))
+            }else{
+
+                window.alert(error.response.data.message)
+            }
+           
+        }
+
+
+
+
+        // console.log("first:", bookingData)
+
+    }
+    const handleSubmitCall = (e) => {
+        handleSubmit(e);
+    };
+    // console.log(roomIds)
+    return (
+        <div className="pt-8 md:pt-12">
+            <div className='main_container'>
+                <form onSubmit={handleSubmit} className="grid grid-cols-1 md:gap-16 gap-5 md:grid-cols-6 md:mb-20">
+                    <div className="left_details md:col-span-4">
+                        <div className="flex flex-col gap-5">
+                            <FormDataHandle
+                                adult={adult}
+                                child={child}
+                                checkIn={formattedCheckIn}
+                                checkOut={formattedCheckOut}
+                                userData={userData}
+                                fromPrimaryData={fromPrimaryData}
+                                setFromPrimaryData={setFromPrimaryData}
+                                selectedRooms={selectedRooms}
+                            ></FormDataHandle>
+                        </div>
+                    </div>
+                    <div className="right_side md:col-span-2">
+                        <div className="confirm-booking-right text-xs md:text-base bg-white shadow-md">
+                            <h2 className="text-center bg-primary p-2 uppercase font-semibold text-base text-white">booking summary</h2>
+                            <div className="img ">
+                                {
+                                    hotelData?.images[0]?.imageUrl ?
+                                        <Image
+                                            src={hotelData?.images[0]?.imageUrl}
+                                            alt="hotel-image-here"
+                                            width={300}
+                                            height={200}
+                                            className="w-full h-52"
+                                        />
+                                        :
+                                        <Image
+                                            src={defaultImage}
+                                            alt="hotel-image-here"
+                                            width={200}
+                                            placeholder="blur"
+                                            className="w-full"
+                                        />
+                                }
+
+                            </div>
+                            <div className="other_information p-3 md:p-4 flex flex-col gap-3">
+                                <div className="flex flex-col gap-2 text-xs md:text-sm font-semibold uppercase">
+                                    <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check in :</span> <span className="text-[#5A8695]">{formattedCheckIn}</span></p>
+                                    <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check out :</span> <span className="text-[#5A8695]">{formattedCheckOut}</span></p>
+                                    <p className="flex items-center justify-between text-[#1A1B1A]"><span>stay :</span> <span className="text-[#5A8695]"> {daysDifference} night</span></p>
+                                    <p className="flex items-center justify-end gap-2 text-xs font-normal capitalize md:my-2 text-[#5A8695]"><span>Non-refundable</span> <span className=""> <BsExclamationCircle /></span></p>
+                                </div>
+                                <div className="flex flex-col gap-2 text-xs md:text-sm font-semibold uppercase">
+                                    {
+                                        selectedRooms?.map((room, i) => {
+                                            return (
+                                                <p key={room?.id} className="flex items-center capitalize gap-2 text-[#1A1B1A]">
+                                                    <span>{room?.title}</span>
+                                                    {/* <span className="text-[#5A8695] text-xs"> ({room?.adult} Adults, {room?.child} child)</span> */}
+                                                </p>
+                                            )
+                                        })
+                                    }
+
+                                </div>
+                                <div className="pament_amount flex flex-col gap-2 my-4">
+                                    <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference} night</span> <span className="w-1/3">BDT {totalPrice}</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Amazing Offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
+                                    <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPrice}</span></h5>
+                                </div>
+                                <div className="flex">
+                                    <label className="label cursor-pointer items-center text-sm">
+                                        <input
+                                        checked={agreedToTerms}
+                                            type="checkbox"
+                                            className="checkbox border-2 w-5 h-5 me-3 text-blue-600"
+                                            onClick={() => setAgreedToTerms(!agreedToTerms)}
+                                        />
+
+                                        <span className="label-text ">I accept all  <Link
+                                            href='/terms-conditions' target='_blank' className='text-blue-700 ms-2'> conditions and agreements</Link> </span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div
+                                className={`font-bold uppercase p-3 w-full flex items-center justify-between ${agreedToTerms ? 'bg-secondary text-white cursor-pointer' : 'disabled cursor-wait bg-[#009db96e] ' // Add the 'disabled' class when agreedToTerms is false
+                                    }`}
+                                onClick={agreedToTerms ? handleSubmitCall : null} // Disable onClick when agreedToTerms is false
+                            >
+                                <input
+                                    type="submit"
+                                    className=" hidden"
+                                />
+                                <p className="text-white">pay now                                                                       </p>
+                                <p className="text-white">BDT {totalPrice}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    )
+}
+
+export default HotelCheckOut

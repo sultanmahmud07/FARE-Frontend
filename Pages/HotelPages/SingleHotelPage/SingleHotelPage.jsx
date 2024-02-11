@@ -1,0 +1,40 @@
+import AuthProvider from "@/Context/AuthProvider"
+import AboutProperty from "./AboutProperty/AboutProperty"
+import Alart from "./Alart/Alart"
+import HotelDetails from "./HotelDetails/HotelDetails"
+import HotelImages from "./HotelImages/HetelImages"
+import HotelManuBar from "./HotelManuBar/HotelManuBar"
+import ImportentInfo from "./ImportentInfo/ImportentInfo"
+import PropertyAccessibility from "./PropertyAccessibility/PropertyAccessibility"
+import PropertyAminities from "./PropertyAminities/PropertyAminities"
+import PropertyFAQ from "./PropertyFAQ/PropertyFAQ"
+import PropertyPolicy from "./PropertyPolicy/PropertyPolicy"
+import SelectHotelRooms from "./SelectHotelRooms/SelectHotelRooms"
+
+
+
+const SingleHotelPage = ({slag, singleHotelData, singleHotelRooms }) => {
+    // console.log("hotelRooms:", slag)
+
+    return (
+        <div id="singl_hotel_page" className="pt-7 md:pt-14">
+            <div className="main_container">
+                <HotelImages singleHotelData={singleHotelData}></HotelImages>
+                <HotelManuBar></HotelManuBar>
+                <HotelDetails singleHotelData={singleHotelData}></HotelDetails>
+                <Alart></Alart>
+                <AuthProvider>
+                    <SelectHotelRooms slag={slag} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
+                </AuthProvider>
+                <AboutProperty></AboutProperty>
+                <PropertyAminities></PropertyAminities>
+                <PropertyAccessibility></PropertyAccessibility>
+                <PropertyPolicy></PropertyPolicy>
+                <ImportentInfo></ImportentInfo>
+                <PropertyFAQ></PropertyFAQ>
+            </div>
+        </div>
+    )
+}
+
+export default SingleHotelPage

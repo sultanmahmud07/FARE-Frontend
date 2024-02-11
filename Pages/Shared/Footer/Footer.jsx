@@ -1,0 +1,136 @@
+import logo from "@@/assets/logo/logo.png";
+import shap from "@@/assets/footer-img/footer-fram.png";
+import m1 from "@@/assets/footer-img/peyment-mathod/1.png";
+import m2 from "@@/assets/footer-img/peyment-mathod/2.png";
+import m3 from "@@/assets/footer-img/peyment-mathod/3.png";
+import m4 from "@@/assets/footer-img/peyment-mathod/4.png";
+import m5 from "@@/assets/footer-img/peyment-mathod/5.png";
+import { FaLocationDot } from "react-icons/fa6";
+import { MdOutlineEmail } from "react-icons/md";
+import { FaSquareXTwitter } from "react-icons/fa6";
+import { FaFacebookF } from "react-icons/fa";
+import { FaLinkedinIn } from "react-icons/fa";
+import { FaYoutube } from "react-icons/fa6";
+import { MdOutlinePhonelinkRing } from "react-icons/md";
+import Image from 'next/image';
+import Link from 'next/link';
+
+const Footer = () => {
+    const paymentMathod = [
+        {
+            id: 1,
+            name: "",
+            mathod: m1,
+            link: "/"
+        },
+        {
+            id: 2,
+            name: "",
+            mathod: m2,
+            link: "/"
+        },
+        {
+            id: 3,
+            name: "",
+            mathod: m3,
+            link: "/"
+        },
+        {
+            id: 4,
+            name: "",
+            mathod: m4,
+            link: "/"
+        },
+        {
+            id: 5,
+            name: "",
+            mathod: m5,
+            link: "/"
+        },
+    ]
+    return (
+        <section id='footer' className=' text-sm mt-10  md:mt-20 relative mb-16 md:mb-0'>
+            <div className="shap relative top-[-2px] md:top-0 left-0 w-full">
+                <Image
+                    src={shap}
+                    alt="logo"
+                    width={800}
+                    className="w-full"
+                />
+            </div>
+            <div className="main_container">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-5 lg:gap-4 pt-12 text-[#FFFFFFE5] capitalize">
+                    <div className=" flex flex-col gap-3">
+                        <Image
+                            src={logo}
+                            alt="logo"
+                            width={200}
+                            className="w-28"
+                        />
+                        <div className="mt-4 flex flex-col gap-3 text-sm ">
+                            <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 9617 888 555</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span>info@fare.com.bd</span></p>
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-3 font-normal">
+                        <p className='text-white font-bold  mb-3'>COMPANY</p>
+                        <Link href="" target='blank'><span>About FARE</span></Link>
+                        <Link href="" target='blank'><span>Mission & vission</span></Link>
+                        <Link href="" target='blank'><span>Career & Opportunity</span></Link>
+                    </div>
+                    <div className="flex flex-col gap-2  font-normal">
+                        <p className='text-white font-bold  mb-3'>QUICK LINKS</p>
+                        <Link href="" target='blank'><span>Terms And Conditions</span></Link>
+                        <Link href="" target='blank'><span>Refund policy</span></Link>
+                        <Link href="" target='blank'><span>cancellation policy</span></Link>
+                        <Link href="" target='blank'><span>Privacy & Policy</span></Link>
+                        <Link href="" target='blank'><span>FAQS</span></Link>
+                    </div>
+                    <div className=" flex flex-col gap-3">
+                        <p className='text-white font-bold uppercase mb-2'>Stay in touch</p>
+                        <div className="w-full">
+                            <div className="join text-black">
+                                <input type="text" placeholder="Type your email" className="input input-sm lg:input-md input-bordered join-item" />
+                                <button className="btn btn-sm lg:btn-md  btn-primary join-item text-white">Subscribe</button>
+                            </div>
+                        </div>
+                        <p className="text-[#FFFFFFE5]">Enter your email address for promotions and news.</p>
+                    </div>
+                </div>
+                <div className="footer_border py-2 md:py-4 w-full text-[#939393] flex flex-col-reverse md:flex-row justify-between items-center gap-3 mt-4 ">
+                    <div className="">
+                        <div className="flex items-center justify-center md:justify-start gap-3">
+                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaFacebookF /></span>
+                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
+                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
+                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
+                        </div>
+                        <p className='text-xs md:text-sm text-center text-white mt-4'> © Copyright 2024 - United Saud Group. All Rights Reserved.</p>
+                    </div>
+                    <div className="">
+                        <div className="flex justify-center md:justify-end gap-2 md:gap-5">
+                            {
+                                paymentMathod.map((mathod, i) => {
+                                    return (
+                                        <div key={i} className="l">
+                                            <Image
+                                                src={mathod?.mathod}
+                                                alt="logo"
+                                                width={100}
+                                                className="w-12 md:w-16"
+                                            />
+                                        </div>
+                                    )
+                                })
+                            }
+                        </div>
+                        <p className='text-xs text-center md:text-sm md:text-end md:tracking-[3px] text-white  mt-4'>THIS PAYMENT METHOD IS ACCEPTED BY US</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+export default Footer

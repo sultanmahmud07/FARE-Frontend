@@ -1,0 +1,226 @@
+
+"use client"
+import React, { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { AiOutlineEye } from "react-icons/ai";
+import { AiOutlineEyeInvisible } from "react-icons/ai";
+import axios from "axios";
+import Link from "next/link";
+import { BASEURL } from "@/Constant";
+import Cookies from 'js-cookie';
+import { useRouter } from "next/navigation";
+
+const SignUp = () => {
+  const [preRoute, setPreRoute] = useState(
+    () => {
+        if (typeof window !== 'undefined') {
+            const userIdFromLocalStorage = localStorage.getItem('pre_route');
+            return userIdFromLocalStorage
+        }
+    }
+);
+  const [detailsButtonDisabled, setDetailsButtonDisabled] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const [pError, setPError] = useState("");
+  const router = useRouter()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const [msg, setMsg] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleSigiUp = async (data) => {
+    setDetailsButtonDisabled(true);
+    setIsLoading(true);
+    const registerData = {
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      password: data.password,
+    };
+    if (data.phone.length == 11) {
+      try {
+        const response = await axios.post(
+          `${BASEURL}/user/register`,
+          registerData,
+          {
+            withCredentials: true, // Include credentials in the request
+          }
+        );
+        console.log(response.data.data);
+        const id = response?.data?.data?.newUser?.id;
+        const name = response?.data?.data?.newUser?.name;
+        const token = response?.data?.data?.accessToken;
+
+        if (response?.data?.data?.accessToken) {
+          setMsg(null);
+          localStorage.setItem("user_id", id);
+          localStorage.setItem("user_name", name);
+          localStorage.setItem("token", token);
+          // Set a cookie
+          Cookies.set('token', token, { expires: 7 }); // expires in 7 days
+          if(preRoute){
+            router.push(preRoute);
+          }else{
+  
+            router.push("/dashboard");
+          }
+          localStorage.removeItem("pre_route");
+        }
+
+        return <div>Loading................</div>;
+      } catch (error) {
+        console.log(error.response.data)
+        setMsg(error?.response?.data?.message);
+        if (error.response.data) {
+          error.response.data.errorMessages.map(msg => window.alert(msg?.message))
+        } else {
+
+          window.alert(error.response.data.message)
+        }
+        setIsLoading(false);
+        setDetailsButtonDisabled(false);
+      }
+    } else {
+      setPError("The phone field minimum 11 digits");
+    }
+  };
+
+  return (
+    <div className="pt-20">
+      <div className="flex justify-center items-center">
+        <div className="card flex-shrink-0 w-full max-w-lg shadow-2xl bg-white text-gray-600">
+          <div className="card-body">
+            {isLoading ? (
+              <div className="loader-line new-absulet"></div>
+            ) : (
+              <div className="h-[3px]"></div>
+            )}
+            <div>
+              <h3 className="text-2xl font-bold text-gray-600 text-center">
+                Sign Up
+              </h3>
+            </div>
+
+            <form onSubmit={handleSubmit(handleSigiUp)}>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Name</span>
+                </label>
+                <input
+                  type="text"
+                  {...register("name", { required: true })}
+                  className="input input-bordered shadow input-sm"
+                />
+                {errors.name && (
+                  <span className="text-red-700">
+                    Please provited your name
+                  </span>
+                )}
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Email</span>
+                </label>
+                <input
+                  type="email"
+                  {...register("email", { required: true })}
+                  className="input input-bordered shadow input-sm"
+                />
+                {errors.email && (
+                  <span className="text-red-700">
+                    Please provited your email
+                  </span>
+                )}
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Phone</span>
+                </label>
+                <input
+                  type="tel"
+                  placeholder="+88 01********"
+                  {...register("phone", { required: true })}
+                  className="input input-bordered shadow input-sm"
+                />
+                {errors.phone && (
+                  <span className="text-red-700">
+                    Please provited your phone number
+                  </span>
+                )}
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text font-semibold">Password</span>
+                </label>
+                <div className="relative">
+                  <input
+                    className="input input-bordered shadow input-sm  w-full"
+                    type={showPassword ? "text" : "password"}
+                    {...register("password", { required: true })}
+                  />
+                  <button
+                    type="button"
+                    onClick={togglePasswordVisibility}
+                    className="focus:outline-none absolute right-4 top-2 "
+                  >
+                    {showPassword ? (
+                      <AiOutlineEyeInvisible />
+                    ) : (
+                      <AiOutlineEye />
+                    )}
+                  </button>
+                </div>
+                {errors.password && (
+                  <span className="text-red-700">
+                    {errors.password.message}
+                  </span>
+                )}
+                <label className="label">
+                  <span className="label-text font-semibold text-red-700">
+                    {error}
+                  </span>
+                </label>
+              </div>
+              <div className="form-control">
+                <label className="cursor-pointer label justify-start gap-2">
+                  <input type="checkbox" className="checkbox  checkbox-xs" />
+                  <span className="label-text">Remember me</span>
+                </label>
+              </div>
+              <span className="py-1 text-center text-red-400">{msg}</span>
+              <span className=" text-center text-red-700">{pError}</span>
+              <div className="form-control mt-6">
+                <input
+                  type="submit"
+                  className="btn border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white"
+                  value="SignUp"
+                disabled={detailsButtonDisabled} // Disable the button when loading
+                />
+              </div>
+            </form>
+            <div>
+              <div className="text-center p-1 text-sm">
+                <span>Already have an account?</span>{" "}
+                <span>
+                  <Link href="/login" className="text-[#346FB7] font-semibold">
+                    Sign In
+                  </Link>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SignUp;

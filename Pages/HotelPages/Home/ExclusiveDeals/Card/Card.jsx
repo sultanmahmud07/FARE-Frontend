@@ -1,0 +1,33 @@
+import './card.css';
+import Image from 'next/image';
+import Link from 'next/link';
+
+const Card = ({ deals }) => {
+    const { id, title, des, image } = deals
+    // console.log(deals);
+    return (
+        <div className="card-b  w-full relative rounded-xl">
+            <Image
+                src={image}
+                alt={title}
+                width={600}
+                height={600}
+                className="w-full h-[15rem] md:h-[20rem] lg:h-[23rem]"
+            />
+            <Link href={`details/${id}`}>
+                <div className="card-text-b  flex items-center justify-center flex-col w-full h-full text-white">
+                    <h2 className="card-title gap-8 text-base md:text-2xl font-bold shadow-md text-white uppercase md:my-2">{title}</h2>
+                    <p className='text-white text-sm hidden md:block'><span>{"A luxurious accomodation for two person in the banani diplomatic zone"}</span></p>
+                    <p className='text-white font-semibold mt-2'>50% off </p>
+                    <p className='text-white text-sm font-semibold my-2'>BDT 6594 / per night </p>
+                    <h5 className='text-white text-xs md:text-sm md:my-2'>HOTEL : AFTER HOURS RESIDENCE</h5>
+                    <div className="w-full mt-4 md:mt-8">
+                        <button className='btn btn-xs md:btn-sm bg-white text-black w-full '>BOOK ROOM</button>
+                    </div>
+                </div>
+            </Link>
+        </div>
+    );
+};
+
+export default Card;

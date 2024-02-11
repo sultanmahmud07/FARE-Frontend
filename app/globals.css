@@ -1,0 +1,516 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&family=Open+Sans:ital,wght@1,300&family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+html{
+  scroll-behavior: smooth !important;
+}
+body {
+ /* background-color: #F2F2F2; */
+ color: #204F5E;
+ position: relative;
+ margin: 0;
+ padding: 0;
+ color: #2E343E;
+ font-family: 'Oleo Script', system-ui;
+ font-family: 'Open Sans', sans-serif;
+ font-family: 'Outfit', sans-serif;
+}
+h1, h2, h3, h4, h5, h6{
+    font-family: 'Oleo Script', system-ui;
+    font-family: 'Open Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  color: #204F5E;
+}
+ h2{
+  font-size: 40px;
+}
+p{
+    color: #5A8695;
+}
+button.slick-arrow.slick-prev {
+    /* background-color: #09a9ff60 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0px 1px 6px -3px  black !important;
+    width: 34px;
+    height: 28px; */
+}
+button.slick-arrow.slick-prev {
+    background-color: #D5F1F1 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 26px;
+}
+button.slick-arrow.slick-next {
+    background-color: #D5F1F1 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 26px;
+}
+.blog_card{
+    width: 90%;
+}
+.testimonial_card{
+    width: 86% !important;
+    margin-left: 15px;
+}
+.testimonial_active{
+    border: 6px solid #23BCEC;
+}
+.testimonial_card{
+    transition: 0.6s;
+}
+.location_card{
+    width: 94% !important;
+    /* z-index: 10px; */
+}
+.location_card div{
+    margin-top: 0px !important;
+}
+.location_card div h3{
+    margin-top: 0px !important;
+}
+.location_card div p{
+    margin-top: 0px !important;
+}
+.slick-track{
+    
+}
+/* Apply green background to odd-numbered (1st, 3rd, 5th, ...) child elements */
+/* .slick-track :nth-child(odd) {
+    background-color: green;
+  } */
+  
+  /* Apply red background to even-numbered (2nd, 4th, 6th, ...) child elements */
+  .project_slider .slick-track :nth-child(even) {
+    /* background-color: red; */
+    margin-top: 50px;
+  }
+  /* Apply red background to even-numbered (2nd, 4th, 6th, ...) child elements */
+  .testimonial_slider .slick-track :nth-child(even) {
+    /* background-color: red; */
+    margin-top: 40px;
+  }
+/* .slick-slide {
+    width: 300px !important;
+    margin: 0px 20px !important;
+} */
+#check_box{
+    border: 2px solid white;
+}
+.check_box_border{
+    border-bottom: 1px solid #204F5E;
+}
+.nav_active{
+    color: white !important;
+    background-color: #009CB9 !important;
+}
+.input{
+  background-color: white;
+  border: none;
+}
+.input:focus{
+outline: none !important;
+}
+.textarea{
+  background-color: white;
+  border: none;
+}
+.textarea:focus{
+outline: none !important;
+}
+.main_container{
+  width: 81%;
+  margin: auto;
+}
+.side_title{
+    font-size: 36px;
+  }
+  .side_title::after{
+    contain: "sdsds";
+    height: 10px;
+    width: 30px;
+    background-color: #29B473;
+  }
+
+
+  /* BAnner section css ==================== */
+  #banner_section{
+    background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.17) 0%, rgba(0, 0, 0, 0.17) 100%), url(../public/assets/home-img/home-banner-bg.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 99vh;
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #services_show{
+    background-image:  url(../public/assets/home-img/our-services/service-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #our_accodation{
+    background-image:  url(../public/assets/home-img/our-accomodation/our-accodation-bg.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #banner_2{
+    background-image:  url(../public/assets/home-img/banner2/banner-2-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #about_us{
+    background-image:  url(../public/assets/home-img/about-us/about-us-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #our_purpose{
+    background-image:  url(../public/assets/home-img/our-purpose/our-purpose-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #blogs{
+    background-image:  url(../public/assets/home-img/blogs/blog-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* BAnner section css ==================== */
+  #footer{
+    background-image:  url(../public/assets/footer-img/footer-bg.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  #search_hotel{
+    background: linear-gradient(180deg, #E8F5F5 0%, #F3FDFD 100%);;
+  }
+  .footer_border{
+    border-top: 2px solid #23BCEC66;
+  }
+  /* BAnner section css ==================== */
+  #populer_location{
+    background-image:  linear-gradient(90deg, rgba(0, 0, 0, 0.00) 0.09%, #000 99.91%),  url(../public/assets/home-img/popular-places/location-bg.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    /* height: 99vh; */
+    transition: background-image 2s ease; 
+  }
+  /* #populer_location_overlay{
+    background-image:  url(../public/assets/home-img/popular-places/Frame.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 200px;
+    transition: background-image 2s ease; 
+  } */
+
+  .location_border{
+    border: 2px solid #23BCEC;
+  }
+  .filter_map iframe {
+    width: 100% !important;
+    height: 187px !important;
+    border-radius: 10px;
+}
+.border_hotel_card{
+  border-right: 1px solid #EFEFEF;
+}
+.profile_border{
+  border: 2px solid #23BCEC;
+}
+
+
+/* ----------------Payment section css start-------------------- */
+
+.new-payment {
+  background-color: white;
+  color: black;
+  /*width: 500px;*/
+  display: flex;
+  flex-direction: column;
+  justify-items: center;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 30px rgb(50 50 75 / 10%) !important;
+}
+
+.payment-table {
+  width: 100%;
+}
+
+.button-hober {
+  height: 100%;
+  transition: 0.2s;
+  padding: 8px;
+  /*border-bottom: 3px solid lawngreen;*/
+}
+
+.button-hober:hover {
+  border-bottom: 3px solid green;
+}
+
+.payment-table p {
+  padding: 10px 15px;
+  box-shadow: 0 0 5px #00000024;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.payment-logo-new img {
+}
+.search_box{
+  overflow-y: scroll;
+}
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+
+
+
+
+
+
+
+
+/*------------------------Client Nav Bar Section Css Start----------------------------*/
+.client-nav-bar-profile-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  padding: 10px;
+  background-color: white;
+}
+
+.client-nav-bar-main-profile-edit {
+  color: black;
+  font-size: 18px;
+  font-family: Outfit, sans-serif;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.36px;
+  cursor: pointer;
+}
+
+/*------------------------Client Nav Bar Section Css End----------------------------*/
+/*------------------------Dashboard  Section Css Start----------------------------*/
+.overview-title {
+  color: #1A1B1A;
+  font-size: 14px;
+  font-family: Outfit, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 20px;
+  margin: 10px 0;
+}
+
+.number-css {
+  color: #1A1B1A;
+  font-size: 18px;
+  font-family: Outfit, sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 20px;
+}
+
+.overview-box {
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.12);
+}
+
+/*------------------------Dashboard Section Css End----------------------------*/
+/*------------------------Recent Booking Section Css Start----------------------------*/
+.booking-data-title {
+  color: #A6A6A6;
+  font-size: 14px;
+  font-family: Outfit;
+  font-weight: 500;
+  text-transform: uppercase;
+  line-height: 20px;
+  margin: 5px 0;
+}
+
+.booking-data {
+  color: #204F5E;
+  font-size: 12px;
+  font-family: Outfit, sans-serif;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.boking-data-main {
+  width: 100%;
+  height: 100%;
+  background: white;
+  box-shadow: 0px 4px 17px rgba(0, 0, 0, 0.12);
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.booking-data-btn {
+  width: 75%;
+  margin-bottom: 6px;
+  border-radius: 5px;
+  text-transform: uppercase;
+}
+
+/*------------------------Recent Booking Section Css End----------------------------*/
+/*------------------------Profile Section Css Start----------------------------*/
+
+.form-border {
+  border-bottom: 2px solid gray;
+  margin: 10px 0;
+  padding-bottom: 10px;
+}
+
+/*------------------------Profile Section Css End----------------------------*/
+/*------------------------Pass Change Section Css Start----------------------------*/
+.pass-change-icon {
+  position: absolute;
+  top: 50%;
+  right: 10%;
+  transform: translate(50%, -50%);
+  color: lightslategray;
+}
+
+.pass-change-save {
+  background: #23BCEC;
+  border-radius: 5px;
+  padding: 5px 20px;
+  color: white;
+  font-weight: 500;
+}
+
+/*------------------------Pass Change Section Css End----------------------------*/
+/*------------------------Review Section Css Start----------------------------*/
+.review-section-main {
+  background-color: white;
+  padding: 20px;
+}
+
+.review-tab {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.label-design, .label-design-two {
+  font-family: Outfit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: #23BCEC;
+}
+
+.label-design-two {
+  color: black;
+}
+
+.active {
+  /*background-color: black;*/
+  border-bottom: 2px solid #23BCEC;
+}
+
+.all-review-number {
+  width: 20px;
+  height: 20px;
+  background: #23BCEC;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.review-reserv {
+  box-shadow: 0 0 5px gray;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.review-title {
+  margin-bottom: 10px;
+}
+
+.review-btn {
+  background: #23BCEC;
+  padding: 5px 20px;
+  color: white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+.popupwindow{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.popup-overlay{
+  background-color: white;
+  padding: 20px;
+  box-shadow: 10px 10px 10px gray;
+}
+.popup-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.star-row{
+  display: flex;
+  justify-content: center;
+}
+.popup-header h2{
+  font-size: 20px;
+}
+.submit-btn{
+  border:1px solid #23BCEC;
+  padding: 5px 20px;
+  color: white;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+}
+.common-title-css{
+  font-size: 25px;
+}
+
+/*------------------------Review Section Css End----------------------------*/
