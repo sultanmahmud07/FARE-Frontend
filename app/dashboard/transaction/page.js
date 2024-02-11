@@ -1,4 +1,4 @@
-import AllTransaction from "@/Pages/HotelPages/DashBoard/Transaction/AllTransaction";
+import AllTransaction from "@/app/Component/HotelPages/DashBoard/Transaction/AllTransaction";
 export default async function page (){
     return (
       <div>

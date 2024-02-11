@@ -1,4 +1,4 @@
-import PaymentStatus from "@/Pages/HotelPages/SelectPaymentMathod/PaymentStatus/PaymentStatus"
+import PaymentStatus from "@/app/Component/HotelPages/SelectPaymentMathod/PaymentStatus/PaymentStatus"
 
 
 export default function page  () {

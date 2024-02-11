@@ -1,7 +1,7 @@
 import { Inter } from 'next/font/google'
 import './globals.css'
-import Navbar from '@/Pages/Shared/Navbar/Navbar'
-import Footer from '@/Pages/Shared/Footer/Footer'
+import Navbar from '@/app/Component/Shared/Navbar/Navbar'
+import Footer from '@/app/Component/Shared/Footer/Footer'
 
 const inter = Inter({ subsets: ['latin'] })
 

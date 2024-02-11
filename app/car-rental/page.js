@@ -1,4 +1,4 @@
-import CarReantPage from '@/Pages/CarReantPages/CarReantPage'
+import CarReantPage from '@/app/Component/CarReantPages/CarReantPage'
 
 export default function CarReant() {
   return (

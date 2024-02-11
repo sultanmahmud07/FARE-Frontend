@@ -1,4 +1,4 @@
-import SignIn from '@/Pages/Login/SignIn'
+import SignIn from '@/app/Component/Login/SignIn'
 
 const page = () => {
   return (

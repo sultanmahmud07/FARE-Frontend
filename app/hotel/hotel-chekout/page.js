@@ -1,4 +1,4 @@
-import HotelCheckOut from "@/Pages/HotelPages/HotelCheckOut/HotelCheckOut"
+import HotelCheckOut from "@/app/Component/HotelPages/HotelCheckOut/HotelCheckOut"
 
 export default async function page (){
 

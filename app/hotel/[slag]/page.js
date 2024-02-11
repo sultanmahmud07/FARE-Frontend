@@ -1,6 +1,6 @@
-import SingleHotelPage from "@/Pages/HotelPages/SingleHotelPage/SingleHotelPage"
-import getSingleHotel from "@/lib/getSingleHotel"
-import getSingleHotelRooms from "@/lib/getSingleHotelRooms"
+import SingleHotelPage from "@/app/Component/HotelPages/SingleHotelPage/SingleHotelPage"
+import getSingleHotel from "@/app/lib/getSingleHotel"
+import getSingleHotelRooms from "@/app/lib/getSingleHotelRooms"
 
 
 

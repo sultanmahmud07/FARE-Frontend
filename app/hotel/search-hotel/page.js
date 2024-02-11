@@ -1,6 +1,6 @@
-import SearchHotels from "@/Pages/HotelPages/SearchHotels/SearchHotels"
-import CheckAvailibilityBox from "@/Pages/Shared/CheckAvailibilityBox/CheckAvailibilityBox"
-import getSearchHotels from "@/lib/getSearchHotels"
+import SearchHotels from "@/app/Component/HotelPages/SearchHotels/SearchHotels"
+import CheckAvailibilityBox from "@/app/Component/Shared/CheckAvailibilityBox/CheckAvailibilityBox"
+import getSearchHotels from "@/app/lib/getSearchHotels"
 
 
 export default async function page ({searchParams}) {

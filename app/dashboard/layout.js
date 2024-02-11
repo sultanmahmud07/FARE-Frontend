@@ -1,5 +1,5 @@
 "use client"
-import ClientNavBar from "@/Pages/HotelPages/DashBoard/ClientNavBar/ClientNavBar";
+import ClientNavBar from "@/app/Component/HotelPages/DashBoard/ClientNavBar/ClientNavBar";
 import { useState } from "react";
 import Cookies from 'js-cookie';
 import { usePathname, useRouter} from "next/navigation";

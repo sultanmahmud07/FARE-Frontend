@@ -1,4 +1,4 @@
-import SelectPaymentMathod from "@/Pages/HotelPages/SelectPaymentMathod/SelectPaymentMathod"
+import SelectPaymentMathod from "@/app/Component/HotelPages/SelectPaymentMathod/SelectPaymentMathod"
 
 
 const page = () => {

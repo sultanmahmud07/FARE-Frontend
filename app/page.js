@@ -1,4 +1,4 @@
-import HotelPage from '@/Pages/HotelPages/HotelPage'
+import HotelPage from '@/app/Component/HotelPages/HotelPage'
 
 export default function Home() {
   return (

@@ -1,5 +1,5 @@
-import ProfileDetails from "@/Pages/HotelPages/DashBoard/MyAccount/ProfileDetails";
-import PasswordChange from "@/Pages/HotelPages/DashBoard/MyAccount/PasswordChange";
+import ProfileDetails from "@/app/Component/HotelPages/DashBoard/MyAccount/ProfileDetails";
+import PasswordChange from "@/app/Component/HotelPages/DashBoard/MyAccount/PasswordChange";
 
 export default async function page (){
     return (

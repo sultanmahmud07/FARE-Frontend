@@ -1,6 +1,6 @@
 
 
-import Spinner from "@/Pages/Shared/Spinner";
+import Spinner from "@/app/Component/Shared/Spinner";
 
 
 const Loading = () => {

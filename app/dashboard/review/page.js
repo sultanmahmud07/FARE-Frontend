@@ -1,4 +1,4 @@
-import Review from "@/Pages/HotelPages/DashBoard/Review/Review";
+import Review from "@/app/Component/HotelPages/DashBoard/Review/Review";
 
 
 export default async function page (){

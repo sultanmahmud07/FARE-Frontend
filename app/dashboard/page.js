@@ -1,4 +1,4 @@
-import DashBoard from "@/Pages/HotelPages/DashBoard/DashboardOverview/DashBoard";
+import DashBoard from "@/app/Component/HotelPages/DashBoard/DashboardOverview/DashBoard";
 export default async function page (){
 
     return (
