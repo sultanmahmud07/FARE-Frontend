@@ -30,10 +30,10 @@ const HotelImages = ({ singleHotelData }) => {
     //     },
     // ]
     const primaryImage = images[0]?.imageUrl
-    console.log("first", singleHotelData)
+    // console.log("first", singleHotelData)
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-                <div className="larg_img h-40 md:h-full lg:h-[24.3rem]">
+            <div className="larg_img h-40 md:h-full lg:h-[24.3rem]">
                 <PhotoProvider>
                     <PhotoView src={primaryImage}>
                         <Image
@@ -45,9 +45,9 @@ const HotelImages = ({ singleHotelData }) => {
                             className="w-full  h-full"
                         />
                     </PhotoView>
-                    </PhotoProvider>
-                </div>
-                <PhotoProvider>
+                </PhotoProvider>
+            </div>
+            <PhotoProvider>
                 <div className="four_larg_img grid grid-cols-2  gap-1 w-full relative">
                     {
                         images?.slice(1, 5)?.map((img, i) => {
@@ -84,9 +84,9 @@ const HotelImages = ({ singleHotelData }) => {
                         <span className="text-sm font-semibold">10+</span>
                     </div>
                 </div>
-                </PhotoProvider>
-            </div>
-      
+            </PhotoProvider>
+        </div>
+
     )
 }
 

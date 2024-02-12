@@ -68,7 +68,7 @@ useEffect(() => {
   return (
     <div className='w-full h-full'>
       <button  onClick={handleHotelSearch} className='btn btn-secondary w-full h-full text-white font-semibold uppercase'>
-        {searchClicked ? "Start Checking" : "Check Availability"}
+        {searchClicked ? "Start Checking.." : "Check Availability"}
       </button>
     </div>
   )

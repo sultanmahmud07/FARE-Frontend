@@ -8,11 +8,29 @@ import f3 from "@@/assets/home-img/our-accomodation/facilities/3.png"
 import f4 from "@@/assets/home-img/our-accomodation/facilities/4.png"
 import f5 from "@@/assets/home-img/our-accomodation/facilities/5.png"
 import f6 from "@@/assets/home-img/our-accomodation/facilities/6.png"
-
+import Link from 'next/link';
+import moment from "moment/moment";
 const Accomadation = ({ data }) => {
-    // console.log("Top Hotels:", data)
-    const { images, id, description, name, rating, address, price, logo } = data;
+    const { images, id, description, name, slag, rating, address, price, logo } = data;
     const facilities = [f1, f2, f3, f4, f5, f6]
+    const start = new Date();
+    const end = moment().add(2, "days").toDate();
+    // Format the date
+    const checkIn = start?.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    });
+
+
+    const checkOut = end?.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    });
+    const url = `/hotel/${slag}?checkin=${checkIn}&checkout=${checkOut}&search=&rooms=1,1&child_ages=,&total_rooms=1&adult=1&child=0&total_guest=1`
+
+    // console.log("Top Hotels:", data)
     return (
         <div className='p-1 rounded-md bg-white'>
             <div className="img relative lg:h-60">
@@ -62,7 +80,7 @@ const Accomadation = ({ data }) => {
             </div>
             <div className="bottom flex justify-between items-center border-t-2 p-2 text-[#204F5E] text-xl  font-semibold">
                 <p> BDT {price}<span className='text-sm font-normal'>/per night</span></p>
-                <button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button>
+                <Link href={url}><button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button></Link>
             </div>
         </div>
     )

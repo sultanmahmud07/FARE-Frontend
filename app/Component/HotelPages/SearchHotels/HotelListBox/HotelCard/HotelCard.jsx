@@ -21,7 +21,7 @@ const HotelCard = ({ grid, hotel }) => {
     const facilities = [f1, f2, f3, f4, f5, f6]
     const facilityName = ["4 STAR", "Bathroom Facilities", "Bedroom Facilities", " Media & Technology",]
     return (
-        <div className={`hotel_card shadow-md bg-white grid grid-cols-1 rounded-md ${grid ? "grid-cols-1" : "grid-cols-6 gap-2"}`}>
+        <div className={`hotel_card shadow-md bg-white grid grid-cols-1 rounded-md ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
             <div className="img col-span-2">
                 <div className="img h-full">
                     {
@@ -46,12 +46,12 @@ const HotelCard = ({ grid, hotel }) => {
                 </div>
             </div>
             <div className="contain col-span-4">
-                <div className={`containt   grid grid-cols-1  ${grid ? "grid-cols-1" : "grid-cols-6 gap-2"}`}>
+                <div className={`containt   grid grid-cols-1  ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
                     <div className={`col-span-4 border_hotel_card p-2`}>
                         <h3 className='text-[#204F5E] text-xl md:text-2xl md:py-1 capitalize flex justify-between items-center'>{name}<spna className='text-xs font-semibold capitalize text-[#5A8695] '>(142 Reviews)</spna></h3>
                         <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span className='text-base'><IoLocationSharp /></span><span>{location}</span></p>
                         <p className='text-sm text-[#A6ABB4]'>{des.slice(0, 100)}</p>
-                        <div className="facilities  flex items-center  gap-2 md:gap-5  my-2">
+                        <div className="facilities  flex items-center  gap-2 md:gap-5  md:my-2">
                             {
                                 facilities?.map((facility, i) => {
                                     return (
@@ -82,7 +82,7 @@ const HotelCard = ({ grid, hotel }) => {
                     </div>
                     <div className={`col-span-2 p-2`}>
 
-                        <div className=" flex items-center gap-2  px-2 font-semibold text-sm mb-4 my-2">
+                        <div className=" flex items-center gap-2  px-2 font-semibold text-sm mb-2 md:mb-4 md:my-2">
                             <Rating rating={rating}></Rating> <span>({rating})</span>
                         </div>
                         <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">55% OFF </span>

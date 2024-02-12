@@ -9,9 +9,9 @@ module.exports = {
     // domains: ["192.168.0.131"],
     remotePatterns: [
       {
-        protocol: 'http',
-        hostname: "192.168.0.131",
-        pathname: '**',
+        protocol: 'https',
+        hostname: "**",
+        // pathname: '**',
       },
     ],
   },

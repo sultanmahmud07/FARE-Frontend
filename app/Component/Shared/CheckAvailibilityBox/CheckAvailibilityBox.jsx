@@ -229,7 +229,7 @@ const CheckAvailibilityBox = () => {
     return (
         <div id='check_box' className="w-full shadow-md rounded-md z-30 relative">
             <div className="bg-[#fff0] p-1 rounded-md">
-                <div className='grid grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-5 w-full bg-white rounded-md p-2 text-sm text-[#204F5E]'>
+                <div className='grid grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-2 md:gap-5 w-full bg-white rounded-md p-2 text-sm text-[#204F5E]'>
                     <div className="p-2 my-2 check_box_border w-full relative">
                         <span className='uppercase block mb-2'>Search</span>
                         <p className='flex items-center gap-1 text-sm font-semibold relative'>
@@ -314,7 +314,7 @@ const CheckAvailibilityBox = () => {
                             ></ManageGuests>
                         }
                     </div>
-                    <div className="pl-3">
+                    <div className="pl-3 hidden md:block">
                         <AuthProvider>
                             <SearchButton
                                 roomData={roomData}
@@ -331,6 +331,23 @@ const CheckAvailibilityBox = () => {
                         </AuthProvider>
                     </div>
                 </div>
+                {/* for only mobile device */}
+               <div className="md:hidden mt-2">
+               <AuthProvider>
+                    <SearchButton
+                        roomData={roomData}
+                        totalRooms={totalRooms}
+                        totalGuest={totalGuest}
+                        adult={adult}
+                        child={child}
+                        start={start}
+                        end={end}
+                        setEnd={setEnd}
+                        myLocation={myLocation}
+                        setMyLocation={setMyLocation}
+                    ></SearchButton>
+                </AuthProvider>
+               </div>
             </div>
             {/* This is calander show div  */}
             <div

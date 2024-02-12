@@ -9,7 +9,7 @@ const PopulerLocations = async () => {
 
     // console.log("populerPlaces", populerPlaces.data)
     return (
-        <section className='pb-60'>
+        <section className='pb-40 md:pb-60'>
             <div id='populer_location' className='py-5 md:py-10 lg:py-16 relative'>
                 <div className="main_container ">
                     <div className='relative mx-12 md:mx-28'>
