@@ -33,13 +33,13 @@ const Navbar = () => {
   const [isRoot, setIsRoot] = useState(true);
   const [userId, setUserId] = useState(
     () => {
-        if (typeof window !== 'undefined') {
-            const userIdFromLocalStorage = localStorage.getItem('user_id');
-            return userIdFromLocalStorage
-        }
+      if (typeof window !== 'undefined') {
+        const userIdFromLocalStorage = localStorage.getItem('user_id');
+        return userIdFromLocalStorage
+      }
     }
-);
-const [userData, setUserData] = useState([]);
+  );
+  const [userData, setUserData] = useState([]);
   const pathname = usePathname()
 
 
@@ -48,28 +48,30 @@ const [userData, setUserData] = useState([]);
   const flight = <MdFlight />
   const car = <FaCar />
 
- // User profile data load here =======================
+  // User profile data load here =======================
   const UserProfileData = async () => {
     try {
-        const response = await axios.get(`${BASEURL}/user/${userId}`,
-            {
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    Authorization: localStorage.getItem("token")
-                }
-            }
-        );
-        // console.log(response)
-        setUserData(response?.data?.data);
+      const response = await axios.get(`${BASEURL}/user/${userId}`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: localStorage.getItem("token")
+          }
+        }
+      );
+      // console.log(response)
+      setUserData(response?.data?.data);
     } catch (error) {
-        console.error('Error fetching data:', error);
+      console.error('Error fetching data:', error);
     }
-};
-useEffect(() => {
- UserProfileData()
-}, [userId]);
-// console.log(userData)
+  };
+  useEffect(() => {
+    if (userId) {
+      UserProfileData()
+    }
+  }, [userId]);
+  // console.log(userData)
   useEffect(() => {
     setIsRoot(pathname === '/');
   }, [pathname]);
@@ -135,7 +137,7 @@ useEffect(() => {
     localStorage.removeItem("user_name");
     localStorage.removeItem("token");
     localStorage.removeItem("pre_route");
-    
+
     // Remove a cookie
     Cookies.remove('token');
     //  console.log("Cookie Removed");
@@ -160,7 +162,7 @@ useEffect(() => {
   //    const storedToken = Cookies.get('token');
   //   //  console.log("Cookie Value:", storedToken);
   // },[token])
-// console.log(token)
+  // console.log(token)
   return (
     <nav className={`z-50  w-full fixed top-0 left-0 right-0 py-3  shadow-md  ${isSticky ? " bg-white nav_shadow" : "bg-white "}`}>
       <div className={`main_container flex justify-between items-center  ${isSticky ? "" : "navber_border"}`}>
@@ -204,7 +206,7 @@ useEffect(() => {
             {
               !token
                 ?
-                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> SIGN IN</button></Link>
+                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-sm">SIGN IN</span></button></Link>
                 :
                 <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
@@ -215,43 +217,43 @@ useEffect(() => {
                     </div>
                   </label>
                   <ul tabIndex={0} className="dropdown-content mt-3 rounded shadow-md bg-base-100  w-52">
-                  <li>
-                        <NavLink
-                            href="/dashboard"
-                             activeClassName="nav_active bg-secondary"
-                            exact={"/dashboard" === "/dashboard"}
-                            className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
-                            <span className="text-base"><LuLayoutDashboard /></span>Dashboard
-                        </NavLink>
+                    <li>
+                      <NavLink
+                        href="/dashboard"
+                        activeClassName="nav_active bg-secondary"
+                        exact={"/dashboard" === "/dashboard"}
+                        className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
+                        <span className="text-base"><LuLayoutDashboard /></span>Dashboard
+                      </NavLink>
                     </li>
                     <li>
-                        <NavLink href="/dashboard/booking"
-                         activeClassName="nav_active bg-secondary"
-                         exact={"/dashboard/booking" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
-                            <span className="text-base"><IoBookOutline /></span>Booking
-                        </NavLink>
+                      <NavLink href="/dashboard/booking"
+                        activeClassName="nav_active bg-secondary"
+                        exact={"/dashboard/booking" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
+                        <span className="text-base"><IoBookOutline /></span>Booking
+                      </NavLink>
                     </li>
                     <li>
-                        <NavLink href="/dashboard/transaction"
-                         activeClassName="nav_active bg-secondary"
-                         exact={"/dashboard/transaction" === "/dashboard"}
-                         className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
-                            <span className="text-base"><GrTransaction /></span>Transaction
-                        </NavLink>
+                      <NavLink href="/dashboard/transaction"
+                        activeClassName="nav_active bg-secondary"
+                        exact={"/dashboard/transaction" === "/dashboard"}
+                        className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
+                        <span className="text-base"><GrTransaction /></span>Transaction
+                      </NavLink>
                     </li>
                     <li>
-                        <NavLink href="/dashboard/profile"
-                         activeClassName="nav_active bg-secondary"
-                         exact={"/dashboard/profile" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
-                            <span className="text-base"><FaRegCircleUser /></span>My Account
-                        </NavLink>
+                      <NavLink href="/dashboard/profile"
+                        activeClassName="nav_active bg-secondary"
+                        exact={"/dashboard/profile" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
+                        <span className="text-base"><FaRegCircleUser /></span>My Account
+                      </NavLink>
                     </li>
                     <li>
-                        <NavLink href="/dashboard/review"
-                         activeClassName="nav_active bg-secondary"
-                         exact={"/dashboard/review" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
-                            <span className="text-base"><MdOutlineReviews /></span>Reviews
-                        </NavLink>
+                      <NavLink href="/dashboard/review"
+                        activeClassName="nav_active bg-secondary"
+                        exact={"/dashboard/review" === "/dashboard"} className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 ">
+                        <span className="text-base"><MdOutlineReviews /></span>Reviews
+                      </NavLink>
                     </li>
                     <li onClick={handleSignOut}><button type="button" className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 w-full"><span className="text-base"><HiOutlineLogout /></span>Logout </button></li>
                   </ul>

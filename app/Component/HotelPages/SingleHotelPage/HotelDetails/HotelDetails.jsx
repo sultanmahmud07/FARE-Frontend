@@ -11,12 +11,12 @@ import pa9 from "@@/assets/single-hotel/populer-aminities/9.png"
 import pa10 from "@@/assets/single-hotel/populer-aminities/10.png"
 import pa11 from "@@/assets/single-hotel/populer-aminities/11.png"
 import pa12 from "@@/assets/single-hotel/populer-aminities/12.png"
-import { IoLocationSharp } from "react-icons/io5";
 import Image from "next/image"
+import HotelNearby from "./HotelNearby/HotelNearby"
 
-const HotelDetails = ({singleHotelData}) => {
+const HotelDetails = ({ singleHotelData }) => {
   // console.log("hotelTopData:", singleHotelData.data)
-  const {hotelId, name, images, price, description, slag, rating, address, facilities, policies,accessibility} = singleHotelData?.data;
+  const { hotelId, _id, name, images, price, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
   const populerAminities = [
     {
       id: 1,
@@ -130,16 +130,8 @@ const HotelDetails = ({singleHotelData}) => {
             />
           </div>
           <div className="ll p-3">
-             <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span>{address}</span></p>
-           <h4 className="text-black font-semibold my-2 mt-4">What’s Nearby</h4>
-           <div className="flex flex-col gap-2">
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           <p className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{"House: 12, Road: 18, Block: A, Banani"}</span></p>
-           </div>
+            <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span>{address}</span></p>
+            <HotelNearby hotelId={_id} address={address}></HotelNearby>
           </div>
         </div>
       </div>

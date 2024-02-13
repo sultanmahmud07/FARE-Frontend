@@ -1,14 +1,15 @@
 
 "use client"
 import React, { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
 import { AiOutlineEye } from "react-icons/ai";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
-import axios from "axios";
+// import axios from "axios";
 import Link from "next/link";
 import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import axios from "axios";
 
 const SignUp = () => {
   const [preRoute, setPreRoute] = useState(
@@ -45,6 +46,7 @@ const SignUp = () => {
       phone: data.phone,
       password: data.password,
     };
+    console.log(registerData)
     if (data.phone.length == 11) {
       try {
         const response = await axios.post(
@@ -77,13 +79,14 @@ const SignUp = () => {
 
         return <div>Loading................</div>;
       } catch (error) {
-        console.log(error.response.data)
+        setDetailsButtonDisabled(false);
+        console.log(error)
         setMsg(error?.response?.data?.message);
-        if (error.response.data) {
-          error.response.data.errorMessages.map(msg => window.alert(msg?.message))
+        if (error?.response?.data) {
+          error.response?.data?.errorMessages.map(msg => window.alert(msg?.message))
         } else {
 
-          window.alert(error.response.data.message)
+          window.alert(error?.response?.data?.message)
         }
         setIsLoading(false);
         setDetailsButtonDisabled(false);
@@ -178,7 +181,7 @@ const SignUp = () => {
                     )}
                   </button>
                 </div>
-                {errors.password && (
+                {errors?.password && (
                   <span className="text-red-700">
                     {errors.password.message}
                   </span>

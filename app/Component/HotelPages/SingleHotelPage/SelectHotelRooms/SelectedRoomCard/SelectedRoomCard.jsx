@@ -115,7 +115,7 @@ const SelectedRoomCard = ({ room }) => {
                     <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {Number(roomPrice) + 1400}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
-                        <button disabled={totalRoomAccess == selectedRoom.length}  onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                        <button disabled={total_rooms == selectedRoom.length}  onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
                     </div>
                 </div>
             </div>

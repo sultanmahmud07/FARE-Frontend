@@ -13,7 +13,7 @@ import SelectHotelRooms from "./SelectHotelRooms/SelectHotelRooms"
 
 
 
-const SingleHotelPage = ({slag, singleHotelData, singleHotelRooms }) => {
+const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms }) => {
     // console.log("hotelRooms:", slag)
 
     return (

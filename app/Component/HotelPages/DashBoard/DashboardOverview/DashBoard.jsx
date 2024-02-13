@@ -27,9 +27,9 @@ const DashBoard = () => {
 
     ]
     return (
-        <div className="grid grid-cols-4 gap-3 bg-white p-5 mt-5">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3  p-5 mt-5">
             {data.map((item,index)=>(
-                <div key={index} className='text-center overview-box py-4'>
+                <div key={index} className='text-center overview-box bg-white py-4 rounded'>
                     <Image
                         src={item.icon}
                         alt="hotel"
@@ -43,7 +43,7 @@ const DashBoard = () => {
                 </div>
             ))}
 
-            <div className='text-center overview-box py-4'>
+            <div className='text-center overview-box py-4 bg-white rounded'>
                 <Image
                     src={dollar}
                     alt="hotel"

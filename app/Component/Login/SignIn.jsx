@@ -75,11 +75,11 @@ if (token) {
     } catch (error) {
       console.log(error?.response?.data)
       setMsg(error?.response?.data?.message);
-      if(error.response.data){
-        error.response.data.errorMessages.map(msg =>  window.alert(msg?.message))
+      if(error?.response?.data){
+        error?.response?.data?.errorMessages?.map(msg =>  window.alert(msg?.message))
     }else{
 
-        window.alert(error.response.data.message)
+        window.alert(error?.response?.data?.message)
     }
       setIsLoading(false);
       setDetailsButtonDisabled(false);
