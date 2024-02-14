@@ -1,34 +1,13 @@
 "use client"
 import Image from "next/image"
 import defaultImage from "@@/assets/default-img/default-img.png"
-import img2 from "@@/assets/single-hotel/2.png"
-import img3 from "@@/assets/single-hotel/3.png"
-import img4 from "@@/assets/single-hotel/4.png"
-import img5 from "@@/assets/single-hotel/5.png"
 import imgIcon from "@@/assets/single-hotel/more-img.png"
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
 
 const HotelImages = ({ singleHotelData }) => {
     const { hotelId, name, images, price, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
-    // const data = [
-    //     {
-    //         id: 1,
-    //         img: defaultImage
-    //     },
-    //     {
-    //         id: 2,
-    //         img: defaultImage
-    //     },
-    //     {
-    //         id: 3,
-    //         img: defaultImage
-    //     },
-    //     {
-    //         id: 4,
-    //         img: defaultImage
-    //     },
-    // ]
+
     const primaryImage = images[0]?.imageUrl
     // console.log("first", singleHotelData)
     return (
@@ -60,7 +39,7 @@ const HotelImages = ({ singleHotelData }) => {
                                 <div key={i} className="s_img w-full h-20 md:h-40 lg:h-48">
                                     <PhotoView src={img?.imageUrl}>
                                         <Image
-                                            src={imageUrlWithoutDoubleSlashes}
+                                            src={img?.imageUrl}
                                             alt="logo"
                                             width={600}
                                             height={400}
