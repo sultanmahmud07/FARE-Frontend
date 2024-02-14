@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { AuthContext } from "@/Context/AuthProvider";
 
 const SelectBoxWithContine = () => {
-    const { selectedRoom, setSelectedRoom, handleRemoveRoom } = useContext(AuthContext)
+    const { selectedRoom, setSelectedRoom, handleRemoveRoom, userData } = useContext(AuthContext)
     const [serviceOpen, setServiceOpen] = useState(false)
     const router = useRouter()
     const searchParams = useSearchParams()
@@ -18,7 +18,7 @@ const SelectBoxWithContine = () => {
     const handleExtranServiceOnOff = () => {
         setServiceOpen(!serviceOpen)
     }
-
+console.log(userData)
 
     const totalPrice = selectedRoom?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator

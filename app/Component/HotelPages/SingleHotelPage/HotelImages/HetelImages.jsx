@@ -31,7 +31,7 @@ const HotelImages = ({ singleHotelData }) => {
                     {
                         images?.slice(1, 5)?.map((img, i) => {
                             // Remove double slashes after "http://192.168.0.131:5000/api"
-                            const imageUrlWithoutDoubleSlashes = img?.imageUrl.replace(/\/\/+/g, '/');
+                            // const imageUrlWithoutDoubleSlashes = img?.imageUrl.replace(/\/\/+/g, '/');
 
                             // console.log("map:", imageUrlWithoutDoubleSlashes);
 

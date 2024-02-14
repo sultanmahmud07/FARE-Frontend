@@ -54,7 +54,7 @@ const SignUp = () => {
           registerData
         );
         console.log(response.data.data);
-        const id = response?.data?.data?.newUser?.id;
+        const id = response?.data?.data?.newUser?._id;
         const name = response?.data?.data?.newUser?.name;
         const token = response?.data?.data?.accessToken;
 

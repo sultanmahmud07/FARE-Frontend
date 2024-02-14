@@ -49,8 +49,8 @@ if (token) {
     };
     try {
       const response = await axios.post(`${BASEURL}/auth/login`, signData);
-      // console.log(response?.data?.data)
-      let userId = response?.data?.data?.userInfo?.id;
+      console.log(response?.data?.data)
+      let userId = response?.data?.data?.userInfo?._id;
       const name = response?.data?.data?.userInfo?.name;
       const token = response?.data?.data?.accessToken;
       if (response?.data?.data?.accessToken) {
