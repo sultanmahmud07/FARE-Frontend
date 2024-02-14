@@ -51,10 +51,7 @@ const SignUp = () => {
       try {
         const response = await axios.post(
           `${BASEURL}/user/register`,
-          registerData,
-          {
-            withCredentials: true, // Include credentials in the request
-          }
+          registerData
         );
         console.log(response.data.data);
         const id = response?.data?.data?.newUser?.id;
