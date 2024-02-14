@@ -30,11 +30,7 @@ const HotelImages = ({ singleHotelData }) => {
                 <div className="four_larg_img grid grid-cols-2  gap-1 w-full relative">
                     {
                         images?.slice(1, 5)?.map((img, i) => {
-                            // Remove double slashes after "http://192.168.0.131:5000/api"
                             // const imageUrlWithoutDoubleSlashes = img?.imageUrl.replace(/\/\/+/g, '/');
-
-                            // console.log("map:", imageUrlWithoutDoubleSlashes);
-
                             return (
                                 <div key={i} className="s_img w-full h-20 md:h-40 lg:h-48">
                                     <PhotoView src={img?.imageUrl}>
