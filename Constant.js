@@ -5,7 +5,6 @@ export const WEBURL = "https://data.fare.com.bd";
 // export const BASEURL = "http://192.168.0.131:5000";
 // export const BASEURL = "http://office.iithost.com:5000";
 export const BASEURL = "https://data.fare.com.bd";
-
 // Demo Data
 //export const BASEURL = "https://demo-data.fare.com.bd/api";
 //export const WEBURL = "https://demo-data.fare.com.bd";

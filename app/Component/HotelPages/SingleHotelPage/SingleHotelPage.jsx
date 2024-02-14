@@ -11,8 +11,6 @@ import PropertyFAQ from "./PropertyFAQ/PropertyFAQ"
 import PropertyPolicy from "./PropertyPolicy/PropertyPolicy"
 import SelectHotelRooms from "./SelectHotelRooms/SelectHotelRooms"
 
-
-
 const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms }) => {
     // console.log("hotelRooms:", slag)
 
