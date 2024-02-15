@@ -214,6 +214,11 @@ outline: none !important;
     /* height: 99vh; */
     transition: background-image 2s ease; 
   }
+  #footer a:hover{
+   color: #23BCEC;
+   font-weight: 600;
+   transition: 0.5s;
+  }
   #search_hotel{
     background: linear-gradient(180deg, #E8F5F5 0%, #F3FDFD 100%);;
   }
@@ -513,4 +518,81 @@ outline: none !important;
   font-size: 25px;
 }
 
-/*------------------------Review Section Css End----------------------------*/
+
+/*--------------------About Us Css Start Here------------------*/
+.about-us-main,
+.mission-vision-main {
+  background-color: white;
+  padding: 40px;
+  text-align: justify;
+}
+
+/*--------------------Mission and Vision Css Start Here------------------*/
+.fare-mission-and-vision ul li {
+  line-height: 2.5;
+}
+
+.fare-mission-and-vision ul {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+
+.mission-and-vision-des {
+  line-height: 1.5;
+  text-align: justify;
+}
+/* ----------------knowled-main section css start-------------------- */
+.knowled-main {
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px #808080FF;
+}
+
+.faq-heading {
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ----------------Acordion section css start-------------------- */
+.accordion__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 !important;
+  border-radius: 5px;
+}
+
+.accordion__button::after {
+  display: inline-block;
+  content: "";
+  height: 10px;
+  width: 10px;
+  margin-right: 12px;
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.accordion__button[aria-expanded="true"]::after,
+.accordion__button[aria-selected="true"]::after {
+  transform: rotate(45deg);
+}
+
+.accordion__button::before {
+  display: none !important;
+}
+
+.faq-title {
+  font-size: 32px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.accordion {
+  border: none !important;
+  border-radius: 2px;
+}

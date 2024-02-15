@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import NavLink from "./NavLink";
 import { useRouter } from 'next/navigation'
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import logo from "@@/assets/logo/logo.png";
 import { usePathname } from 'next/navigation'
 import { MdBed } from "react-icons/md";
@@ -22,10 +22,12 @@ import adminProfileImg from "@@/assets/profile/admin-profile-img.jpg"
 import Cookies from 'js-cookie';
 import { BASEURL } from "@/Constant";
 import axios from 'axios';
+import { AuthContext } from "@/Context/AuthProvider";
 
 
 const Navbar = () => {
   const router = useRouter();
+  // const { handleRemoveRoom, userData } = useContext(AuthContext)
   const [navToggle, setNavToggle] = useState(false);
   const [token, setToken] = useState(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -142,6 +144,8 @@ const Navbar = () => {
     Cookies.remove('token');
     //  console.log("Cookie Removed");
     router.push("/login");
+    // page reload 
+    window.location.reload()
   }
   // Check if localStorage is available
   useEffect(() => {

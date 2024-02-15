@@ -12,6 +12,8 @@ import { useForm } from "react-hook-form";
 import axios from "axios";
 
 const SignUp = () => {
+  const [token, setToken] = useState(Cookies.get('token'))
+  const router = useRouter()
   const [preRoute, setPreRoute] = useState(
     () => {
         if (typeof window !== 'undefined') {
@@ -20,11 +22,14 @@ const SignUp = () => {
         }
     }
 );
+if (token) {
+  router.push(preRoute ? `${preRoute}` : "/")
+}
   const [detailsButtonDisabled, setDetailsButtonDisabled] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [pError, setPError] = useState("");
-  const router = useRouter()
+
   const {
     register,
     handleSubmit,
@@ -68,10 +73,12 @@ const SignUp = () => {
           if(preRoute){
             router.push(preRoute);
           }else{
-  
+            console.log("hello")
             router.push("/dashboard");
           }
           localStorage.removeItem("pre_route");
+          // page reload 
+          window.location.reload()
         }
 
         return <div>Loading................</div>;

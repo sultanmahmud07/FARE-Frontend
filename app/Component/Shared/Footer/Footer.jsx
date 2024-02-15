@@ -70,28 +70,28 @@ const Footer = () => {
                         <div className="mt-4 flex flex-col gap-3 text-sm ">
                             <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 9617 888 555</span></p>
-                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span>info@fare.com.bd</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase">info@fare.com.bd</span></p>
                         </div>
                     </div>
                     <div className="flex flex-col gap-3 font-normal">
                         <p className='text-white font-bold  mb-3'>COMPANY</p>
-                        <Link href="" target='blank'><span>About FARE</span></Link>
-                        <Link href="" target='blank'><span>Mission & vission</span></Link>
-                        <Link href="" target='blank'><span>Career & Opportunity</span></Link>
+                        <Link href="/about-us"><span>About FARE</span></Link>
+                        <Link href="/mission-vision"><span>Mission & vission</span></Link>
+                        <Link href="/career-opportunity"><span>Career & Opportunity</span></Link>
                     </div>
                     <div className="flex flex-col gap-2  font-normal">
                         <p className='text-white font-bold  mb-3'>QUICK LINKS</p>
-                        <Link href="" target='blank'><span>Terms And Conditions</span></Link>
-                        <Link href="" target='blank'><span>Refund policy</span></Link>
-                        <Link href="" target='blank'><span>cancellation policy</span></Link>
-                        <Link href="" target='blank'><span>Privacy & Policy</span></Link>
-                        <Link href="" target='blank'><span>FAQS</span></Link>
+                        <Link href="/terms-conditions"><span>Terms And Conditions</span></Link>
+                        <Link href="/refund-policy"><span>Refund policy</span></Link>
+                        <Link href="/cencellation-policy"><span>cancellation policy</span></Link>
+                        <Link href="/privacy-policy"><span>Privacy & Policy</span></Link>
+                        <Link href="/faq"><span>FAQS</span></Link>
                     </div>
                     <div className=" flex flex-col gap-3">
                         <p className='text-white font-bold uppercase mb-2'>Stay in touch</p>
                         <div className="w-full">
                             <div className="join text-black">
-                                <input type="text" placeholder="Type your email" className="input input-sm lg:input-md input-bordered join-item" />
+                                <input type="text" placeholder="Type your email" className="input input-sm lg:input-md input-bordered join-item w-full" />
                                 <button className="btn btn-sm lg:btn-md  btn-primary join-item text-white">Subscribe</button>
                             </div>
                         </div>
@@ -101,7 +101,7 @@ const Footer = () => {
                 <div className="footer_border py-2 md:py-4 w-full text-[#939393] flex flex-col-reverse md:flex-row justify-between items-center gap-3 mt-4 ">
                     <div className="">
                         <div className="flex items-center justify-center md:justify-start gap-3">
-                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaFacebookF /></span>
+                            <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
                             <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaYoutube /></span>

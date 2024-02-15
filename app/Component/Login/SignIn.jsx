@@ -68,9 +68,12 @@ if (token) {
 
           router.push("/dashboard");
         }
+
         if (typeof window !== 'undefined') {
         localStorage.removeItem("pre_route");
         }
+        // page reload 
+        window.location.reload()
       }
     } catch (error) {
       console.log(error?.response?.data)

@@ -41,11 +41,9 @@ const AuthProvider = ({ children }) => {
       console.error('Error fetching data:', error);
     }
   };
-  useEffect(() => {
-    if (userId) {
-      UserProfileData()
-    }
-  }, [userId]);
+  // useEffect(() => {
+  //   UserProfileData()
+  // }, [userId]);
   // console.log(userData)
 
 
