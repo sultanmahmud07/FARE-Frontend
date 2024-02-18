@@ -27,7 +27,7 @@ import { AuthContext } from "@/Context/AuthProvider";
 
 const Navbar = () => {
   const router = useRouter();
-  // const { handleRemoveRoom, userData } = useContext(AuthContext)
+  const { userData, UserProfileData } = useContext(AuthContext)
   const [navToggle, setNavToggle] = useState(false);
   const [token, setToken] = useState(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -41,7 +41,7 @@ const Navbar = () => {
       }
     }
   );
-  const [userData, setUserData] = useState([]);
+  // const [userData, setUserData] = useState([]);
   const pathname = usePathname()
 
 
@@ -50,30 +50,7 @@ const Navbar = () => {
   const flight = <MdFlight />
   const car = <FaCar />
 
-  // User profile data load here =======================
-  const UserProfileData = async () => {
-    try {
-      const response = await axios.get(`${BASEURL}/user/${userId}`,
-        {
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            Authorization: localStorage.getItem("token")
-          }
-        }
-      );
-      // console.log(response)
-      setUserData(response?.data?.data);
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-  };
-  useEffect(() => {
-    if (userId) {
-      UserProfileData()
-    }
-  }, [userId]);
-  // console.log(userData)
+
   useEffect(() => {
     setIsRoot(pathname === '/');
   }, [pathname]);
@@ -156,7 +133,7 @@ const Navbar = () => {
       }
     }
 
-  }, [token])
+  }, [userId, token, userData ])
   // useEffect(() => {
   //   // console.log("Navber:", token)
   //    // Set a cookie
@@ -166,7 +143,7 @@ const Navbar = () => {
   //    const storedToken = Cookies.get('token');
   //   //  console.log("Cookie Value:", storedToken);
   // },[token])
-  // console.log(token)
+  console.log(userData)
   return (
     <nav className={`z-50  w-full fixed top-0 left-0 right-0 py-3  shadow-md  ${isSticky ? " bg-white nav_shadow" : "bg-white "}`}>
       <div className={`main_container flex justify-between items-center  ${isSticky ? "" : "navber_border"}`}>
@@ -208,10 +185,8 @@ const Navbar = () => {
         <div className="right_side  w-1/4">
           <div className="flex justify-end items-center ">
             {
-              !token
+              token
                 ?
-                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-sm">SIGN IN</span></button></Link>
-                :
                 <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 profile_border  rounded-full">
@@ -262,6 +237,8 @@ const Navbar = () => {
                     <li onClick={handleSignOut}><button type="button" className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 w-full"><span className="text-base"><HiOutlineLogout /></span>Logout </button></li>
                   </ul>
                 </div>
+                :
+                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-sm">SIGN IN</span></button></Link>
             }
           </div>
         </div>

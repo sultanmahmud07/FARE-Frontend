@@ -16,15 +16,15 @@ const SignUp = () => {
   const router = useRouter()
   const [preRoute, setPreRoute] = useState(
     () => {
-        if (typeof window !== 'undefined') {
-            const userIdFromLocalStorage = localStorage.getItem('pre_route');
-            return userIdFromLocalStorage
-        }
+      if (typeof window !== 'undefined') {
+        const userIdFromLocalStorage = localStorage.getItem('pre_route');
+        return userIdFromLocalStorage
+      }
     }
-);
-if (token) {
-  router.push(preRoute ? `${preRoute}` : "/")
-}
+  );
+  if (token) {
+    router.push(preRoute ? `${preRoute}` : "/")
+  }
   const [detailsButtonDisabled, setDetailsButtonDisabled] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -70,15 +70,15 @@ if (token) {
           localStorage.setItem("token", token);
           // Set a cookie
           Cookies.set('token', token, { expires: 7 }); // expires in 7 days
-          if(preRoute){
+          if (preRoute) {
             router.push(preRoute);
-          }else{
+          } else {
             console.log("hello")
             router.push("/dashboard");
           }
           localStorage.removeItem("pre_route");
           // page reload 
-          window.location.reload()
+          // window.location.reload()
         }
 
         return <div>Loading................</div>;
@@ -209,7 +209,7 @@ if (token) {
                   type="submit"
                   className="btn border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white"
                   value="SignUp"
-                disabled={detailsButtonDisabled} // Disable the button when loading
+                  disabled={detailsButtonDisabled} // Disable the button when loading
                 />
               </div>
             </form>

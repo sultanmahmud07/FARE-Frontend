@@ -20,6 +20,9 @@ const AboutPage = () => {
                     <p className="text-md">
                         Fare.com.bd are committed to provide best service. So, people are enjoying a new travel experience with us.
                     </p>
+                    <p className="text-md mt-2 font-bold">
+                        Trade License No: TRAD/DNCC/063722/2022
+                    </p>
                 </div>
             </div>
     );

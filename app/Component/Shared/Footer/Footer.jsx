@@ -5,6 +5,7 @@ import m2 from "@@/assets/footer-img/peyment-mathod/2.png";
 import m3 from "@@/assets/footer-img/peyment-mathod/3.png";
 import m4 from "@@/assets/footer-img/peyment-mathod/4.png";
 import m5 from "@@/assets/footer-img/peyment-mathod/5.png";
+import paymentMathodImg from "@@/assets/footer-img/peyment-mathod/payment-mathod.png";
 import { FaLocationDot } from "react-icons/fa6";
 import { MdOutlineEmail } from "react-icons/md";
 import { FaSquareXTwitter } from "react-icons/fa6";
@@ -83,7 +84,7 @@ const Footer = () => {
                         <p className='text-white font-bold  mb-3'>QUICK LINKS</p>
                         <Link href="/terms-conditions"><span>Terms And Conditions</span></Link>
                         <Link href="/refund-policy"><span>Refund policy</span></Link>
-                        <Link href="/cencellation-policy"><span>cancellation policy</span></Link>
+                        {/* <Link href="/cencellation-policy"><span>cancellation policy</span></Link> */}
                         <Link href="/privacy-policy"><span>Privacy & Policy</span></Link>
                         <Link href="/faq"><span>FAQS</span></Link>
                     </div>
@@ -99,8 +100,8 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="footer_border py-2 md:py-4 w-full text-[#939393] flex flex-col-reverse md:flex-row justify-between items-center gap-3 mt-4 ">
-                    <div className="">
-                        <div className="flex items-center justify-center md:justify-start gap-3">
+                    <div className="md:w-1/2 md:flex flex-col items-start">
+                        <div className=" flex items-center justify-center md:justify-start gap-3">
                             <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
                             <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
@@ -108,8 +109,14 @@ const Footer = () => {
                         </div>
                         <p className='text-xs md:text-sm text-center text-white mt-4'> © Copyright 2024 - United Saud Group. All Rights Reserved.</p>
                     </div>
-                    <div className="">
-                        <div className="flex justify-center md:justify-end gap-2 md:gap-5">
+                    <div className="md:flex justify-end w-full md:w-1/2">
+                        <Image
+                            src={paymentMathodImg}
+                            alt="logo"
+                            width={600}
+                            className=" md:w-3/4"
+                        />
+                        {/* <div className="flex justify-center md:justify-end gap-2 md:gap-5">
                             {
                                 paymentMathod.map((mathod, i) => {
                                     return (
@@ -125,7 +132,7 @@ const Footer = () => {
                                 })
                             }
                         </div>
-                        <p className='text-xs text-center md:text-sm md:text-end md:tracking-[3px] text-white  mt-4'>THIS PAYMENT METHOD IS ACCEPTED BY US</p>
+                        <p className='text-xs text-center md:text-sm md:text-end md:tracking-[3px] text-white  mt-4'>THIS PAYMENT METHOD IS ACCEPTED BY US</p> */}
                     </div>
                 </div>
             </div>

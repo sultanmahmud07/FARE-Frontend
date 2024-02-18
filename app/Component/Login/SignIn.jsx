@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
+import { AuthContext } from "@/Context/AuthProvider";
 
 const SignIn = () => {
   const [token, setToken] = useState(Cookies.get('token'))
@@ -20,6 +21,7 @@ const SignIn = () => {
         }
     }
 );
+const {  UserProfileData } = useContext(AuthContext)
 const router = useRouter();
 if (token) {
   router.push(preRoute ? `${preRoute}` : "/")
@@ -73,7 +75,8 @@ if (token) {
         localStorage.removeItem("pre_route");
         }
         // page reload 
-        window.location.reload()
+        // window.location.reload()
+        UserProfileData()
       }
     } catch (error) {
       console.log(error?.response?.data)
