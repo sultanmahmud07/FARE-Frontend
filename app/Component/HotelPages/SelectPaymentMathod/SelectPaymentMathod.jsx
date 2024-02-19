@@ -12,10 +12,12 @@ import { BsHandIndexThumb } from "react-icons/bs";
 import HotelPaymentCard from "./PaymentCard/HotelPaymentCard";
 import { BASEURL, WEBURL } from "@/Constant";
 import { useRouter, useSearchParams } from "next/navigation";
+import ssl from "@@/assets/payment2/ssl.png";
 import manuBkash from "@@/assets/payment2/1.png";
 import manuNagad from "@@/assets/payment2/2.png";
 import manuCard from "@@/assets/payment2/3.png";
 import Timer from "./TimeCount/TimeCount";
+import SSLPaymentCard from "./SSLPaymentCard/SSLPaymentCard";
 
 
 
@@ -24,7 +26,7 @@ const SelectPaymentMathod = () => {
     const searchParams = useSearchParams()
     const order_id = searchParams.get('booking_id');
     const [bookingData, setBookingData] = useState([]);
-    const [activeTab, setActiveTab] = useState(1);
+    const [activeTab, setActiveTab] = useState(4);
     const [isLoading, setIsLoading] = useState(false);
     const [detailsButtonDisabled, setDetailsButtonDisabled] = useState(false);
 
@@ -83,6 +85,38 @@ const SelectPaymentMathod = () => {
             router.push(`${WEBURL}/payment/card/v1/${mathod}/pay-now/${order_id}`);
         }
     };
+    const RedirectSSL = async () => {
+        setIsLoading(true);
+        setDetailsButtonDisabled(true);
+        const data = {
+            orderId: bookingData?.orderId
+        }
+        try {
+          const response = await axios.post(`${BASEURL}/payment/ssl/pay-now`, data ,
+            {
+              headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                Authorization: localStorage.getItem("token")
+              }
+            }
+          );
+          // console.log(response)
+          console.log(response?.data?.data);
+          const url = response?.data?.data;
+          
+        // Open new window with the URL
+        if (url) {
+            window.open(url, '_blank');
+        }
+        setIsLoading(false);
+        setDetailsButtonDisabled(false);
+        } catch (error) {
+          console.error('Error fetching data:', error);
+          setIsLoading(false);
+          setDetailsButtonDisabled(false);
+        }
+      };
 // console.log(bookingData)
     return (
         <div className="main_container md:pt-12">
@@ -110,6 +144,26 @@ const SelectPaymentMathod = () => {
                     <div className=" md:w-[400px]">
                         <div className="flex flex-col gap-3 shadow text-left w-full bg-white">
                             <button
+                                className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center  ${activeTab === 4 ? "bg-secondary text-white" : ""
+                                    }`}
+                                onClick={() => handleTabChange(4)}
+                            >
+                                <span className="">
+                                    <Image className="w-7" src={ssl} alt="visa card" />
+                                </span>
+                                <span className="">Debit/Credit Card (USD)</span>{" "}
+                            </button>
+                            <button
+                                className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center ${activeTab === 3 ? "bg-secondary text-white" : ""
+                                    }`}
+                                onClick={() => handleTabChange(3)}
+                            >
+                                <span className="">
+                                    <Image className="w-7" src={manuCard} alt="visa card" />
+                                </span>
+                                <span className="">Debit/Credit Card (BDT)</span>{" "}
+                            </button>
+                            <button
                                 className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center  ${activeTab === 1 ? "bg-secondary text-white" : ""
                                     }`}
                                 onClick={() => handleTabChange(1)}
@@ -129,20 +183,33 @@ const SelectPaymentMathod = () => {
                                 </span>
                                 <span className="">Nagad</span>{" "}
                             </button>
-                            <button
-                                className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center ${activeTab === 3 ? "bg-secondary text-white" : ""
-                                    }`}
-                                onClick={() => handleTabChange(3)}
-                            >
-                                <span className="">
-                                    <Image className="w-7" src={manuCard} alt="visa card" />
-                                </span>
-                                <span className="">Debit/credit card</span>{" "}
-                            </button>
                         </div>
                     </div>
 
                     <div className="w-full flex justify-center">
+                        {activeTab === 4 && (
+                            <div className="new-payment w-full md:w-[500px] ">
+                                {isLoading ? (
+                                    <div className="loader-line new-absulet"></div>
+                                ) : (
+                                    <div className="h-[3px]"></div>
+                                )}
+                                <div className="logo my-5 flex items-centerm justify-center">
+                                    <Image className="w-64" src={ssl} alt="" />
+                                </div>
+                                <SSLPaymentCard bookingData={bookingData} />
+                                <button
+                                    className="btn btn-sm w-full hover:bg-[#285DA9] bg-[#285DA9] text-white border-none flex items-center gap-2"
+                                    onClick={() => RedirectSSL()}
+                                    disabled={detailsButtonDisabled}
+                                >
+                                    <span>
+                                        <BsHandIndexThumb />{" "}
+                                    </span>{" "}
+                                    Pay BDT {bookingData?.dueAmount}
+                                </button>
+                            </div>
+                        )}
                         {activeTab === 1 && (
                             <div className="new-payment w-full md:w-[500px] ">
                                 {isLoading ? (
@@ -155,7 +222,7 @@ const SelectPaymentMathod = () => {
                                 </div>
                                 <HotelPaymentCard bookingData={bookingData} />
                                 <button
-                                    className="btn btn-sm w-full bg-[#E2126D] border-none flex items-center gap-2"
+                                    className="btn btn-sm w-full bg-[#E2126D] hover:bg-[#E2126D] text-white border-none flex items-center gap-2"
                                     onClick={() => redirectToOnlinePayment("bkash")}
                                     disabled={detailsButtonDisabled}
                                 >
@@ -180,7 +247,7 @@ const SelectPaymentMathod = () => {
 
                                 <button
                                     type="button"
-                                    className="btn btn-sm w-full bg-[#EC1C24] border-none flex items-center gap-2"
+                                    className="btn btn-sm w-full bg-[#EC1C24] hover:bg-[#EC1C24] text-white border-none flex items-center gap-2"
                                     onClick={() => redirectToOnlinePayment("nagad")}
                                     disabled={detailsButtonDisabled}
                                 >
