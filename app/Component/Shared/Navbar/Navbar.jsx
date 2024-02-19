@@ -27,7 +27,7 @@ import { AuthContext } from "@/Context/AuthProvider";
 
 const Navbar = () => {
   const router = useRouter();
-  const { userData, UserProfileData } = useContext(AuthContext)
+  // const { userData, UserProfileData } = useContext(AuthContext)
   const [navToggle, setNavToggle] = useState(false);
   const [token, setToken] = useState(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -41,20 +41,52 @@ const Navbar = () => {
       }
     }
   );
-  // const [userData, setUserData] = useState([]);
+  const [userData, setUserData] = useState([]);
   const pathname = usePathname()
-
-
-
   const bed = <MdBed />
   const flight = <MdFlight />
   const car = <FaCar />
+  // User profile data load here =======================
+  const UserProfileData = async () => {
+    try {
+      const response = await axios.get(`${BASEURL}/user/${userId}`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: localStorage.getItem("token")
+          }
+        }
+      );
+      // console.log(response)
+      setUserData(response?.data?.data);
+    } catch (error) {
+      console.error('Error fetching data:', error);
+    }
+  };
 
+  useEffect(() => {
+    if (token && userId) {
+      UserProfileData();
+    }
+  }, [token, userId]);
+
+
+
+  useEffect(() => {
+    const tokenData = localStorage.getItem("token");
+    if (tokenData) {
+      setToken(tokenData);
+      const userIdFromLocalStorage = localStorage.getItem("user_id");
+      setUserId(userIdFromLocalStorage);
+    }
+  }, [UserProfileData]);
 
   useEffect(() => {
     setIsRoot(pathname === '/');
   }, [pathname]);
 
+  // For navbar Static ==========
   useEffect(() => {
     const handleScroll = () => {
       const offset = window.scrollY;
@@ -125,15 +157,15 @@ const Navbar = () => {
     window.location.reload()
   }
   // Check if localStorage is available
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const tokenData = localStorage.getItem('token');
-      if (tokenData) {
-        setToken(tokenData)
-      }
-    }
+  // useEffect(() => {
+  //   if (typeof window !== 'undefined' && window.localStorage) {
+  //     const tokenData = localStorage.getItem('token');
+  //     if (tokenData) {
+  //       setToken(tokenData)
+  //     }
+  //   }
 
-  }, [userId, token, userData ])
+  // }, [userId, token, userData ])
   // useEffect(() => {
   //   // console.log("Navber:", token)
   //    // Set a cookie
@@ -143,7 +175,7 @@ const Navbar = () => {
   //    const storedToken = Cookies.get('token');
   //   //  console.log("Cookie Value:", storedToken);
   // },[token])
-  console.log(userData)
+  // console.log(userData)
   return (
     <nav className={`z-50  w-full fixed top-0 left-0 right-0 py-3  shadow-md  ${isSticky ? " bg-white nav_shadow" : "bg-white "}`}>
       <div className={`main_container flex justify-between items-center  ${isSticky ? "" : "navber_border"}`}>
