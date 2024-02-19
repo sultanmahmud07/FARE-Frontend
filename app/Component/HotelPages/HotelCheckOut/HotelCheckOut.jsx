@@ -23,15 +23,15 @@ const HotelCheckOut = () => {
     const adult = searchParams.get('adult');
     const child = searchParams.get('child');
     const pathname = usePathname();
-   
-    if(!token){
+
+    if (!token) {
         const queryParams = `checkin=${checkIn}&checkout=${checkOut}&rooms=${rooms}&adult=${adult}&child=${child}`;
-     const preRoute =  `/hotel/hotel-chekout?${queryParams}`
-     if (typeof window !== 'undefined') {
-     localStorage.setItem("pre_route", preRoute);
-     router.push("/login")
-     }
-    //  console.log(preRoute)
+        const preRoute = `/hotel/hotel-chekout?${queryParams}`
+        if (typeof window !== 'undefined') {
+            localStorage.setItem("pre_route", preRoute);
+            router.push("/login")
+        }
+        //  console.log(preRoute)
     }
     const [fromPrimaryData, setFromPrimaryData] = useState({
         name: "",
@@ -159,7 +159,7 @@ const HotelCheckOut = () => {
             console.log(response?.data);
             if (response?.data?.success) {
                 // console.log(response?.data?.message)
-              
+
                 window.alert(response?.data?.message)
                 // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}`;
                 router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.orderId}`)
@@ -167,13 +167,13 @@ const HotelCheckOut = () => {
         } catch (error) {
             setAgreedToTerms(true)
             console.error('Error Booking data:', error?.response?.data);
-            if(error.response.data){
-                error.response.data.errorMessages.map(msg =>  window.alert(msg?.message))
-            }else{
+            if (error.response.data) {
+                error.response.data.errorMessages.map(msg => window.alert(msg?.message))
+            } else {
 
                 window.alert(error.response.data.message)
             }
-           
+
         }
 
 
@@ -257,14 +257,17 @@ const HotelCheckOut = () => {
                                 <div className="flex">
                                     <label className="label cursor-pointer items-center text-sm">
                                         <input
-                                        checked={agreedToTerms}
+                                            checked={agreedToTerms}
                                             type="checkbox"
                                             className="checkbox border-2 w-5 h-5 me-3 text-blue-600"
                                             onClick={() => setAgreedToTerms(!agreedToTerms)}
                                         />
 
-                                        <span className="label-text ">I accept all  <Link
-                                            href='/terms-conditions' target='_blank' className='text-blue-700 ms-2'> conditions and agreements</Link> </span>
+                                        <span className="label-text ">I accept all
+                                            <Link href='/terms-conditions' target='_blank' className='text-blue-700 ms-2'>Terms & Conditions</Link>,
+                                            <Link href='/refund-policy' target='_blank' className='text-blue-700 ms-2'>Refund Policy</Link> and
+                                            <Link href='/privacy-policy' target='_blank' className='text-blue-700 ms-2'>Privacy & Policy</Link> 
+                                        </span>
                                     </label>
                                 </div>
                             </div>
