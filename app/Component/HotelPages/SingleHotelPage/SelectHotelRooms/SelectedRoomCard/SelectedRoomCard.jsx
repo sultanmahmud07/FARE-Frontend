@@ -33,10 +33,10 @@ const SelectedRoomCard = ({ room }) => {
 
 
 
-    const { _id, roomId, title, food_package, hotel_id, adult, availability, child, roomPrice, roomFacilities, images } = room;
+    const { _id, roomId, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
-            title: "400 sq. ft.",
+            title: `${size} sq. ft.`,
             icon: f1
         },
         {
@@ -52,7 +52,7 @@ const SelectedRoomCard = ({ room }) => {
             icon: f4
         },
         {
-            title: "Sleeps 3",
+            title: "Sleeps 2",
             icon: f5
         },
         {
@@ -60,7 +60,7 @@ const SelectedRoomCard = ({ room }) => {
             icon: f6
         },
     ]
-
+// console.log(room)
     return (
         <div className="bg-white  shadow-md w-full rounded">
             <div className="h-44 md:h-40 lg:min-h-64 ">
@@ -110,9 +110,9 @@ const SelectedRoomCard = ({ room }) => {
                     <p className="font-semibold text-black">Cancellation Policy</p>
                 </div>
                 <div className="border-t-2 mt-2 pt-1">
-                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">55% OFF </span>
+                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {Number(roomPrice) + 1400}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
                         <button disabled={total_rooms == selectedRoom.length}  onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>

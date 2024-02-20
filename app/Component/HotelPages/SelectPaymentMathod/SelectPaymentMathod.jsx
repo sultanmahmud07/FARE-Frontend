@@ -153,7 +153,7 @@ const SelectPaymentMathod = () => {
                                 <span className="">
                                     <Image className="w-7" src={manuCard} alt="visa card" />
                                 </span>
-                                <span className="">Debit/Credit Card (USD)</span>{" "}
+                                <span className="">Debit/Credit Card (MFS)</span>{" "}
                             </button>
                             <button
                                 className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center ${activeTab === 3 ? "bg-secondary text-white" : ""

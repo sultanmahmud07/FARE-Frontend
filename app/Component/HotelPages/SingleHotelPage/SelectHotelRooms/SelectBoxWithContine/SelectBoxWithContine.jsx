@@ -38,7 +38,7 @@ console.log(userData)
 
     // console.log("selected Rooms:", selectedRoom)
     return (
-        <div className="selectd_room  w-full flex flex-col p-3 py-4 shadow-md bg-white rounded mt-4">
+        <div className="selectd_room  w-full flex flex-col p-3  shadow-md bg-white rounded">
             {
                 selectedRoom.length > 0 ?
                     <div className="llll">

@@ -1,0 +1,19 @@
+.my-account{
+  border-bottom: 1px solid #c4c4c4;
+  text-transform: capitalize;
+  padding: 5px;
+}
+.my-account input:focus-visible{
+  border: none;
+  outline: none !important;
+}
+.form-save{
+  position: absolute;
+  right: -6%;
+  top: -1%;
+  transform: translate(-50%, -50%);
+}
+.success-msg-show{
+  position: absolute;
+  top: -20%;
+}

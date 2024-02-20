@@ -1,8 +1,10 @@
 "use client"
-import { FaRegEdit } from "react-icons/fa";
-import { useEffect, useState } from "react";
+import {FaRegEdit} from "react-icons/fa";
+import {useEffect, useState} from "react";
 import axios from 'axios';
-import { BASEURL } from "@/Constant";
+import {BASEURL} from "@/Constant";
+import ProfileShow from "@/app/Component/HotelPages/DashBoard/MyAccount/ProfileShow";
+import ProfileEdit from "@/app/Component/HotelPages/DashBoard/MyAccount/ProfileEdit";
 
 const ProfileDetails = () => {
     const [userId, setUserId] = useState(
@@ -14,38 +16,7 @@ const ProfileDetails = () => {
         }
     );
     const [userData, setUserData] = useState([]);
-    const initialProfileData = {
-        name: 'Arafat chowdhury',
-        gender: 'Male',
-        age: 24,
-        phone: '01770277616',
-        email: 'arafatchowdhury698@gmail.com',
-        present_address: 'banani, dhaka',
-        permanent_address: 'banani, dhaka',
-        marital_status: 'Single',
-        nid: '123456789',
-        religion: 'islam'
-    };
-
     const [isEditMode, setIsEditMode] = useState(false);
-    const [profileData, setProfileData] = useState(initialProfileData);
-
-    const handleEditClick = () => {
-        setIsEditMode(true);
-    };
-
-    const handleSaveClick = () => {
-        // Handle saving changes (e.g., send API request)
-        setIsEditMode(false);
-    };
-
-    const handleInputChange = (field, value) => {
-        setProfileData((prevProfileData) => ({
-            ...prevProfileData,
-            [field]: value
-        }));
-    };
-
     // User profile data load here =======================
     const UserProfileData = async () => {
         try {
@@ -58,49 +29,55 @@ const ProfileDetails = () => {
                     }
                 }
             );
-            // console.log(response)
             setUserData(response?.data?.data);
         } catch (error) {
             console.error('Error fetching data:', error);
         }
     };
-    
+
     useEffect(() => {
-     UserProfileData()
+        UserProfileData()
     }, [userId]);
-    // console.log(profileData)
+    console.log(userData)
     return (
         <div className="bg-white md:p-5 mt-5">
             <div className='flex items-center justify-between'>
                 <h2 className='common-title-css p-5 md:p-0 text-center md:text-start'>Profile Details</h2>
                 <div className='flex items-center cursor-pointer'>
-                    {isEditMode ? (
-                        <button onClick={handleSaveClick}>Save</button>
-                    ) : (
+                    {
+                        !isEditMode &&
                         <div className='flex items-center'>
-                            <span className='me-2'><FaRegEdit /></span>
-                            <button onClick={handleEditClick}>Edit</button>
+                        <span className='me-2'><FaRegEdit/></span>
+                        <button onClick={() => setIsEditMode(true)}>Edit</button>
                         </div>
-                    )}
+                    }
                 </div>
             </div>
             <div className='bg-white shadow'>
-                <div className='mt-5 p-5'>
-                    {Object.keys(userData)?.map((field) => (
-                        <div key={field} className='flex items-center form-border'>
-                            <p className='capitalize w-60'>{field}</p>
-                            {isEditMode ? (
-                                <input
-                                    type="text"
-                                    value={userData[field]}
-                                    onChange={(e) => handleInputChange(field, e.target.value)}
-                                />
-                            ) : (
-                                <p>{userData[field]}</p>
-                            )}
+                <div className='mt-5 p-5 grid grid-cols-3 items-center gap-5'>
+                    <div className='col-span-1'>
+                        <div className='my-account'><label className="input input-bordered">Name</label></div>
+                        <div className='my-account'><label className="input input-bordered">gender</label></div>
+                        <div className='my-account'><label className="input input-bordered">age</label></div>
+                        <div className='my-account'><label className="input input-bordered">phone</label></div>
+                        <div className='my-account'><label className="input input-bordered">email</label></div>
+                        <div className='my-account'><label className="input input-bordered">present address</label>
                         </div>
-                    ))}
+                        <div className='my-account'><label className="input input-bordered">permanent address</label>
+                        </div>
+                        <div className='my-account'><label className="input input-bordered">marital status</label></div>
+                        <div className='my-account'><label className="input input-bordered">nid</label></div>
+                        <div className='my-account'><label className="input input-bordered">religion</label></div>
+                    </div>
+                    <div className='col-span-2'>
+                        {isEditMode ? (
+                            <ProfileEdit userData={userData}/> // Render edit mode if true
+                        ) : (
+                            <ProfileShow userData={userData}/> // Render show mode if false
+                        )}
+                    </div>
                 </div>
+
             </div>
         </div>
     );

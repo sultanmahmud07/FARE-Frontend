@@ -24,8 +24,8 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms }) => {
                 <AuthProvider>
                     <SelectHotelRooms slag={slag} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
                 </AuthProvider>
-                <AboutProperty></AboutProperty>
-                <PropertyAminities></PropertyAminities>
+                <AboutProperty singleHotelData={singleHotelData}></AboutProperty>
+                <PropertyAminities singleHotelData={singleHotelData}></PropertyAminities>
                 <PropertyAccessibility></PropertyAccessibility>
                 <PropertyPolicy></PropertyPolicy>
                 <ImportentInfo></ImportentInfo>

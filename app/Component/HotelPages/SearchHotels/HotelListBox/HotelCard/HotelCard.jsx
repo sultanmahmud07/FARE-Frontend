@@ -108,9 +108,9 @@ const HotelCard = ({ grid, hotel }) => {
                         <div className=" flex items-center gap-2  px-2 font-semibold text-sm mb-2 md:mb-4 md:my-2">
                             <Rating rating={rating}></Rating> <span>({rating})</span>
                         </div>
-                        <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">55% OFF </span>
+                        <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">50% OFF </span>
                         <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                        <p className="text-[#204F5E] text-sm font-bold"><del> BDT {price + 1000}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                        <p className="text-[#204F5E] text-sm font-bold"><del> BDT {price + price}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                         <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {price}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                         <div className="bottom flex justify-between items-center border-t-2 mt-2 pt-2 text-[#204F5E] text-xl  font-semibold">
                             {/* <RedirectBtn slag={slag}></RedirectBtn> */}
