@@ -68,6 +68,7 @@ const SelectPaymentMathod = () => {
 
 
     const redirectToOnlinePayment = (mathod) => {
+        console.log(mathod)
         setIsLoading(true);
         setDetailsButtonDisabled(true);
         if (mathod === "bkash") {
@@ -77,13 +78,13 @@ const SelectPaymentMathod = () => {
             router.push(`${WEBURL}/payment/${mathod}/pay-now/${order_id}`);
         }
         if (mathod === "visa") {
-            router.push(`${WEBURL}/payment/card/v1/${mathod}/pay-now/${order_id}`);
+            router.push(`${WEBURL}/payment/card/v1/pay-now/${mathod}/${order_id}`);
         }
         if (mathod === "master") {
-            router.push(`${WEBURL}/payment/card/v1/${mathod}/pay-now/${order_id}`);
+            router.push(`${WEBURL}/payment/card/v1/pay-now/${mathod}/${order_id}`);
         }
         if (mathod === "nexus") {
-            router.push(`${WEBURL}/payment/card/v1/${mathod}/pay-now/${order_id}`);
+            router.push(`${WEBURL}/payment/card/v1/pay-now/${mathod}/${order_id}`);
         }
     };
     const RedirectSSL = async () => {
