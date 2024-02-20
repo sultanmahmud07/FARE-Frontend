@@ -1,3 +1,4 @@
+"use client"
 import logo from "@@/assets/logo/logo.png";
 import shap from "@@/assets/footer-img/footer-fram.png";
 import m1 from "@@/assets/footer-img/peyment-mathod/1.png";
@@ -15,8 +16,13 @@ import { FaYoutube } from "react-icons/fa6";
 import { MdOutlinePhonelinkRing } from "react-icons/md";
 import Image from 'next/image';
 import Link from 'next/link';
+import { useState } from "react";
+import { BASEURL } from "@/Constant";
+import axios from "axios";
 
 const Footer = () => {
+    const [inputValue, setInputValue] = useState("")
+    const [isValidEmail, setIsValidEmail] = useState(true); // State to track if email is valid
     const paymentMathod = [
         {
             id: 1,
@@ -49,6 +55,45 @@ const Footer = () => {
             link: "/"
         },
     ]
+    const handleSubscribe = async () => {
+        console.log(inputValue)
+        // Regular expression for email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (emailRegex.test(inputValue)) {
+            // If email is valid, perform subscription logic
+            // console.log("Email is valid:", inputValue);
+            const data = {
+                email: inputValue
+            }
+            try {
+                const response = await axios.post(`${BASEURL}/user/subscribe`, data,
+                    {
+                        headers: {
+                            Accept: 'application/json',
+                            'Content-Type': 'application/json',
+                            Authorization: localStorage.getItem("token")
+                        }
+                    }
+                );
+                // console.log(response)
+                console.log(response?.data);
+                if (response?.data?.success) {
+                    window.alert(response?.data?.message)
+                    setInputValue("")
+                }
+            } catch (error) {
+                console.error('Booking cancel error:', error);
+            }
+            setIsValidEmail(true);
+            // Add your subscription logic here
+        } else {
+            // If email is not valid, set isValidEmail state to false
+            console.log("Invalid email:", inputValue);
+            setIsValidEmail(false);
+        }
+
+    }
     return (
         <section id='footer' className=' text-sm mt-10  md:mt-20 relative mb-16 md:mb-0'>
             <div className="shap relative top-[-2px] md:top-0 left-0 w-full">
@@ -71,6 +116,7 @@ const Footer = () => {
                         <div className="mt-4 flex flex-col gap-3 text-sm ">
                             <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 9617 888 555</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 1844 522 115</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase">info@fare.com.bd</span></p>
                         </div>
                     </div>
@@ -78,7 +124,7 @@ const Footer = () => {
                         <p className='text-white font-bold  mb-3'>COMPANY</p>
                         <Link href="/about-us"><span>About FARE</span></Link>
                         <Link href="/mission-vision"><span>Mission & vission</span></Link>
-                        <Link href="/career-opportunity"><span>Career & Opportunity</span></Link>
+                        <Link href="/"><span>Career & Opportunity</span></Link>
                     </div>
                     <div className="flex flex-col gap-2  font-normal">
                         <p className='text-white font-bold  mb-3'>QUICK LINKS</p>
@@ -92,10 +138,24 @@ const Footer = () => {
                         <p className='text-white font-bold uppercase mb-2'>Stay in touch</p>
                         <div className="w-full">
                             <div className="join text-black">
-                                <input type="text" placeholder="Type your email" className="input input-sm lg:input-md input-bordered join-item w-full" />
-                                <button className="btn btn-sm lg:btn-md  btn-primary join-item text-white">Subscribe</button>
+                                <input
+                                    onChange={(e) => setInputValue(e.target.value)}
+                                    value={inputValue}
+                                    type="email"
+                                    required
+                                    placeholder="Type your email"
+                                    className={`input input-sm lg:input-md input-bordered join-item w-full ${isValidEmail ? '' : 'border-red-500'}`} // Add red border when email is not valid
+                                />
+                                <button
+                                    onClick={handleSubscribe}
+                                    className="btn btn-sm lg:btn-md btn-primary join-item text-white"
+                                >
+                                    Subscribe
+                                </button>
+                               
                             </div>
                         </div>
+                        {!isValidEmail && <p className="text-red-500 text-sm">Please enter a valid email address.</p>} {/* Display error message when email is not valid */}
                         <p className="text-[#FFFFFFE5]">Enter your email address for promotions and news.</p>
                     </div>
                 </div>

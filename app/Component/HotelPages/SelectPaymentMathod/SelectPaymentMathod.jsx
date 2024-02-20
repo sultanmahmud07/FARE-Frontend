@@ -13,6 +13,7 @@ import HotelPaymentCard from "./PaymentCard/HotelPaymentCard";
 import { BASEURL, WEBURL } from "@/Constant";
 import { useRouter, useSearchParams } from "next/navigation";
 import ssl from "@@/assets/payment2/ssl.png";
+import multiplePayment from "@@/assets/payment2/multiple-payment-2.png";
 import manuBkash from "@@/assets/payment2/1.png";
 import manuNagad from "@@/assets/payment2/2.png";
 import manuCard from "@@/assets/payment2/3.png";
@@ -149,7 +150,7 @@ const SelectPaymentMathod = () => {
                                 onClick={() => handleTabChange(4)}
                             >
                                 <span className="">
-                                    <Image className="w-7" src={ssl} alt="visa card" />
+                                    <Image className="w-7" src={manuCard} alt="visa card" />
                                 </span>
                                 <span className="">Debit/Credit Card (USD)</span>{" "}
                             </button>
@@ -195,7 +196,7 @@ const SelectPaymentMathod = () => {
                                     <div className="h-[3px]"></div>
                                 )}
                                 <div className="logo my-5 flex items-centerm justify-center">
-                                    <Image className="w-64" src={ssl} alt="" />
+                                    <Image className="w-full" src={multiplePayment} alt="" />
                                 </div>
                                 <SSLPaymentCard bookingData={bookingData} />
                                 <button

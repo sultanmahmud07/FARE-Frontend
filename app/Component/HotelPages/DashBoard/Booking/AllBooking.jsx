@@ -47,7 +47,7 @@ const AllBooking = () => {
                         {
                             bookingData?.map((item, index) => {
                                 return (
-                                    <BookingCard key={item._id} item={item}></BookingCard>
+                                    <BookingCard key={item._id} item={item} fetchBookingData={fetchBookingData}></BookingCard>
                                 )
                             })
                         }</>
