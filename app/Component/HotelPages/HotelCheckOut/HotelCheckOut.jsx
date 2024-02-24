@@ -114,11 +114,12 @@ const HotelCheckOut = () => {
         fetchHotelData();
     }, [userId, selectedRooms]);
     // Calculate the total price using reduce
-    const totalPrice = selectedRooms?.reduce((acc, room) => {
+    const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
         return acc + parseFloat(room.roomPrice);
     }, 0); // Initial accumulator value is 0
 
+    const totalPrice = totalRoomPrice * daysDifference
     const roomIds = selectedRooms?.map(room => ({ room: room._id }));
 
     const handleSubmit = async (e) => {
@@ -134,6 +135,7 @@ const HotelCheckOut = () => {
             hotel: hotelData?._id,
             user: userData?._id,
             total_room: totalRoom,
+            total_days:  Number(daysDifference),
             total_child: Number(child),
             total_adult: Number(adult),
             rooms: roomIds,
@@ -249,7 +251,7 @@ const HotelCheckOut = () => {
 
                                 </div>
                                 <div className="pament_amount flex flex-col gap-2 my-4">
-                                    <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference} night</span> <span className="w-1/3">BDT {totalPrice}</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {daysDifference}</span></p>
                                     <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
                                     <p className=" flex items-center justify-between  text-[#242424]"><span>Amazing Offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
                                     <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPrice}</span></h5>
@@ -266,7 +268,7 @@ const HotelCheckOut = () => {
                                         <span className="label-text ">I accept all
                                             <Link href='/terms-conditions' target='_blank' className='text-blue-700 ms-2'>Terms & Conditions</Link>,
                                             <Link href='/refund-policy' target='_blank' className='text-blue-700 ms-2'>Refund Policy</Link> and
-                                            <Link href='/privacy-policy' target='_blank' className='text-blue-700 ms-2'>Privacy & Policy</Link> 
+                                            <Link href='/privacy-policy' target='_blank' className='text-blue-700 ms-2'>Privacy & Policy</Link>
                                         </span>
                                     </label>
                                 </div>
@@ -282,7 +284,7 @@ const HotelCheckOut = () => {
                                     className=" hidden"
                                 />
                                 <p className="text-white">pay now                                                                       </p>
-                                <p className="text-white">BDT {totalPrice}</p>
+                                <p className="text-white">BDT {totalPrice }</p>
                             </div>
 
                         </div>

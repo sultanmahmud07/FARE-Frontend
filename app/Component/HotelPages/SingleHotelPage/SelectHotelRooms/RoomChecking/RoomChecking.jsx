@@ -13,7 +13,7 @@ import AuthProvider from "@/Context/AuthProvider"
 import ManageGuests from "@/app/Component/Shared/CheckAvailibilityBox/ManageGuests/ManageGuests"
 import RoomSearchButton from "./RoomSearchButton/RoomSearchButton"
 
-const RoomChecking = ({slag}) => {
+const RoomChecking = ({ slag }) => {
     const searchParams = useSearchParams()
     //==========This state for date picker =============
     const datePickerRef = useRef(null);
@@ -109,7 +109,7 @@ const RoomChecking = ({slag}) => {
 
 
 
-// console.log(isOpenBox)
+    // console.log(isOpenBox)
     // Check if localStorage is available
     useEffect(() => {
         if (typeof window !== 'undefined' && window.localStorage) {
@@ -145,7 +145,10 @@ const RoomChecking = ({slag}) => {
     }
     return (
         <div className="check_available_box p-3 py-2 md:pt-8 shadow rounded bg-white relative">
-            <h3 className="text-black font-semibold flex items-center justify-between text-xl "><span className="uppercase">Reserve:</span> <span className="text-sm text-gray-600">From BDT 4500 /night</span></h3>
+            <h3 className="text-black font-semibold flex items-center justify-between text-xl ">
+                <span className="uppercase">Reserve:</span>
+                {/* <span className="text-sm text-gray-600">From BDT 4500 /night</span> */}
+            </h3>
             <div className="main_box flex flex-col gap-2 my-3">
                 <div onClick={handleCalenderDisplay} className="check_in cursor-pointer border border-primary text-sm p-2 flex justify-between items-center font-semibold">
                     <span>Check In</span>
@@ -169,8 +172,8 @@ const RoomChecking = ({slag}) => {
                             <span>Children</span>
                             <span>{child}</span>
                         </div>
-                          {/* This is calander show div  */}
-                          {
+                        {/* This is calander show div  */}
+                        {
                             isOpenBox &&
                             <ManageGuests
                                 roomData={roomData}
@@ -183,15 +186,15 @@ const RoomChecking = ({slag}) => {
                 <div className='w-full md:mt-2'>
                     {/* <button onClick={handleRoomSearch} className='btn btn-secondary  w-full h-full text-white font-semibold uppercase'>Search Room</button> */}
                     <RoomSearchButton
-                    slag={slag}
-                      roomData={roomData}
-                      totalRooms={totalRooms}
-                      totalGuest={totalGuest}
-                      adult={adult}
-                      child={child}
-                      start={start}
-                      end={end}
-                      setEnd={setEnd}
+                        slag={slag}
+                        roomData={roomData}
+                        totalRooms={totalRooms}
+                        totalGuest={totalGuest}
+                        adult={adult}
+                        child={child}
+                        start={start}
+                        end={end}
+                        setEnd={setEnd}
                     ></RoomSearchButton>
                 </div>
             </div>

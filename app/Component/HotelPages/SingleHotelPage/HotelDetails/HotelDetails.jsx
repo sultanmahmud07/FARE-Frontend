@@ -1,3 +1,4 @@
+"use client"
 import Rating from "@/app/Component/Shared/Rating/Rating"
 import pa1 from "@@/assets/single-hotel/populer-aminities/1.png"
 import pa2 from "@@/assets/single-hotel/populer-aminities/2.png"
@@ -13,9 +14,12 @@ import pa11 from "@@/assets/single-hotel/populer-aminities/11.png"
 import pa12 from "@@/assets/single-hotel/populer-aminities/12.png"
 import Image from "next/image"
 import HotelNearby from "./HotelNearby/HotelNearby"
+import { BASEURL } from "@/Constant"
+import axios from "axios"
+import { useEffect, useState } from "react"
 
 const HotelDetails = ({ singleHotelData }) => {
-  // console.log("hotelTopData:", singleHotelData.data)
+  const [reviews, setReviews] = useState([])
   const { hotelId, _id, name, images, price, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
   const populerAminities = [
     {
@@ -79,6 +83,30 @@ const HotelDetails = ({ singleHotelData }) => {
       icon: pa12
     },
   ]
+  const fetchReviewData = async () => {
+    try {
+        const response = await axios.get(`${BASEURL}/user/hotel-review/${_id}`,
+            {
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: localStorage.getItem("token")
+                }
+            }
+        );
+        // console.log(response)
+        setReviews(response?.data?.data);
+    } catch (error) {
+        console.error('Error fetching data:', error);
+    }
+};
+useEffect(() => {
+    if (_id) {
+        fetchReviewData()
+    }
+}, [_id]);
+
+  const reviewCount = null
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
       <div className="left_details md:col-span-4">
@@ -86,8 +114,8 @@ const HotelDetails = ({ singleHotelData }) => {
           <h3 className='text-[#1A1B1A] text-2xl md:text-3xl md:py-1 capitalize flex justify-between items-center'>{name}</h3>
 
           <div className=" flex items-center gap-2  font-semibold text-sm ">
-            <Rating rating={rating}></Rating> <span>({rating})</span>
-            <spna className='text-xs font-semibold capitalize text-[#5A8695] '>(142 Reviews)</spna>
+            <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
+            <spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews?.length} Reviews)</spna>
           </div>
           <span className="text-xs font-semibold text-[#53624E]">Private Pool / Ocean View / Single Level</span>
           <p className="text-xs font-semibold text-primary">SEE ALL GUEST REVIEW</p>

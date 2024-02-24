@@ -7,7 +7,8 @@ import f2 from "@@/assets/single-hotel/room-img/aminities/2.png"
 import f3 from "@@/assets/single-hotel/room-img/aminities/3.png"
 import f4 from "@@/assets/single-hotel/room-img/aminities/4.png"
 import f5 from "@@/assets/single-hotel/room-img/aminities/5.png"
-import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
+import f6 from "@@/assets/single-hotel/room-img/aminities/7.png"
+// import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -32,8 +33,8 @@ const SelectedRoomCard = ({ room }) => {
     };
 
 
-
-    const { _id, roomId, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+console.log(room)
+    const { _id, roomId, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
             title: `${size} sq. ft.`,
@@ -44,7 +45,7 @@ const SelectedRoomCard = ({ room }) => {
             icon: f2
         },
         {
-            title: "Free Breakfast",
+            title: `${food_package}`,
             icon: f3
         },
         {
@@ -52,11 +53,11 @@ const SelectedRoomCard = ({ room }) => {
             icon: f4
         },
         {
-            title: "Sleeps 2",
+            title: `${language}`,
             icon: f5
         },
         {
-            title: "1 King Bed",
+            title: `${smoking}`,
             icon: f6
         },
     ]

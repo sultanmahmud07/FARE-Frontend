@@ -14,11 +14,19 @@ const SelectBoxWithContine = () => {
     const checkOut = searchParams.get('checkout');
     const adult = searchParams.get('adult');
     const child = searchParams.get('child');
+    const rooms = searchParams.get('rooms');
+    // Convert the date strings to Date objects
+    const startDateString = checkIn;
+    const endDateString = checkOut;
+    const startDate = new Date(startDateString);
+    const endDate = new Date(endDateString);
+    const timeDifference = endDate - startDate;
+    const daysDifference = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
 
     const handleExtranServiceOnOff = () => {
         setServiceOpen(!serviceOpen)
     }
-console.log(userData)
+    // console.log(userData)
 
     const totalPrice = selectedRoom?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
@@ -50,7 +58,9 @@ console.log(userData)
                                             <h5 className="flex justify-between items-center p-1 px-2  text-white font-semibold bg-[#000000d5]">Selected Room 0{i + 1} <span onClick={() => handleRemoveRoom(room)} className="cursor-pointer"><IoCloseCircleOutline /></span></h5>
                                             <div className="containt p-4">
                                                 <h6 className="font-semibold mb-1">{room?.title}</h6>
-                                                <p className="text-sm">2 Night  (1 Adults , 1 Children)</p>
+                                                <p className="text-sm">{daysDifference} Night
+                                                  {/* (1 Adults , 1 Children) */}
+                                                  </p>
                                                 <div className="extra_services ">
                                                     <h6 onClick={handleExtranServiceOnOff} className="cursor-pointer mt-2 text-xs flex items-center gap-2">Extra Services <span><IoIosArrowDown /></span></h6>
                                                     <div className={`flex flex-col gap-2 mt-2 ${serviceOpen ? "block" : "hidden"}`}>
@@ -84,15 +94,15 @@ console.log(userData)
                             }
                         </div>
                         <div className="pament_amount flex flex-col gap-2 my-4">
-                            <p className=" flex items-center justify-between  text-[#242424]"><span>Accomodation Fee</span> <span className="w-1/3">BDT {totalPrice}</span></p>
+                            <p className=" flex items-center justify-between  text-[#242424]"><span>Accomodation Fee</span> <span className="w-1/3">BDT {totalPrice} x {daysDifference}</span></p>
                             <p className=" flex items-center justify-between  text-[#242424]"><span>Extra Service</span> <span className="w-1/3">BDT 0.00</span></p>
-                            <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPrice}</span></h5>
+                            <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPrice * daysDifference}</span></h5>
                         </div>
                     </div>
                     :
-                   <div className="py-10 ">
-                     <h3 className="text-center">Please Select Rooms</h3>
-                   </div>
+                    <div className="py-10 ">
+                        <h3 className="text-center">Please Select Rooms</h3>
+                    </div>
             }
             <div className="ll">
                 <button disabled={!selectedRoom.length > 0} onClick={handleGoToCheckOUtPage} type="button" className='btn h-9  bg-secondary mt-3 text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>CONTINUE</button>

@@ -15,11 +15,14 @@ import f5 from "@@/assets/home-img/our-accomodation/facilities/5.png"
 import f6 from "@@/assets/home-img/our-accomodation/facilities/6.png"
 import defaultImage from "@@/assets/default-img/default-img.png"
 import RedirectBtn from "./RedirectBtn";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { BASEURL } from "@/Constant";
 
 const HotelCard = ({ grid, hotel }) => {
-    const { name, id, description: des, images, logo, slag, address: location, price, email, rating } = hotel;
     const [bookClicked, setBookClicked] = useState(false)
+    const [reviews, setReviews] = useState([])
+    const { name, _id, id, description: des, images, logo, slag, address: location, basePrice,discValue, price, email, rating } = hotel;
     const router = useRouter()
     const searchParams = useSearchParams()
     // Access the query parameters
@@ -31,10 +34,31 @@ const HotelCard = ({ grid, hotel }) => {
     const child = searchParams.get('child');
     const childAges = searchParams.get('child_ages');
     const totalGuest = searchParams.get('total_guest');
-    const img = img1;
     const facilities = [f1, f2, f3, f4, f5, f6]
-    const facilityName = ["4 STAR", "Bathroom Facilities", "Bedroom Facilities", " Media & Technology",]
-
+    const fetchReviewData = async () => {
+        try {
+            const response = await axios.get(`${BASEURL}/user/hotel-review/${_id}`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: localStorage.getItem("token")
+                    }
+                }
+            );
+            // console.log(response)
+            setReviews(response?.data?.data);
+        } catch (error) {
+            console.error('Error fetching data:', error);
+        }
+    };
+    useEffect(() => {
+        if (_id) {
+            fetchReviewData()
+        }
+    }, [_id]);
+    
+    const facilityName = [`${hotel?.category}`, "Bathroom Facilities", "Bedroom Facilities", " Media & Technology",]
     const handleReditectHotel = () => {
         setBookClicked(true)
         // Construct the query parameters
@@ -43,6 +67,7 @@ const HotelCard = ({ grid, hotel }) => {
         const url = `/hotel/${slag}?${queryParams}`;
         router.push(url);
     }
+    // console.log(reviews)
     return (
         <div className={`hotel_card shadow-md bg-white grid grid-cols-1 rounded-md ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
             <div className="img col-span-2">
@@ -71,7 +96,7 @@ const HotelCard = ({ grid, hotel }) => {
             <div className="contain col-span-4">
                 <div className={`containt   grid grid-cols-1  ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
                     <div className={`col-span-4 border_hotel_card p-2`}>
-                        <h3 onClick={handleReditectHotel} className='text-[#204F5E] cursor-pointer hover:text-secondary text-xl md:text-2xl md:py-1 capitalize flex justify-between items-center'>{name}<spna className='text-xs font-semibold capitalize text-[#5A8695] '>(142 Reviews)</spna></h3>
+                        <h3 onClick={handleReditectHotel} className='text-[#204F5E] cursor-pointer hover:text-secondary text-xl md:text-2xl md:py-1 capitalize flex justify-between items-center'>{name}<spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews.length} Reviews)</spna></h3>
                         <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span className='text-base'><IoLocationSharp /></span><span>{location}</span></p>
                         <p className='text-sm text-[#A6ABB4]'>{des.slice(0, 100)}</p>
                         <div className="facilities  flex items-center  gap-2 md:gap-5  md:my-2">
@@ -106,11 +131,11 @@ const HotelCard = ({ grid, hotel }) => {
                     <div className={`col-span-2 p-2`}>
 
                         <div className=" flex items-center gap-2  px-2 font-semibold text-sm mb-2 md:mb-4 md:my-2">
-                            <Rating rating={rating}></Rating> <span>({rating})</span>
+                            <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
                         </div>
-                        <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">50% OFF </span>
+                        <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>
                         <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                        <p className="text-[#204F5E] text-sm font-bold"><del> BDT {price + price}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                        <p className="text-[#204F5E] text-sm font-bold"><del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                         <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {price}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                         <div className="bottom flex justify-between items-center border-t-2 mt-2 pt-2 text-[#204F5E] text-xl  font-semibold">
                             {/* <RedirectBtn slag={slag}></RedirectBtn> */}
