@@ -1,6 +1,7 @@
 "use client"
 import logo from "@@/assets/logo/logo.png";
 import shap from "@@/assets/footer-img/footer-fram.png";
+import locationImg from "@@/assets/footer-img/location.png";
 import m1 from "@@/assets/footer-img/peyment-mathod/1.png";
 import m2 from "@@/assets/footer-img/peyment-mathod/2.png";
 import m3 from "@@/assets/footer-img/peyment-mathod/3.png";
@@ -53,6 +54,23 @@ const Footer = () => {
             name: "",
             mathod: m5,
             link: "/"
+        },
+    ]
+    const address = [
+        {
+            id: 1,
+            county: "Bangladesh Office",
+            address: "House 04, Road 15, Block-D, (2nd Floor), Banani, Dhaka-1213"
+        },
+        {
+            id: 2,
+            county: "Portugal Office",
+            address: "Pua Jaime Martins Barata 6, Lisbon, Portugal"
+        },
+        {
+            id: 3,
+            county: "Sweden Office",
+            address: "Denmarksgatan 34, Stockholm, Sweden"
         },
     ]
     const handleSubscribe = async () => {
@@ -113,8 +131,8 @@ const Footer = () => {
                             width={200}
                             className="w-28"
                         />
-                        <div className="mt-4 flex flex-col gap-3 text-sm ">
-                            <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p>
+                        <div className="mt-2 flex flex-col gap-3 text-sm ">
+                            {/* <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p> */}
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 9617 888 555</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 1844 522 115</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase">info@fare.com.bd</span></p>
@@ -152,12 +170,32 @@ const Footer = () => {
                                 >
                                     Subscribe
                                 </button>
-                               
+
                             </div>
                         </div>
                         {!isValidEmail && <p className="text-red-500 text-sm">Please enter a valid email address.</p>} {/* Display error message when email is not valid */}
                         <p className="text-[#FFFFFFE5]">Enter your email address for promotions and news.</p>
                     </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-5  lg:gap-7 pt-5 text-[#FFFFFFE5] capitalize">
+                    <div className="w-full hidden md:block">
+                        <Image
+                            src={locationImg}
+                            alt="location"
+                            width={500}
+                            className="w-11/12"
+                        />
+                    </div>
+                    {
+                        address.map((location, i) => {
+                            return (
+                                <div key={location.id} className="flex flex-col">
+                                    <p className="px-4 p-1 mb-2 md:mb-4 rounded-md md:mt-2  bg-[#fafafae8] text-black font-semibold text-sm">{location.county}</p>
+                                    <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>{location.address}</span></p>
+                                </div>
+                            )
+                        })
+                    }
                 </div>
                 <div className="footer_border py-2 md:py-4 w-full text-[#939393] flex flex-col-reverse md:flex-row justify-between items-center gap-3 mt-4 ">
                     <div className="md:w-1/2 md:flex flex-col items-start">
