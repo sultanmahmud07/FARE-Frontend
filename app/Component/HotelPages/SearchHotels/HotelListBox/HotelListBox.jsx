@@ -37,7 +37,7 @@ const HotelListBox = ({ searchHotels }) => {
             <div className="right_hotel_side col-span-6 ">
                 <div className="box">
                     <div className="top_items grid grid-cols-1 md:grid-cols-2 gap-2">
-                        <h5 className="text-md text-gray-400 mt-2">YOU FOUND {searchHotels?.data?.length} {searchHotels?.data.length > 0 && `ROOM FROM BDT ${searchHotels?.meta?.maxRoomPrice}-${searchHotels?.meta?.minRoomPrice}`}</h5>
+                        <h5 className="text-md text-gray-400 mt-2">YOU FOUND {searchHotels?.data?.length} {searchHotels?.data.length > 0 && `HOTEL FROM BDT ${searchHotels?.meta?.maxRoomPrice}-${searchHotels?.meta?.minRoomPrice}`}</h5>
                         <div  onClick={() => document.getElementById('my_modal_3').showModal()} className="modult_container cursor-pointer md:hidden flex items-center gap-3 font-semibold ">
                             <span>Filter</span>
                             <span className="w-7 h-7 font-bold text-2xl bg-white text-secondary rounded-full"><BsFilterCircle /></span>

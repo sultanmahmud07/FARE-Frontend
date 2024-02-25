@@ -3,6 +3,7 @@ import { FaStar, FaStarHalfAlt } from 'react-icons/fa';
 import { BsStar } from 'react-icons/bs';
 
 const Rating = ({ rating }) => {
+    // console.log(rating)
     const stars = [];
     const wholeStars = Math.floor(rating);
     const hasHalfStar = rating % 1 !== 0;
