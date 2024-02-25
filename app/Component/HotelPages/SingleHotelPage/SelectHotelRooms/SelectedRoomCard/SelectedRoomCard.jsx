@@ -17,8 +17,7 @@ const SelectedRoomCard = ({ room }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const total_rooms = searchParams.get('total_rooms');
-    const [totalRoomAccess, setTotalRoomAccess] = useState(total_rooms)
-    const {selectedRoom, setSelectedRoom} = useContext(AuthContext)
+    const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
 
 
 
@@ -33,8 +32,8 @@ const SelectedRoomCard = ({ room }) => {
     };
 
 
-console.log(room)
-    const { _id, roomId, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    // console.log(room)
+    const { _id, roomId, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
             title: `${size} sq. ft.`,
@@ -61,9 +60,9 @@ console.log(room)
             icon: f6
         },
     ]
-// console.log(room)
+    // console.log(room)
     return (
-        <div className="bg-white  shadow-md w-full rounded">
+        <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
                 {
                     images[0]?.imageUrl ?
@@ -115,8 +114,9 @@ console.log(room)
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
                     <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-end text-red-500 text-xs font-semibold">Only {available} Room Left</p>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
-                        <button disabled={total_rooms == selectedRoom.length}  onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                        <button disabled={total_rooms == selectedRoom.length} onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
                     </div>
                 </div>
             </div>
