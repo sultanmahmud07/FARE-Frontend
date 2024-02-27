@@ -1,8 +1,11 @@
+"use client"
 import Image from 'next/image'
 import Link from 'next/link';
+import { useState } from 'react';
 
 
 const Location = ({ data }) => {
+	const [descriptionDetails, setdescriptionDetails] = useState(false);
   const { name, description, link, image } = data;
   // console.log(data)
   return (
@@ -20,7 +23,31 @@ const Location = ({ data }) => {
         </div>
         <div className="p-3 ">
           <Link href={link} target='blank'><h3 className='text-[#204F5E] hover:text-secondary transition text-xl md:py-2 uppercase text-center'>{name}</h3></Link>
-          <p className='text-sm hidden md:block text-[#5A8695] text-center'>{description}</p>
+          <p className={`text-sm hidden md:block text-[#5A8695] text-center ${descriptionDetails && "bg-base-100"}`}>
+            {description?.length > 140 ? description.substring(0, 140) : description}
+            {!descriptionDetails && description?.length > 140 && (
+              <>
+                .. <br></br>
+                <span
+                  onClick={() => setdescriptionDetails((prev) => !prev)}
+                  className="cursor-pointer "
+                >
+                  <button className='read-btn  font-semibold'>Read more</button>
+                </span>
+              </>
+            )}
+            {descriptionDetails && (
+              <>
+                <span>{description.substring(140, description?.length)}</span><br></br>
+                <span
+                  onClick={() => setdescriptionDetails((prev) => !prev)}
+                  className="cursor-pointer hover:underline text-blue-700 ml-1"
+                >
+                  <button className='read-btn font-semibold'>Read less</button>
+                </span>
+              </>
+            )}
+          </p>
         </div>
       </div>
     </div>

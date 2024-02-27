@@ -46,6 +46,7 @@ const CheckAvailibilityBox = () => {
     const [end, setEnd] = useState(
         checkOut ? moment(checkOut).toDate() : moment().add(2, "days").toDate()
     );
+    const [dataMsg, setDateMsg] = useState("");
     //    const [end, setEnd] = useState(checkOut ? moment(checkOut) : moment().add(2, "days")?._d);
     //    console.log(end)
     // const [start, setStart] = useState(() => {
@@ -278,6 +279,7 @@ const CheckAvailibilityBox = () => {
                         </p>
                     </div>
                     <div className="p-2 my-2 check_box_border w-full">
+                        <span className="text-xs text-red-500">{dataMsg}</span>
                         <span className='uppercase block mb-2'>Check out</span>
                         <p className='flex items-center gap-1 text-sm font-semibold'>
                             <span>
@@ -317,6 +319,7 @@ const CheckAvailibilityBox = () => {
                     <div className="pl-3 hidden md:block">
                         <AuthProvider>
                             <SearchButton
+                                setDateMsg={setDateMsg}
                                 roomData={roomData}
                                 totalRooms={totalRooms}
                                 totalGuest={totalGuest}
@@ -332,22 +335,23 @@ const CheckAvailibilityBox = () => {
                     </div>
                 </div>
                 {/* for only mobile device */}
-               <div className="md:hidden mt-2">
-               <AuthProvider>
-                    <SearchButton
-                        roomData={roomData}
-                        totalRooms={totalRooms}
-                        totalGuest={totalGuest}
-                        adult={adult}
-                        child={child}
-                        start={start}
-                        end={end}
-                        setEnd={setEnd}
-                        myLocation={myLocation}
-                        setMyLocation={setMyLocation}
-                    ></SearchButton>
-                </AuthProvider>
-               </div>
+                <div className="md:hidden mt-2">
+                    <AuthProvider>
+                        <SearchButton
+                            setDateMsg={setDateMsg}
+                            roomData={roomData}
+                            totalRooms={totalRooms}
+                            totalGuest={totalGuest}
+                            adult={adult}
+                            child={child}
+                            start={start}
+                            end={end}
+                            setEnd={setEnd}
+                            myLocation={myLocation}
+                            setMyLocation={setMyLocation}
+                        ></SearchButton>
+                    </AuthProvider>
+                </div>
             </div>
             {/* This is calander show div  */}
             <div

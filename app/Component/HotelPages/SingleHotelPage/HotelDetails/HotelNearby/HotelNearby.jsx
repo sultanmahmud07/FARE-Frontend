@@ -36,7 +36,7 @@ const HotelNearby = ({ hotelId, address }) => {
     return (
         <div className="nearby">
             {
-                nearby?.slice(0, 1)?.map((data, i) => {
+                nearby?.slice(0, 2)?.map((data, i) => {
                     // console.log(data)
                     return (
                         <div key={data._id}>

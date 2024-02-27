@@ -1,4 +1,3 @@
-
 import m1 from "@@/assets/footer-img/peyment-mathod/1.png";
 import m2 from "@@/assets/footer-img/peyment-mathod/2.png";
 import m3 from "@@/assets/footer-img/peyment-mathod/3.png";
@@ -7,7 +6,8 @@ import m5 from "@@/assets/footer-img/peyment-mathod/5.png";
 import { FiCheck } from "react-icons/fi";
 import Image from 'next/image';
 
-const PropertyPolicy = () => {
+const PropertyPolicy = ({ hotelPolicy }) => {
+    // console.log(hotelPolicy)
     const paymentMathod = [
         {
             id: 1,
@@ -44,27 +44,32 @@ const PropertyPolicy = () => {
         {
             id: 1,
             title: "Check-in",
-            des: "Check-in ends at noon, with a start time of 1 PM. Available for contactless check-in Fast check-in is offered."
+            des: `${hotelPolicy?.data[0]?.checkIn}`
         },
         {
             id: 1,
             title: "Visitors",
-            des: " comfort, hospitality, and luxury."
+            des: `${hotelPolicy?.data[0]?.visitors}`
         },
         {
             id: 1,
             title: "Check-out",
-            des: "Check-out before noon Available for contactless checkout Available for quick check-out"
+            des: `${hotelPolicy?.data[0]?.checkOut}`
         },
         {
             id: 1,
             title: "Children & Extra Bed",
-            des: "Kids are welcome. Cribs (infant beds) are not available; rollaway/extra beds are offered for BDT 25.0 per night."
+            des: `${hotelPolicy?.data[0]?.children}`
         },
         {
             id: 1,
             title: "Pets",
-            des: "Service animals and pets are not permitted."
+            des: `${hotelPolicy?.data[0]?.pets}`
+        },
+        {
+            id: 1,
+            title: "Property payment types",
+            des: `${hotelPolicy?.data[0]?.paymentMathod}`
         },
     ]
     return (
@@ -84,8 +89,8 @@ const PropertyPolicy = () => {
                             )
                         })
                     }
-                    <div className="w-full">
-                    <p className='text-black font-semibold text-sm md:text-base mb-3'>Property payment types</p>
+                    {/* <div className="w-full">
+                        <p className='text-black font-semibold text-sm md:text-base mb-3'>Property payment types</p>
                         <div className="flex items-center gap-2 ">
                             {
                                 paymentMathod.map((mathod, i) => {
@@ -105,7 +110,7 @@ const PropertyPolicy = () => {
                             }
                         </div>
                         <p className='text-xs text-center md:text-sm md:text-end md:tracking-[3px] text-white  mt-4'>THIS PAYMENT METHOD IS ACCEPTED BY US</p>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>

@@ -105,8 +105,7 @@ useEffect(() => {
         fetchReviewData()
     }
 }, [_id]);
-
-  const reviewCount = null
+// console.log(facilities)
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
       <div className="left_details md:col-span-4">
@@ -117,7 +116,7 @@ useEffect(() => {
             <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
             <spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews?.length} Reviews)</spna>
           </div>
-          <span className="text-xs font-semibold text-[#53624E]">Private Pool / Ocean View / Single Level</span>
+          <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span>
           <p className="text-xs font-semibold text-primary">SEE ALL GUEST REVIEW</p>
         </div>
         {/* aminity */}

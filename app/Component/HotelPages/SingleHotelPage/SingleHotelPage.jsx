@@ -11,7 +11,7 @@ import PropertyFAQ from "./PropertyFAQ/PropertyFAQ"
 import PropertyPolicy from "./PropertyPolicy/PropertyPolicy"
 import SelectHotelRooms from "./SelectHotelRooms/SelectHotelRooms"
 
-const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms }) => {
+const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy, hotelAccessibility, impotentInfo }) => {
     // console.log("hotelRooms:", slag)
 
     return (
@@ -26,9 +26,9 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms }) => {
                 </AuthProvider>
                 <AboutProperty singleHotelData={singleHotelData}></AboutProperty>
                 <PropertyAminities singleHotelData={singleHotelData}></PropertyAminities>
-                <PropertyAccessibility></PropertyAccessibility>
-                <PropertyPolicy></PropertyPolicy>
-                <ImportentInfo></ImportentInfo>
+                <PropertyAccessibility hotelAccessibility={hotelAccessibility}></PropertyAccessibility>
+                <PropertyPolicy hotelPolicy={hotelPolicy}></PropertyPolicy>
+                <ImportentInfo impotentInfo={impotentInfo}></ImportentInfo>
                 <PropertyFAQ></PropertyFAQ>
             </div>
         </div>

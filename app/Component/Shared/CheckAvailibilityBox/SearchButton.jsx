@@ -3,8 +3,9 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import getSearchHotels from '@/app/lib/getSearchHotels'
 import { AuthContext } from '@/Context/AuthProvider'
 
-const SearchButton = ({ myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd }) => {
+const SearchButton = ({ myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd, setDateMsg }) => {
   const { searchClicked, setSearchClicked } = useContext(AuthContext)
+  // const [dataMsg, setDateMsg] = useState("");
   // const [totalRooms, setTotalRooms] = useState(1);
   // const [totalGuest, setTotalGuest] = useState(1);
   // const [adult, setAdult] = useState(1);
@@ -33,6 +34,13 @@ const SearchButton = ({ myLocation, roomData, setMyLocation, totalRooms, totalGu
       month: '2-digit',
       day: '2-digit',
     });
+
+    if(checkIn == checkOut){
+      setDateMsg("Please increase end date at least 1 day")
+      setSearchClicked(false)
+      // console.log("Please incise end date at list 1 day")
+      return;
+    }
     // Construct the rooms and child ages parameters
     const rooms = roomData.map(room => `${room.adult},${room.child.map(child => child.age).join(',')}`).join(',');
     const childAges = roomData.map(room => room.child.map(child => child.age).join(',')).join(',');
@@ -57,6 +65,7 @@ const SearchButton = ({ myLocation, roomData, setMyLocation, totalRooms, totalGu
       total_guest: totalGuest,
       sort: 'POPULARITY'
     }
+    setDateMsg("")
     const searchHotels = await getSearchHotels(searchParams)
     // console.log("URL:", searchParams)
     // console.log(":", searchParams)
