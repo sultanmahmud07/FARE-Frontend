@@ -5,8 +5,8 @@ import defaultImage from "@@/assets/default-img/default-img.png"
 import f1 from "@@/assets/home-img/our-accomodation/facilities/1.png"
 import f2 from "@@/assets/home-img/our-accomodation/facilities/2.png"
 import f3 from "@@/assets/home-img/our-accomodation/facilities/3.png"
-import f4 from "@@/assets/home-img/our-accomodation/facilities/4.png"
-import f5 from "@@/assets/home-img/our-accomodation/facilities/5.png"
+import f4 from "@@/assets/home-img/our-accomodation/facilities/7.png"
+import f5 from "@@/assets/home-img/our-accomodation/facilities/8.png"
 import f6 from "@@/assets/home-img/our-accomodation/facilities/6.png"
 import Link from 'next/link';
 import moment from "moment/moment";
