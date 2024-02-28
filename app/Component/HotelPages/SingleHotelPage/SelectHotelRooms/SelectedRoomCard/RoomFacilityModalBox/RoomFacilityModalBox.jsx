@@ -1,0 +1,86 @@
+"use client"
+import { FaChartArea } from "react-icons/fa"
+import defaultImage from "@@/assets/default-img/default-img.png"
+
+import Image from "next/image";
+
+const RoomFacilityModalBox = ({ aminities, room }) => {
+    const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    return (
+        <dialog id="facility_modal" className="modal ">
+            <div className="modal-box p-0 relative">
+                <div className="top_bar flex items-center justify-between bg-primary p-2 px-4 font-semibold">
+                    <h4 className=" text-white text-xl flex items-center gap-2 uppercase"><span><FaChartArea /></span>room information</h4>
+                    <form method="dialog">
+                        <button className=" text-white mr-2 text-xl ">✕</button>
+                    </form>
+                </div>
+                <div className="modult_containt ">
+                    <div className="bg-white grid grid-cols-1 md:grid-cols-2">
+                        <div className="">
+                            <div className="img_slider">
+                                <div className="h-44 md:h-40 lg:min-h-64 ">
+                                    {
+                                        images[0]?.imageUrl ?
+                                            <Image
+                                                src={images[0]?.imageUrl}
+                                                alt="logo"
+                                                width={400}
+                                                height={400}
+                                                className="w-full h-full md:rounded-b-md"
+                                            />
+                                            :
+                                            <Image
+                                                src={defaultImage}
+                                                alt="logo"
+                                                width={400}
+                                                height={400}
+                                                className="w-full h-full md:rounded-b-md"
+                                            />
+
+                                    }
+                                </div>
+
+                            </div>
+                            <div className="room_facility shadow-md rounded-md p-5">
+                                <h3 className="md:text-2xl  text-center text-black">{title}</h3>
+                                <div className="bg-[#F8F8F8] p-2 px-4">
+                                    <h6 className="text-center text-sm uppercase font-normal text-primary">The highlights</h6>
+                                    <div className="ll">
+                                        {/* <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span> */}
+                                    </div>
+                                </div>
+                                <div className="room_aminities grid grid-cols-2 gap-2 md:gap-y-3 py-2 md:mt-2">
+                                    {
+                                        aminities?.map((item, i) => {
+                                            return (
+                                                <div key={i} className="flex items-center gap-2 md:gap-3">
+                                                    <Image
+                                                        src={item.icon}
+                                                        alt="logo"
+                                                        width={100}
+                                                        height={100}
+                                                        className="w-3 md:w-4"
+                                                    />
+                                                    <span className="text-xs font-semibold">{item.title}</span>
+                                                </div>
+                                            )
+                                        })
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div className="bg-[#F8F8F8] p-2 md:p-3 ">
+                            <h3 className="md:text-2xl  text-center text-black">{"Room Amenities"}</h3>
+                            <div className="facility bg-white p-5 rounded-md">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </dialog>
+    )
+}
+
+export default RoomFacilityModalBox

@@ -10,9 +10,11 @@ import f5 from "@@/assets/single-hotel/room-img/aminities/5.png"
 import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
 import f7 from "@@/assets/single-hotel/room-img/aminities/7.png"
 import f8 from "@@/assets/single-hotel/room-img/aminities/8.png"
+import { IoIosArrowForward } from "react-icons/io";
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
+import RoomFacilityModalBox from "./RoomFacilityModalBox/RoomFacilityModalBox";
 
 const SelectedRoomCard = ({ room }) => {
     const router = useRouter()
@@ -24,14 +26,7 @@ const SelectedRoomCard = ({ room }) => {
         setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
     };
 
-    const handleRemoveRoom = () => {
-        setSelectedRoom((prevSelectedRooms) =>
-            prevSelectedRooms.filter((selectedRoom) => selectedRoom._id !== room._id)
-        );
-    };
 
-
-    console.log(room)
     const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
@@ -103,7 +98,13 @@ const SelectedRoomCard = ({ room }) => {
                             )
                         })
                     }
-                    <p className="text-primary text-xs cursor-pointer font-semibold "><span>SEE MORE</span></p>
+                    {/* <p className="text-primary text-xs cursor-pointer font-semibold "><span>SEE MORE</span></p> */}
+                    <button onClick={() => document.getElementById('facility_modal').showModal()} className="flex items-center gap-1 text-primary font-semibold text-xs pt-5 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
+                    {/* You can open the modal using document.getElementById('ID').showModal() method */}
+                    <RoomFacilityModalBox
+                        aminities={aminities}
+                        room={room}
+                    ></RoomFacilityModalBox>
                 </div>
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>

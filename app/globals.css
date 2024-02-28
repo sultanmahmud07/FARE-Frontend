@@ -556,7 +556,12 @@ outline: none !important;
   text-align: center;
   padding: 20px 0;
 }
-
+#facility_modal{
+  /* align-items: end !important; */
+}
+#facility_modal div{
+  max-width: 67rem !important;
+}
 /* ----------------Acordion section css start-------------------- */
 .accordion__button {
   display: flex;

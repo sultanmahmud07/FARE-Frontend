@@ -13,7 +13,7 @@ const HotelManuBar = () => {
                        <li><Link className='cursor-pointer' activeClass="active" to="policies" spy={true} smooth={true} offset={50} duration={500}>Policies</Link></li>
                    </ul>
             <div className="bottom  flex justify-between items-center  text-[#204F5E] text-xl w-40 font-semibold">
-                <Link href={``} className="w-full hidden md:block"><button type="button" className='btn h-10 rounded-md shadow-md bg-black text-white  uppercase text-xs hover:bg-black  transition btn-sm w-full'>Book now</button></Link>
+                <Link  to="hotel_room_section" spy={true} smooth={true} offset={50} duration={500}  className="w-full hidden md:block"><button type="button" className='btn h-10 rounded-md shadow-md bg-black text-white  uppercase text-xs hover:bg-black  transition btn-sm w-full'>Book now</button></Link>
             </div>
         </div>
        </div>

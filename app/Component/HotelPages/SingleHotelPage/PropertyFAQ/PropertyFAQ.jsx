@@ -88,7 +88,7 @@ const PropertyFAQ = ({singleHotelData}) => {
                                     <div className="collapse-title text-sm p-0   font-semibold">
                                         {item.title}
                                     </div>
-                                    <div className="collapse-content text-sm p-0 m-0">
+                                    <div className="collapse-content text-sm p-0">
                                         <p>{item.dis}</p>
                                     </div>
                                 </div>
