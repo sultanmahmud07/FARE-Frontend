@@ -36,14 +36,14 @@ const HotelNearby = ({ hotelId, address }) => {
     return (
         <div className="nearby">
             {
-                nearby?.slice(0, 2)?.map((data, i) => {
+                nearby?.slice(0, 1)?.map((data, i) => {
                     // console.log(data)
                     return (
                         <div key={data._id}>
                             <h4 className="text-black font-semibold my-2 mt-4">{data?.nearby_title}</h4>
                             <div className="flex flex-col gap-2">
                                 {
-                                    data?.nearby_items?.slice(0, 5)?.map((item, i) => {
+                                    data?.nearby_items?.slice(0, 4)?.map((item, i) => {
                                         return (
                                             <p key={item._id} className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{item?.title}</span></p>
                                         )

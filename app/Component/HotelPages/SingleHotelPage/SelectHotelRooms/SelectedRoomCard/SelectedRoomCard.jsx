@@ -19,8 +19,6 @@ const SelectedRoomCard = ({ room }) => {
     const total_rooms = searchParams.get('total_rooms');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
 
-
-
     const handleSelectRoom = () => {
         setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
     };
@@ -32,7 +30,7 @@ const SelectedRoomCard = ({ room }) => {
     };
 
 
-    // console.log(room)
+    console.log(room)
     const { _id, roomId, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
@@ -52,7 +50,7 @@ const SelectedRoomCard = ({ room }) => {
             icon: f4
         },
         {
-            title: `${language}`,
+            title: `Sleeps ${adult}`,
             icon: f5
         },
         {
