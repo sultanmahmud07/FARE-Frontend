@@ -7,8 +7,9 @@ import f2 from "@@/assets/single-hotel/room-img/aminities/2.png"
 import f3 from "@@/assets/single-hotel/room-img/aminities/3.png"
 import f4 from "@@/assets/single-hotel/room-img/aminities/4.png"
 import f5 from "@@/assets/single-hotel/room-img/aminities/5.png"
-import f6 from "@@/assets/single-hotel/room-img/aminities/7.png"
-// import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
+import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
+import f7 from "@@/assets/single-hotel/room-img/aminities/7.png"
+import f8 from "@@/assets/single-hotel/room-img/aminities/8.png"
 import { useContext, useState } from "react";
 import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -31,23 +32,23 @@ const SelectedRoomCard = ({ room }) => {
 
 
     console.log(room)
-    const { _id, roomId, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
             title: `${size} sq. ft.`,
             icon: f1
         },
         {
-            title: "Free Wifi",
-            icon: f2
+            title: `${room_view_title}`,
+            icon: f8
         },
         {
             title: `${food_package}`,
             icon: f3
         },
         {
-            title: "Free Parking",
-            icon: f4
+            title: `${bed_type}`,
+            icon: f6
         },
         {
             title: `Sleeps ${adult}`,
@@ -55,7 +56,7 @@ const SelectedRoomCard = ({ room }) => {
         },
         {
             title: `${smoking}`,
-            icon: f6
+            icon: f7
         },
     ]
     // console.log(room)
@@ -97,7 +98,7 @@ const SelectedRoomCard = ({ room }) => {
                                         height={100}
                                         className="w-3 md:w-4"
                                     />
-                                    <span className="text-xs font-semibold">{item.title}.</span>
+                                    <span className="text-xs font-semibold">{item.title}</span>
                                 </div>
                             )
                         })

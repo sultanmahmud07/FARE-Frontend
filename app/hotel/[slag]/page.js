@@ -13,7 +13,8 @@ export default async function page(props) {
   const hotelPolicy = await getHotelPolicy(singleHotelData.data._id)
   const hotelAccessibility = await getHotelAccessibility(singleHotelData.data._id)
   const impotentInfo = await getImpotentInfo(singleHotelData.data._id)
-  // console.log("hotel Rooms:",hotelPolicy)
+  // const hotelFaq = await getHotelFaq(singleHotelData.data._id)
+  // console.log("hotel Rooms:",hotelFaq)
   return (
     <div className="pt-14">
       <SingleHotelPage

@@ -29,7 +29,7 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy,
                 <PropertyAccessibility hotelAccessibility={hotelAccessibility}></PropertyAccessibility>
                 <PropertyPolicy hotelPolicy={hotelPolicy}></PropertyPolicy>
                 <ImportentInfo impotentInfo={impotentInfo}></ImportentInfo>
-                <PropertyFAQ></PropertyFAQ>
+                <PropertyFAQ  singleHotelData={singleHotelData}></PropertyFAQ>
             </div>
         </div>
     )

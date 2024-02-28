@@ -14,8 +14,8 @@ const HotelImages = ({ singleHotelData }) => {
     const imgDemo = [1, 2, 3, 4]
     // console.log("first", singleHotelData)
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-            <div className="larg_img h-40 md:h-full cursor-pointer lg:h-[24.3rem]">
+        <div  className="grid grid-cols-1 md:grid-cols-2 gap-1">
+            <div id="hotel_overview" className="larg_img h-40 md:h-full cursor-pointer lg:h-[24.3rem]">
                 <PhotoProvider>
                     <PhotoView src={primaryImage ? primaryImage : defaultImage}>
                         <Image
