@@ -1,18 +1,35 @@
 "use client"
+import React from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 import { FaChartArea } from "react-icons/fa"
 import defaultImage from "@@/assets/default-img/default-img.png"
 
 import Image from "next/image";
 
-const RoomFacilityModalBox = ({ aminities, room }) => {
+const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
     const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    const settings = {
+        dots: false,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        initialSlide: 0,
+        arrows: true,
+        autoplay: true,
+        swipeToSlide: true,
+    };
+
     return (
         <dialog id="facility_modal" className="modal ">
             <div className="modal-box p-0 relative">
                 <div className="top_bar flex items-center justify-between bg-primary p-2 px-4 font-semibold">
                     <h4 className=" text-white text-xl flex items-center gap-2 uppercase"><span><FaChartArea /></span>room information</h4>
                     <form method="dialog">
-                        <button className=" text-white mr-2 text-xl ">✕</button>
+                        <button onClick={closeModal} className=" text-white mr-2 text-xl ">✕</button>
                     </form>
                 </div>
                 <div className="modult_containt ">
@@ -40,6 +57,30 @@ const RoomFacilityModalBox = ({ aminities, room }) => {
 
                                     }
                                 </div>
+                                {/* <div className="single_product_details">
+                                    <Slider {...settings}>
+                                        {
+                                            images.map((item, i) => {
+                                                return (
+                                                    <div key={i} className="relative">
+                                                        <Image
+                                                            src={item.imageUrl}
+                                                            alt={"image"}
+                                                            width={400}
+                                                            height={400}
+                                                            className="w-full "
+                                                        />
+
+                                                        <div className="flex items-center justify-center w-full absolute left-0 bottom-7">
+                                                            <h5 className="text-sm md:text-lg font-semibold text-center text-white bg-secondary p-1 md:p2 w-3/4 ">3100 low-rise</h5>
+                                                        </div>
+                                                    </div>
+                                                )
+                                            })
+                                        }
+                                    </Slider>
+                                </div> */}
+
 
                             </div>
                             <div className="room_facility shadow-md rounded-md p-5">

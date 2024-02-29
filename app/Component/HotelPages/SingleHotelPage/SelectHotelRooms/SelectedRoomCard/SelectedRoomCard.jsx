@@ -21,6 +21,10 @@ const SelectedRoomCard = ({ room }) => {
     const searchParams = useSearchParams()
     const total_rooms = searchParams.get('total_rooms');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
+    const [ openFacility, setOpenFacility ] = useState(null)
+    const cencelModal = () => {
+        setOpenFacility(null)
+    };
 
     const handleSelectRoom = () => {
         setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
@@ -55,6 +59,13 @@ const SelectedRoomCard = ({ room }) => {
         },
     ]
     // console.log(room)
+    const handleOpenModal = (room) => {
+        // console.log(room)
+        setOpenFacility(room)
+       if(openFacility){
+        document?.getElementById('facility_modal')?.showModal()
+       }
+    }
     return (
         <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
@@ -98,13 +109,16 @@ const SelectedRoomCard = ({ room }) => {
                             )
                         })
                     }
-                    {/* <p className="text-primary text-xs cursor-pointer font-semibold "><span>SEE MORE</span></p> */}
-                    <button onClick={() => document.getElementById('facility_modal').showModal()} className="flex items-center gap-1 text-primary font-semibold text-xs pt-5 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
-                    {/* You can open the modal using document.getElementById('ID').showModal() method */}
-                    <RoomFacilityModalBox
-                        aminities={aminities}
-                        room={room}
-                    ></RoomFacilityModalBox>
+                    <button onClick={() => handleOpenModal(room)} className="flex items-center gap-1 text-primary font-semibold text-xs pt-5 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
+                    {
+                        openFacility &&
+                        <RoomFacilityModalBox
+                            aminities={aminities}
+                            room={openFacility}
+                            closeModal={cencelModal}
+                            // data={openFacility}
+                        ></RoomFacilityModalBox>
+                    }
                 </div>
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
