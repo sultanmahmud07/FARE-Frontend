@@ -14,7 +14,7 @@ const PropertyAminities = ({ singleHotelData }) => {
                         {
                             singleHotelData?.data?.facilities?.map((item, i)=> {
                                 return(
-                                    <p key={i} className='flex items-center gap-2 text-sm'><span><FiCheck /></span>{item?.facility_item}</p>
+                                    <p key={i} className='flex items-center gap-2 text-sm'><span className="text-green-500 font-semibold"><FiCheck /></span>{item?.facility_item}</p>
 
                                 )
                             })
@@ -31,7 +31,7 @@ const PropertyAminities = ({ singleHotelData }) => {
                         {
                             singleHotelData?.data?.roomFacilities?.map((item, i)=> {
                                 return(
-                                    <p key={i} className='flex items-center gap-2 text-sm'><span><FiCheck /></span>{item?.facility_item}</p>
+                                    <p key={i} className='flex items-center gap-2 text-sm'><span className="text-green-500 font-semibold"><FiCheck /></span>{item?.facility_item}</p>
 
                                 )
                             })

@@ -1,7 +1,7 @@
 "use client"
 
 const ImportentInfo = ({ impotentInfo }) => {
-    console.log(impotentInfo?.data)
+    // console.log(impotentInfo?.data)
     return (
         <div className='grid grid-cols-1 md:grid-cols-8 md:gap-3 my-4 md:my-6 bg-white p-5 md:py-9 rounded-md shadow '>
             <div className="col-span-2">

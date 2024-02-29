@@ -32,7 +32,7 @@ const HotelNearby = ({ hotelId, address }) => {
     useEffect(() => {
         hotelNearbyData()
     }, [hotelId]);
-    console.log(nearby)
+    // console.log(nearby)
     return (
         <div className="nearby">
             {

@@ -30,7 +30,7 @@ const PropertyFAQ = ({singleHotelData}) => {
                 fetchBookingData()
             }
         }, [singleHotelData?.data?._id]);
-        console.log(faq[0])
+        // console.log(faq[0])
     const data = [
         {
             title: "When is check-in time?",

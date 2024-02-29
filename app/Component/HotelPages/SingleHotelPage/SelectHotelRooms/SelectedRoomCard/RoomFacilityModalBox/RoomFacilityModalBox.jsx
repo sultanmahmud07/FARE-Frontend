@@ -3,7 +3,7 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-
+import { FiCheck } from "react-icons/fi";
 import { FaChartArea } from "react-icons/fa"
 import defaultImage from "@@/assets/default-img/default-img.png"
 
@@ -22,7 +22,7 @@ const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
         autoplay: true,
         swipeToSlide: true,
     };
-
+    // console.log(roomFacilities)
     return (
         <dialog id="facility_modal" className="modal ">
             <div className="modal-box p-0 relative">
@@ -83,12 +83,12 @@ const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
 
 
                             </div>
-                            <div className="room_facility shadow-md rounded-md p-5">
+                            <div className="room_facility rounded-md p-5">
                                 <h3 className="md:text-2xl  text-center text-black">{title}</h3>
                                 <div className="bg-[#F8F8F8] p-2 px-4">
-                                    <h6 className="text-center text-sm uppercase font-normal text-primary">The highlights</h6>
-                                    <div className="ll">
-                                        {/* <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span> */}
+                                    <h6 className="text-center text-sm uppercase font-normal mb-3 text-primary">The highlights</h6>
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        {roomFacilities?.slice(0, 8)?.map((item, i) => <span key={i} className="text-xs font-semibold capitalize text-[#53624E]">{item?.facility_item},</span>)}
                                     </div>
                                 </div>
                                 <div className="room_aminities grid grid-cols-2 gap-2 md:gap-y-3 py-2 md:mt-2">
@@ -113,8 +113,39 @@ const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
                         </div>
                         <div className="bg-[#F8F8F8] p-2 md:p-3 ">
                             <h3 className="md:text-2xl  text-center text-black">{"Room Amenities"}</h3>
-                            <div className="facility bg-white p-5 rounded-md">
+                            {/* <div className="facility grid grid-cols-2 gap-2 md:gap-7 bg-white p-5 rounded-md">
+                                    {
+                                      transformedData?.map((facility, i) => {
+                                        return(
+                                            <div key={i} className="ll">
+                                                <p className="text-black font-semibold my-2">{facility?.facility_title}</p>
+                                                <div className="flex flex-col gap-2">
+                                                    {
+                                                        facility?.facility_items?.map((item, i) => {
+                                                            // console.log(item)
+                                                            return(
+                                                                <span>{item?.facility_item}</span>
+                                                            )
+                                                        })
+                                                    }
+                                                    
+                                                </div>
+                                            </div>
+                                        )
+                                      })  
+                                    }
+                            </div> */}
+                            <div className="py-8 bg-white p-5 h-full rounded-md">
+                                <div className="grid grid-cols-2 gap-2 ">
+                                    {
+                                        roomFacilities?.map((item, i) => {
+                                            return (
+                                                <p key={i} className='flex items-center gap-2 text-sm text-black'><span className="text-green-500"><FiCheck /></span>{item?.facility_item}</p>
 
+                                            )
+                                        })
+                                    }
+                                </div>
                             </div>
                         </div>
                     </div>
