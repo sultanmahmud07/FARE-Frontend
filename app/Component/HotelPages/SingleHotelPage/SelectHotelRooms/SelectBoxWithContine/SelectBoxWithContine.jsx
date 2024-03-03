@@ -46,7 +46,8 @@ const SelectBoxWithContine = () => {
 
     // console.log("selected Rooms:", selectedRoom)
     return (
-        <div className="selectd_room  w-full flex flex-col p-3  shadow-md bg-white rounded">
+        <div className="selectd_room md:sticky md:top-[75px] md:left-0  w-full flex flex-col p-3  shadow-md bg-white rounded">
+
             {
                 selectedRoom.length > 0 ?
                     <div className="llll">
@@ -59,8 +60,8 @@ const SelectBoxWithContine = () => {
                                             <div className="containt p-4">
                                                 <h6 className="font-semibold mb-1">{room?.title}</h6>
                                                 <p className="text-sm">{daysDifference} Night
-                                                  {/* (1 Adults , 1 Children) */}
-                                                  </p>
+                                                    {/* (1 Adults , 1 Children) */}
+                                                </p>
                                                 <div className="extra_services ">
                                                     <h6 onClick={handleExtranServiceOnOff} className="cursor-pointer mt-2 text-xs flex items-center gap-2">Extra Services <span><IoIosArrowDown /></span></h6>
                                                     <div className={`flex flex-col gap-2 mt-2 ${serviceOpen ? "block" : "hidden"}`}>
@@ -100,8 +101,9 @@ const SelectBoxWithContine = () => {
                         </div>
                     </div>
                     :
-                    <div className="py-10 ">
-                        <h3 className="text-center">Please Select Rooms</h3>
+                    <div className="bg-[#1da2ba22] rounded-md">
+                        {/* <div className="p-3 bg-primary"></div> */}
+                        <h3 className="text-center uppercase py-20">Please Select Rooms</h3>
                     </div>
             }
             <div className="ll">
