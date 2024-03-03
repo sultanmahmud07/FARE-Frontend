@@ -70,7 +70,7 @@ const HotelCard = ({ grid, hotel }) => {
     return (
         <div className={`hotel_card shadow-md bg-white grid grid-cols-1 rounded-md ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
             <div className="img col-span-2">
-                <div className="img h-full">
+                <div className="img h-full max-h-72">
                     {
                         images[0]?.imageUrl ?
                             <Image

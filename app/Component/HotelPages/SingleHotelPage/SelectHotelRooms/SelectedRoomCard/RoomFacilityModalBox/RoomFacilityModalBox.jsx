@@ -109,6 +109,9 @@ const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
                                         })
                                     }
                                 </div>
+                                <div className="review">
+                                    <h4 className="my-3">Guest Review (0)</h4>
+                                </div>
                             </div>
                         </div>
                         <div className="bg-[#F8F8F8] p-2 md:p-3 ">

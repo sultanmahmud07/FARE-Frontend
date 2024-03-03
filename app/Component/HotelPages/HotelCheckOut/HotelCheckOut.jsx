@@ -187,7 +187,7 @@ const HotelCheckOut = () => {
     const handleSubmitCall = (e) => {
         handleSubmit(e);
     };
-    // console.log(roomIds)
+    // console.log(totalPrice)
     return (
         <div className="pt-8 md:pt-12">
             <div className='main_container'>

@@ -15,17 +15,19 @@ import { useContext, useState } from "react";
 import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
 import RoomFacilityModalBox from "./RoomFacilityModalBox/RoomFacilityModalBox";
+import RefundPolicy from "./RefundPolicy/RefundPolicy";
 
 const SelectedRoomCard = ({ room }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const total_rooms = searchParams.get('total_rooms');
+    const startDate = searchParams.get('checkin');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
-    const [ openFacility, setOpenFacility ] = useState(null)
+    const [openFacility, setOpenFacility] = useState(null)
     const cencelModal = () => {
         setOpenFacility(null)
     };
-
+    // console.log(startDate)
     const handleSelectRoom = () => {
         setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
     };
@@ -62,10 +64,18 @@ const SelectedRoomCard = ({ room }) => {
     const handleOpenModal = (room) => {
         // console.log(room)
         setOpenFacility(room)
-       if(openFacility){
-        document?.getElementById('facility_modal')?.showModal()
-       }
+        if (openFacility) {
+            document?.getElementById('facility_modal')?.showModal()
+        }
     }
+
+    // Add 5 days to the initial date
+    const initialDate = new Date(startDate);
+    const newDate = new Date(initialDate.getTime() - 5 * 24 * 60 * 60 * 1000);
+
+    // Format the date as "Month day" (e.g., "January 8")
+    const options = { month: 'long', day: 'numeric' };
+    const refundDate = newDate.toLocaleDateString('en-US', options);
     return (
         <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
@@ -116,12 +126,14 @@ const SelectedRoomCard = ({ room }) => {
                             aminities={aminities}
                             room={openFacility}
                             closeModal={cencelModal}
-                            // data={openFacility}
+                        // data={openFacility}
                         ></RoomFacilityModalBox>
                     }
                 </div>
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
+                    <p className="text-xs font-semibold text-black my-2">REFUNDABLE  <span className="text-gray-500">( before {refundDate})</span> </p>
+                    <RefundPolicy></RefundPolicy>
                 </div>
                 <div className="border-t-2 mt-2 pt-1">
                     <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>

@@ -79,7 +79,7 @@ const Accomadation = ({ data }) => {
                 <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2 md:mt-3'><span className='text-base'><IoLocationSharp /></span><span>{address}</span></p>
             </div>
             <div className="bottom flex justify-between items-center border-t-2 p-2 text-[#204F5E] text-xl  font-semibold">
-                <p> BDT {price ? price : 0.00}<span className='text-sm font-normal'>/per night</span></p>
+                <p> BDT {price ? price.toFixed(0) : 0.00}<span className='text-sm font-normal'>/per night</span></p>
                 <Link href={url}><button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button></Link>
             </div>
         </div>
