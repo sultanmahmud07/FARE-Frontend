@@ -47,6 +47,7 @@ button.slick-arrow.slick-prev {
     width: 34px;
     height: 26px;
 }
+
 button.slick-arrow.slick-next {
     background-color: #D5F1F1 !important;
     display: flex;
@@ -55,6 +56,31 @@ button.slick-arrow.slick-next {
     width: 34px;
     height: 26px;
 }
+
+/*================ Faciliy modal  ==============*/
+.modal_box button.slick-arrow.slick-next {
+    background-color: #d5f1f100 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 26px;
+    right: -0px !important
+}
+.modal_box button.slick-arrow.slick-prev {
+  background-color: #d5f1f100 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 26px;
+  z-index: 10;
+  left: -0px !important
+}
+.modal_box .slick-dots {
+  bottom: 30px !important;
+}
+
 .blog_card{
     width: 90%;
 }
@@ -94,6 +120,9 @@ button.slick-arrow.slick-next {
     /* background-color: red; */
     margin-top: 50px;
   }
+
+
+  
   /* Apply red background to even-numbered (2nd, 4th, 6th, ...) child elements */
   .testimonial_slider .slick-track :nth-child(even) {
     /* background-color: red; */
@@ -559,7 +588,7 @@ outline: none !important;
 #facility_modal{
   /* align-items: end !important; */
 }
-#facility_modal div{
+ .modal_box{
   /* height: 90% !important; */
   max-height: 100% !important;
   max-width: 67rem !important;

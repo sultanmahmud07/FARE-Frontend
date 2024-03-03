@@ -23,7 +23,7 @@ const SelectedRoomCard = ({ room }) => {
     const total_rooms = searchParams.get('total_rooms');
     const startDate = searchParams.get('checkin');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
-    const [openFacility, setOpenFacility] = useState(null)
+    const [openFacility, setOpenFacility] = useState(room)
     const cencelModal = () => {
         setOpenFacility(null)
     };
@@ -62,11 +62,9 @@ const SelectedRoomCard = ({ room }) => {
     ]
     // console.log(room)
     const handleOpenModal = (room) => {
-        // console.log(room)
+        console.log(room)
         setOpenFacility(room)
-        if (openFacility) {
-            document?.getElementById('facility_modal')?.showModal()
-        }
+        document?.getElementById('facility_modal')?.showModal()
     }
 
     // Add 5 days to the initial date

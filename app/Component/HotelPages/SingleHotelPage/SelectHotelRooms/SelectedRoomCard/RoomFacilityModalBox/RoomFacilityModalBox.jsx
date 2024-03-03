@@ -1,31 +1,17 @@
 "use client"
 import React from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
 import { FiCheck } from "react-icons/fi";
 import { FaChartArea } from "react-icons/fa"
-import defaultImage from "@@/assets/default-img/default-img.png"
-
 import Image from "next/image";
+import RoomImagesSlider from "./RoomImages/RoomImages";
 
 const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
     const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
-    const settings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        initialSlide: 0,
-        arrows: true,
-        autoplay: true,
-        swipeToSlide: true,
-    };
+
     // console.log(roomFacilities)
     return (
         <dialog id="facility_modal" className="modal ">
-            <div className="modal-box p-0 relative">
+            <div className="modal-box modal_box p-0 relative">
                 <div className="top_bar flex items-center justify-between bg-primary p-2 px-4 font-semibold">
                     <h4 className=" text-white text-xl flex items-center gap-2 uppercase"><span><FaChartArea /></span>room information</h4>
                     <form method="dialog">
@@ -35,56 +21,11 @@ const RoomFacilityModalBox = ({ aminities, room, closeModal }) => {
                 <div className="modult_containt ">
                     <div className="bg-white grid grid-cols-1 md:grid-cols-2">
                         <div className="">
-                            <div className="img_slider">
-                                <div className="h-44 md:h-40 lg:min-h-64 ">
-                                    {
-                                        images[0]?.imageUrl ?
-                                            <Image
-                                                src={images[0]?.imageUrl}
-                                                alt="logo"
-                                                width={400}
-                                                height={400}
-                                                className="w-full h-full md:rounded-b-md"
-                                            />
-                                            :
-                                            <Image
-                                                src={defaultImage}
-                                                alt="logo"
-                                                width={400}
-                                                height={400}
-                                                className="w-full h-full md:rounded-b-md"
-                                            />
-
-                                    }
-                                </div>
-                                {/* <div className="single_product_details">
-                                    <Slider {...settings}>
-                                        {
-                                            images.map((item, i) => {
-                                                return (
-                                                    <div key={i} className="relative">
-                                                        <Image
-                                                            src={item.imageUrl}
-                                                            alt={"image"}
-                                                            width={400}
-                                                            height={400}
-                                                            className="w-full "
-                                                        />
-
-                                                        <div className="flex items-center justify-center w-full absolute left-0 bottom-7">
-                                                            <h5 className="text-sm md:text-lg font-semibold text-center text-white bg-secondary p-1 md:p2 w-3/4 ">3100 low-rise</h5>
-                                                        </div>
-                                                    </div>
-                                                )
-                                            })
-                                        }
-                                    </Slider>
-                                </div> */}
-
-
+                            <div className="img_slider relative">
+                                <RoomImagesSlider data={images}></RoomImagesSlider>
+                                <h3 className="md:text-2xl absolute left-0 bottom-[-20px] py-3 w-full bg-white rounded-t-2xl text-center text-black">{title}</h3>
                             </div>
                             <div className="room_facility rounded-md p-5">
-                                <h3 className="md:text-2xl  text-center text-black">{title}</h3>
                                 <div className="bg-[#F8F8F8] p-2 px-4">
                                     <h6 className="text-center text-sm uppercase font-normal mb-3 text-primary">The highlights</h6>
                                     <div className="flex flex-wrap items-center gap-2">
