@@ -16,6 +16,7 @@ import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
 import RoomFacilityModalBox from "./RoomFacilityModalBox/RoomFacilityModalBox";
 import RefundPolicy from "./RefundPolicy/RefundPolicy";
+import NewRefundPolicy from "./RefundPolicy/NewRefundPolicy";
 
 const SelectedRoomCard = ({ room }) => {
     const router = useRouter()
@@ -24,8 +25,10 @@ const SelectedRoomCard = ({ room }) => {
     const startDate = searchParams.get('checkin');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
     const [openFacility, setOpenFacility] = useState(room)
+    const [openPolicy, setOpenPolicy] = useState(room?.policy)
     const cencelModal = () => {
         setOpenFacility(null)
+        setOpenPolicy(null)
     };
     // console.log(startDate)
     const handleSelectRoom = () => {
@@ -33,7 +36,7 @@ const SelectedRoomCard = ({ room }) => {
     };
 
 
-    const { _id, roomId, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    const { _id, roomId, policy, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
     const aminities = [
         {
             title: `${size} sq. ft.`,
@@ -62,9 +65,14 @@ const SelectedRoomCard = ({ room }) => {
     ]
     // console.log(room)
     const handleOpenModal = (room) => {
-        console.log(room)
+        // console.log(room)
         setOpenFacility(room)
         document?.getElementById('facility_modal')?.showModal()
+    }
+    const handleOpenPolicyModal = (room) => {
+        console.log(room?.policy)
+        setOpenPolicy(room?.policy)
+        document?.getElementById('refund_modal')?.showModal()
     }
 
     // Add 5 days to the initial date
@@ -131,7 +139,16 @@ const SelectedRoomCard = ({ room }) => {
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
                     <p className="text-xs font-semibold text-black my-2">REFUNDABLE  <span className="text-gray-500">( before {refundDate})</span> </p>
-                    <RefundPolicy></RefundPolicy>
+                    {/* <NewRefundPolicy policy={policy}></NewRefundPolicy> */}
+                    <button onClick={() => handleOpenPolicyModal(room)}  className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>More details on all policy options</span><span><IoIosArrowForward /></span></button> 
+                    {
+                        openPolicy &&
+                        <NewRefundPolicy
+                            policy={openPolicy}
+                            closeModal={cencelModal}
+                        // data={openPolicy}
+                        ></NewRefundPolicy>
+                    }
                 </div>
                 <div className="border-t-2 mt-2 pt-1">
                     <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>
