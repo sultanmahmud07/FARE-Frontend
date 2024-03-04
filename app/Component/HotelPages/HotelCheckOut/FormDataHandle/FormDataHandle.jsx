@@ -156,7 +156,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                         selectedRooms?.map((room, i) => {
                             // console.log(room)
                             return (
-                                <div className="l">
+                                <div key={i} className="l">
                                     <h5 className='capitalize mb-2'>{room?.title}</h5>
                                     <ul className='text-xs font-semibold ml-3 flex flex-col gap-1 list-decimal text-[#5A8695]'>
                                         {
