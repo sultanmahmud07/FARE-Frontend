@@ -42,7 +42,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
     ]
     // console.log("select", userData)
     return (
-        <div  className='flex flex-col gap-5 w-full'>
+        <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <div className="top_item flex flex-col md:flex-row gap-2 md:justify-between">
                     <div className="ll">
@@ -91,26 +91,26 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                             <span className="label-text text-sm">PRIMARY CONTACT</span>
                         </div>
                         <input
-                         onChange={(e) => setFromPrimaryData({
-                            ...fromPrimaryData,
-                            name: e.target.value,
-                        })}
+                            onChange={(e) => setFromPrimaryData({
+                                ...fromPrimaryData,
+                                name: e.target.value,
+                            })}
                             required
                             //  defaultValue={userData?.name}
-                              name='primary_name' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
+                            name='primary_name' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
                     </label>
                     <label className="form-control capitalize w-full ">
                         <div className="label">
                             <span className="label-text text-sm">MOBILE NUMBER</span>
                         </div>
                         <input
-                         onChange={(e) => setFromPrimaryData({
-                            ...fromPrimaryData,
-                            number: e.target.value,
-                        })} 
-                        required
-                        //  defaultValue={userData?.phone}
-                          name='primary_number' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
+                            onChange={(e) => setFromPrimaryData({
+                                ...fromPrimaryData,
+                                number: e.target.value,
+                            })}
+                            required
+                            //  defaultValue={userData?.phone}
+                            name='primary_number' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
                     </label>
                 </div>
             </div>
@@ -120,7 +120,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                     {
                         coupons.map((item, i) => {
                             return (
-                                <div id='box' key={item.id} className={`form-control bg-[#F1F1F1] hover:bg-[#E9F8FD] rounded  ${selectedCoupon === item.id ? 'bg-[#E9F8FD] ring  ring-secondary' : ''
+                                <div id='box' key={item.id} className={`form-control  bg-[#F1F1F1] hover:bg-[#E9F8FD] rounded  ${selectedCoupon === item.id ? 'bg-[#E9F8FD] ring  ring-secondary' : ''
                                     }`}
                                     onClick={() => handleCouponSelection(item.id)}>
                                     <label className="label flex gap-2 cursor-pointer p-3 w-full">
@@ -150,15 +150,35 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                 </div>
             </div>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
-                <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation policy</h2>
-                <div className="">
-                    <ul className='text-xs font-semibold ml-3 flex flex-col gap-1 list-decimal text-[#5A8695]'>
-                        <li>Before 72 hours of Check ln: Free Cancellation</li>
-                        <li>Before 24 hours of Check-in: 50% of the first night charge. </li>
-                        <li>Within 24 hours of Check-In: Full amount of first-night charge </li>
-                        <li>Before 72 hours of Check ln: Free Cancellation Failure to arrive at the Property will be treated as NO-SHOW and will incur the first night charge. </li>
-                        <li>During Blackout/ Long Holiday period Cancellation policy will not be applicable </li>
-                    </ul>
+                <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation & Refund policy</h2>
+                <div className="flex flex-col gap-4">
+                    {
+                        selectedRooms?.map((room, i) => {
+                            // console.log(room)
+                            return (
+                                <div className="l">
+                                    <h5 className='capitalize mb-2'>{room?.title}</h5>
+                                    <ul className='text-xs font-semibold ml-3 flex flex-col gap-1 list-decimal text-[#5A8695]'>
+                                        {
+                                            room?.policy.length > 0 ?
+                                                <>
+                                                    {
+                                                        room?.policy?.map((policy, i) => {
+                                                            return (
+                                                                <li key={i}>{policy?.item}</li>
+                                                            )
+                                                        })
+                                                    }
+                                                </>
+                                                :
+                                                <p>No policy found in this room.</p>
+                                        }
+
+                                    </ul>
+                                </div>
+                            )
+                        })
+                    }
                 </div>
             </div>
         </div>
