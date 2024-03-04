@@ -28,6 +28,8 @@ const SelectedRoomCard = ({ room }) => {
     const [openPolicy, setOpenPolicy] = useState(room?.policy)
     const cencelModal = () => {
         setOpenFacility(null)
+    };
+    const cencelModalPolicy = () => {
         setOpenPolicy(null)
     };
     // console.log(startDate)
@@ -145,7 +147,7 @@ const SelectedRoomCard = ({ room }) => {
                         openPolicy &&
                         <NewRefundPolicy
                             policy={openPolicy}
-                            closeModal={cencelModal}
+                            closeModal={cencelModalPolicy}
                         // data={openPolicy}
                         ></NewRefundPolicy>
                     }
