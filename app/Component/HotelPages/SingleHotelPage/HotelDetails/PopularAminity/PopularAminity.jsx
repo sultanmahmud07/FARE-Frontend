@@ -14,7 +14,7 @@ import pa11 from "@@/assets/single-hotel/populer-aminities/11.png"
 import pa12 from "@@/assets/single-hotel/populer-aminities/12.png"
 import gym from "@@/assets/single-hotel/populer-aminities/gym.png"
 
-const PopularAminity = () => {
+const PopularAminity = ({amenities}) => {
     const allAmenities = [
         {
           id: 1,
@@ -135,7 +135,7 @@ const PopularAminity = () => {
           },
     ]
         // Filter out items from allAmenities that also exist in selectAmenities
-        const filteredAmenities = allAmenities.filter(item => selectAmenities.some(selected => selected.id === item.id));
+        const filteredAmenities = allAmenities.filter(item => amenities.some(selected => selected.id === item.id));
   return (
     <div className="aminities my-2">
     <h4 className="text-[#1A1B1A] font-semibold py-2 md:py-6">Popular Amenities</h4>

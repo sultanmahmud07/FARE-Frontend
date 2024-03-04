@@ -10,7 +10,7 @@ import GuestReviewShow from "./GuestReviewShow/GuestReviewShow"
 
 const HotelDetails = ({ singleHotelData }) => {
   const [reviews, setReviews] = useState([])
-  const { hotelId, _id, name, images, price, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
+  const { hotelId, _id, name, images, price, amenities, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
 
   const fetchReviewData = async () => {
     try {
@@ -34,7 +34,7 @@ useEffect(() => {
         fetchReviewData()
     }
 }, [_id]);
-// console.log(facilities)
+// console.log(amenities)
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
       <div className="left_details md:col-span-4">
@@ -50,7 +50,7 @@ useEffect(() => {
           <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span>
         </div>
         {/* aminity */}
-     <PopularAminity></PopularAminity>
+     <PopularAminity amenities={amenities}></PopularAminity>
       </div>
       <div className="right_side md:col-span-2">
         <div className="bg-white">

@@ -355,12 +355,12 @@ const CheckAvailibilityBox = () => {
             </div>
             {/* This is calander show div  */}
             <div
-                className="date-picker-reservation   absolute  left-0 md:left-44 lg:left-60"
+                className="date-picker-reservation  absolute  left-0 md:left-44 lg:left-60"
                 style={{ display: isCalenderShown ? "block" : "none" }}
                 ref={datePickerRef}
             >
                 <DatePicker
-                    className="calender-body"
+                    className="calender-body z-10"
                     selected={start}
                     onChange={onChange}
                     startDate={start}

@@ -80,7 +80,9 @@ button.slick-arrow.slick-next {
 .modal_box .slick-dots {
   bottom: 30px !important;
 }
-
+.react-datepicker {
+  z-index: 10;
+}
 .blog_card{
     width: 90%;
 }
