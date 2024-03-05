@@ -12,6 +12,9 @@ import pa9 from "@@/assets/single-hotel/populer-aminities/9.png"
 import pa10 from "@@/assets/single-hotel/populer-aminities/10.png"
 import pa11 from "@@/assets/single-hotel/populer-aminities/11.png"
 import pa12 from "@@/assets/single-hotel/populer-aminities/12.png"
+import roomService from "@@/assets/single-hotel/populer-aminities/13.png"
+import business from "@@/assets/single-hotel/populer-aminities/14.png"
+import airport from "@@/assets/single-hotel/populer-aminities/15.png"
 import gym from "@@/assets/single-hotel/populer-aminities/gym.png"
 
 const PopularAminity = ({amenities}) => {
@@ -76,64 +79,24 @@ const PopularAminity = ({amenities}) => {
           name: "24/7 front desk",
           icon: pa12
         },
+        {
+          id: 13,
+          name: "Room service",
+          icon: roomService
+        },
+        {
+          id: 14,
+          name: "Business services",
+          icon: business
+        },
+        {
+          id: 15,
+          name: "Free airport shuttle",
+          icon: airport
+        },
       ]
       
-    const selectAmenities = [
-        {
-            id: 1,
-            name: "Pool",
-        },
-        {
-            id: 2,
-            name: "Breakfast",
-        },
-        {
-            id: 3,
-            name: "Free WiFi",
-        },
-        {
-            id: 4,
-            name: "Parking",
-        },
-        {
-            id: 5,
-            name: "Restaurant",
-        },
-        {
-            id: 6,
-            name: "SPA",
 
-        },
-        {
-            id: 7,
-            name: "Bar",
-
-        },
-        {
-            id: 8,
-            name: "Laundry",
-
-        },
-        {
-            id: 9,
-            name: "Housekeeping",
-
-        },
-        {
-            id: 10,
-            name: "Air conditioning",
-
-        },
-        {
-            id: 11,
-            name: "GYM",
-
-        },
-        {
-            id: 12,
-            name: "24/7 front desk"
-          },
-    ]
         // Filter out items from allAmenities that also exist in selectAmenities
         const filteredAmenities = allAmenities.filter(item => amenities.some(selected => selected.id === item.id));
   return (
@@ -152,7 +115,7 @@ const PopularAminity = ({amenities}) => {
                 className="w-6"
                 sizes="100vw"
               />
-              <p className="text-xs text-black">{item.name}</p>
+              <p className="text-xs text-center text-black">{item.name}</p>
             </div>
           )
         })

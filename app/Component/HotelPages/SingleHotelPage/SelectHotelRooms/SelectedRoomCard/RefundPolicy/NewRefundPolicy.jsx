@@ -48,13 +48,13 @@ const NewRefundPolicy = ({policy, closeModal}) => {
       <dialog id="refund_modal" className="modal ">
         <div className="modal-box p-0 relative">
           <div className="top_bar flex items-center justify-between bg-primary p-2 px-4 font-semibold">
-            <h4 className=" text-white text-xl flex items-center uppercase gap-2"><span><MdOutlineLocalPolice /></span>cancellation policies</h4>
+            <h4 className=" text-white text-xl flex items-center uppercase gap-2"><span><MdOutlineLocalPolice /></span>cancellation & refund policy</h4>
             <form method="dialog">
               <button  onClick={closeModal} className=" text-white mr-2 text-xl ">✕</button>
             </form>
           </div>
           <div className="modult_containt bg-white">
-            <h4 className=' p-2 rounded-md shadow text-center mb-2 uppercase w-full mt-5'>refundable & cancellation policy</h4>
+            {/* <h4 className=' p-2 rounded-md shadow text-center mb-2 uppercase w-full mt-5'>refundable & cancellation policy</h4> */}
             <ul className="list-disc flex mb-5 flex-col gap-4 ml-5 text-sm p-2 my-3">
               {
                 policy.map((item, i) => {

@@ -65,27 +65,14 @@ const SelectBoxWithContine = () => {
                                                 <div className="extra_services ">
                                                     <h6 onClick={handleExtranServiceOnOff} className="cursor-pointer mt-2 text-xs flex items-center gap-2">Extra Services <span><IoIosArrowDown /></span></h6>
                                                     <div className={`flex flex-col gap-2 mt-2 ${serviceOpen ? "block" : "hidden"}`}>
-                                                        <div className="service text-xs flex items-center justify-between">
+                                                        {/* <div className="service text-xs flex items-center justify-between">
                                                             <label className="cursor-pointer p-0 justify-start gap-2 label">
                                                                 <input type="checkbox" className="checkbox checkbox-xs checkbox-info" />
                                                                 <span className=" text-xs text-[#6D7991]">Room Clean</span>
                                                             </label>
                                                             <span className=" text-xs text-[#6D7991]">৳12 / Night</span>
-                                                        </div>
-                                                        <div className="service text-xs flex items-center justify-between">
-                                                            <label className="cursor-pointer p-0 justify-start gap-2 label">
-                                                                <input type="checkbox" className="checkbox checkbox-xs checkbox-info" />
-                                                                <span className=" text-xs text-[#6D7991]">Room Clean</span>
-                                                            </label>
-                                                            <span className=" text-xs text-[#6D7991]">৳12 / Night</span>
-                                                        </div>
-                                                        <div className="service text-xs flex items-center justify-between">
-                                                            <label className="cursor-pointer p-0 justify-start gap-2 label">
-                                                                <input type="checkbox" className="checkbox checkbox-xs checkbox-info" />
-                                                                <span className=" text-xs text-[#6D7991]">Room Clean</span>
-                                                            </label>
-                                                            <span className=" text-xs text-[#6D7991]">৳12 / Night</span>
-                                                        </div>
+                                                        </div> */}
+                                                        <span className="text-xs">No extra service available now</span>
                                                     </div>
                                                 </div>
                                             </div>

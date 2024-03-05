@@ -79,7 +79,7 @@ const SelectedRoomCard = ({ room }) => {
 
     // Add 5 days to the initial date
     const initialDate = new Date(startDate);
-    const newDate = new Date(initialDate.getTime() - 5 * 24 * 60 * 60 * 1000);
+    const newDate = new Date(initialDate.getTime() - 3 * 24 * 60 * 60 * 1000);
 
     // Format the date as "Month day" (e.g., "January 8")
     const options = { month: 'long', day: 'numeric' };
@@ -140,9 +140,11 @@ const SelectedRoomCard = ({ room }) => {
                 </div>
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
-                    <p className="text-xs font-semibold text-black my-2">REFUNDABLE  <span className="text-gray-500">( before {refundDate})</span> </p>
+                    <p className="text-xs font-semibold text-black my-2">REFUNDABLE 
+                     <span className="text-gray-500"> ( before {refundDate})</span>
+                      </p>
                     {/* <NewRefundPolicy policy={policy}></NewRefundPolicy> */}
-                    <button onClick={() => handleOpenPolicyModal(room)}  className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>More details on all policy options</span><span><IoIosArrowForward /></span></button> 
+                    <button onClick={() => handleOpenPolicyModal(room)}  className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>see More</span><span><IoIosArrowForward /></span></button> 
                     {
                         openPolicy &&
                         <NewRefundPolicy
