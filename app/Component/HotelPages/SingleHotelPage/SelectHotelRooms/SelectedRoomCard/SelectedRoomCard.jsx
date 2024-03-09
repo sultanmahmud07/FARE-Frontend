@@ -11,7 +11,7 @@ import f6 from "@@/assets/single-hotel/room-img/aminities/6.png"
 import f7 from "@@/assets/single-hotel/room-img/aminities/7.png"
 import f8 from "@@/assets/single-hotel/room-img/aminities/8.png"
 import { IoIosArrowForward } from "react-icons/io";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "@/Context/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
 import RoomFacilityModalBox from "./RoomFacilityModalBox/RoomFacilityModalBox";
@@ -25,7 +25,10 @@ const SelectedRoomCard = ({ room }) => {
     const startDate = searchParams.get('checkin');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
     const [openFacility, setOpenFacility] = useState(room)
+    const [newRoomPrices, setNewRoomPrices] = useState(null)
     const [openPolicy, setOpenPolicy] = useState(room?.policy)
+
+
     const cencelModal = () => {
         setOpenFacility(null)
     };
@@ -38,7 +41,7 @@ const SelectedRoomCard = ({ room }) => {
     };
 
 
-    const { _id, roomId, policy, bed_type, room_view_title, available, smoking, language, title, food_package, hotel_id, adult, availability, size, child, roomPrice, basePrice, discValue, roomFacilities, images } = room;
+    const { bed_type, room_view_title, available, smoking, title, food_package, adult, availability, size, roomPrice, basePrice, discValue, images } = room;
     const aminities = [
         {
             title: `${size} sq. ft.`,
@@ -84,6 +87,21 @@ const SelectedRoomCard = ({ room }) => {
     // Format the date as "Month day" (e.g., "January 8")
     const options = { month: 'long', day: 'numeric' };
     const refundDate = newDate.toLocaleDateString('en-US', options);
+
+    // ===============================================
+    //       This code for new price show 
+    // ===============================================
+    const parts = startDate.split('/');
+    const formattedDate = `${parts[1]}/${parts[0]}/${parts[2]}`;
+    useEffect(() => {
+        const availableRoom = availability?.find(item => item.availableDate === formattedDate);
+        //    console.log(availableRoom)
+        if (availableRoom) {
+            setNewRoomPrices(availableRoom);
+        }
+    }, [formattedDate, availability]);
+
+    // console.log(newRoomPrices)
     return (
         <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
@@ -140,11 +158,11 @@ const SelectedRoomCard = ({ room }) => {
                 </div>
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
-                    <p className="text-xs font-semibold text-black my-2">REFUNDABLE 
-                     <span className="text-gray-500"> ( before {refundDate})</span>
-                      </p>
+                    <p className="text-xs font-semibold text-black my-2">REFUNDABLE
+                        <span className="text-gray-500"> ( before {refundDate})</span>
+                    </p>
                     {/* <NewRefundPolicy policy={policy}></NewRefundPolicy> */}
-                    <button onClick={() => handleOpenPolicyModal(room)}  className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>see More</span><span><IoIosArrowForward /></span></button> 
+                    <button onClick={() => handleOpenPolicyModal(room)} className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>see More</span><span><IoIosArrowForward /></span></button>
                     {
                         openPolicy &&
                         <NewRefundPolicy
@@ -155,11 +173,11 @@ const SelectedRoomCard = ({ room }) => {
                     }
                 </div>
                 <div className="border-t-2 mt-2 pt-1">
-                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>
+                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{newRoomPrices?.discValues ? newRoomPrices?.discValues : discValue}% OFF </span>
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                    <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                    <p className="text-end text-red-500 text-xs font-semibold">Only {available} Room Left</p>
+                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices :  basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available :  available} Room Left</p>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
                         <button disabled={total_rooms == selectedRoom.length} onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
                     </div>

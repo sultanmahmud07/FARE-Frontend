@@ -14,7 +14,6 @@ import Cookies from 'js-cookie';
 
 const HotelCheckOut = () => {
     const [token, setToken] = useState(Cookies.get('token'))
-    // console.log(token)
     const router = useRouter()
     const searchParams = useSearchParams()
     const checkIn = searchParams.get('checkin');
@@ -109,9 +108,10 @@ const HotelCheckOut = () => {
                 console.error('Error fetching data:', error);
             }
         };
-
+     
         fetchData();
         fetchHotelData();
+       
     }, [userId, selectedRooms]);
     // Calculate the total price using reduce
     const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
@@ -187,7 +187,7 @@ const HotelCheckOut = () => {
     const handleSubmitCall = (e) => {
         handleSubmit(e);
     };
-    console.log(selectedRooms)
+    // console.log(hotelServices)
     return (
         <div className="pt-8 md:pt-12">
             <div className='main_container'>

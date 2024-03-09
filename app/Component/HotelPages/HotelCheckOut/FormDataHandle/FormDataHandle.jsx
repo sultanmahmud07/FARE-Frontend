@@ -3,6 +3,7 @@ import React, { useState } from 'react'
 import couponIcon from "@@/assets/payment2/coupon/icon.png"
 import Image from 'next/image'
 import Link from 'next/link'
+import ExtraServices from './ExtraServices/ExtraServices'
 
 const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setFromPrimaryData }) => {
     const [selectedCoupon, setSelectedCoupon] = useState(null);
@@ -114,7 +115,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                     </label>
                 </div>
             </div>
-            <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
+            {/* <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">amazing OFFERS</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-5">
                     {
@@ -148,7 +149,8 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                         })
                     }
                 </div>
-            </div>
+            </div> */}
+            <ExtraServices></ExtraServices>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation & Refund policy</h2>
                 <div className="flex flex-col gap-4">

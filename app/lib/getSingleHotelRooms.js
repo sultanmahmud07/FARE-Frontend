@@ -9,7 +9,7 @@ export default async function getSingleHotelRooms(props) {
         )
 
     if (!result.ok) {
-        throw new Error("Ther was an error fetching hotel room data")
+        throw new Error("There was an error fetching hotel room data")
     }
     return result.json();
 }
