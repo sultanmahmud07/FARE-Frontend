@@ -4,7 +4,7 @@ import getSearchHotels from '@/app/lib/getSearchHotels'
 import { AuthContext } from '@/Context/AuthProvider'
 
 const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd }) => {
-
+  const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
   const router = useRouter()
   const searchParams = useSearchParams()
   // Access the query parameters
@@ -36,7 +36,7 @@ const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms
     const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}&rooms=${rooms}&child_ages=${childAges}&total_rooms=${totalRooms}&adult=${adult}&child=${child}&total_guest=${totalGuest}`;
     // Construct the final URL
     const url = `/hotel/${slag}?${queryParams}`;
-
+    setSelectedRoom([])
     // // Push the route with the constructed URL
     router.replace(url);
     // const searchParams = {
