@@ -29,8 +29,9 @@ const SelectBoxWithContine = () => {
     // console.log(userData)
 
     const totalPrice = selectedRoom?.reduce((acc, room) => {
+        // console.log(room?.newRoomPrices?.price)
         // Parse the roomPrice to a number and add it to the accumulator
-        return acc + parseFloat(room.roomPrice);
+        return acc + parseFloat(room?.newRoomPrices?.price);
     }, 0); // Initial accumulator value is 0
 
 

@@ -16,9 +16,6 @@ const ExtraServices = () => {
     );
     const [hotelServices, setHotelServices] = useState(null);
     const [selectedExtraService, setSelectedExtraService] = useState([]);
-    const router = useRouter()
-    const searchParams = useSearchParams()
-    const checkIn = searchParams.get('checkin');
 
     const fetchHotelServicesData = async () => {
         try {
@@ -43,19 +40,7 @@ const ExtraServices = () => {
 
     const handleExtraServiceAdd = (item) => {
         const { _id, title, price } = item;
-        const isItemAlreadySelected = selectedExtraService.some(
-            (service) =>
-                service._id === _id
-        );
-        if (!isItemAlreadySelected) {
-            const newSelectedFacilities = [
-                ...selectedExtraService,
-                { title: title, _id: _id, price: price },
-            ];
-            setSelectedExtraService(newSelectedFacilities);
-        }
     };
-    // console.log(selectedExtraService)
     return (
         <div className={`box bg-white ${hotelServices?.length > 0 ? "block" : "hidden"} shadow-md rounded-md p-5 md:p-6`}>
             <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Extra Services</h2>
@@ -69,7 +54,7 @@ const ExtraServices = () => {
                                         <p className="flex flex-col gap-2 pt-2">
                                             <span className="text-sm text-center text-black">{item.title}</span>
                                             <span className="text-sm text-center text-black font-bold">BDT {item.price}</span>
-                                            <input checked={false} type="checkbox" className="checkbox absolute right-2 top-2 checkbox-success checkbox-xs" />
+                                            <input checked disabled type="checkbox" className="checkbox absolute right-2 top-2 checkbox-success checkbox-xs" />
                                         </p>
                                     </label>
                                 )

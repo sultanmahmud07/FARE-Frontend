@@ -36,9 +36,7 @@ const SelectedRoomCard = ({ room }) => {
         setOpenPolicy(null)
     };
     // console.log(startDate)
-    const handleSelectRoom = () => {
-        setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
-    };
+
 
 
     const { bed_type, room_view_title, available, smoking, title, food_package, adult, availability, size, roomPrice, basePrice, discValue, images } = room;
@@ -98,10 +96,25 @@ const SelectedRoomCard = ({ room }) => {
         //    console.log(availableRoom)
         if (availableRoom) {
             setNewRoomPrices(availableRoom);
+        }else{
+            setNewRoomPrices(null) 
         }
     }, [formattedDate, availability]);
 
-    // console.log(newRoomPrices)
+    // const handleSelectRoom = () => {
+    //     setSelectedRoom((prevSelectedRooms) => [...prevSelectedRooms, room]);
+    // };
+    const handleSelectRoom = () => {
+        const oldPrices = {
+            basePrice,
+            price:roomPrice,
+            available
+        }
+        const roomWithNewPrice = { ...room,  newRoomPrices:newRoomPrices ? newRoomPrices : oldPrices };
+        setSelectedRoom(prevSelectedRooms => [...prevSelectedRooms, roomWithNewPrice]);
+    };
+
+    // console.log(selectedRoom)
     return (
         <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
@@ -173,7 +186,7 @@ const SelectedRoomCard = ({ room }) => {
                     }
                 </div>
                 <div className="border-t-2 mt-2 pt-1">
-                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{newRoomPrices?.discValues ? newRoomPrices?.discValues : discValue}% OFF </span>
+                    <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{newRoomPrices?.discValues ? newRoomPrices?.discValues.toFixed(0) : discValue.toFixed(0)}% OFF </span>
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
                     <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices :  basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>

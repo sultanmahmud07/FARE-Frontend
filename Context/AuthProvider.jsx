@@ -16,6 +16,7 @@ const AuthProvider = ({ children }) => {
   const [selectedRoom, setSelectedRoom] = useState([]);
   const [searchClicked, setSearchClicked] = useState(false);
   const [userData, setUserData] = useState([]);
+  const [newRoomPrices, setNewRoomPrices] = useState(null)
 
 
   const handleRemoveRoom = (room) => {
@@ -56,7 +57,7 @@ const AuthProvider = ({ children }) => {
     setSelectedRoom,
     searchClicked,
     setSearchClicked,
-    handleRemoveRoom,
+    handleRemoveRoom, newRoomPrices, setNewRoomPrices
   };
   return (
     <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>

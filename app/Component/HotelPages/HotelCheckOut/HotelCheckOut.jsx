@@ -1,5 +1,5 @@
 "use client"
-
+import Swal from 'sweetalert2'
 import Image from "next/image";
 import Link from "next/link";
 import { BsExclamationCircle } from "react-icons/bs";
@@ -108,15 +108,15 @@ const HotelCheckOut = () => {
                 console.error('Error fetching data:', error);
             }
         };
-     
+
         fetchData();
         fetchHotelData();
-       
+
     }, [userId, selectedRooms]);
     // Calculate the total price using reduce
     const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
-        return acc + parseFloat(room.roomPrice);
+        return acc + parseFloat(room?.newRoomPrices?.price);
     }, 0); // Initial accumulator value is 0
 
     const totalPrice = totalRoomPrice * daysDifference
@@ -126,16 +126,20 @@ const HotelCheckOut = () => {
         e.preventDefault();
         setAgreedToTerms(false)
         const totalRoom = selectedRooms?.length
+        const parts1 = checkIn.split('/');
+        const parts2 = checkOut.split('/');
+        const formattedDateCheckIn = `${parts1[1]}/${parts1[0]}/${parts1[2]}`;
+        const formattedDateCheckOut = `${parts2[1]}/${parts2[0]}/${parts2[2]}`;
         const bookingData = {
-            check_in_date: checkIn,
-            check_out_date: checkOut,
+            check_in_date: formattedDateCheckIn,
+            check_out_date: formattedDateCheckOut,
             couponCode: "",
             primaryContact: fromPrimaryData,
             totalPrice: totalPrice,
             hotel: hotelData?._id,
             user: userData?._id,
             total_room: totalRoom,
-            total_days:  Number(daysDifference),
+            total_days: Number(daysDifference),
             total_child: Number(child),
             total_adult: Number(adult),
             rooms: roomIds,
@@ -160,9 +164,11 @@ const HotelCheckOut = () => {
             );
             console.log(response?.data);
             if (response?.data?.success) {
-                // console.log(response?.data?.message)
-
-                window.alert(response?.data?.message)
+                Swal.fire(
+                    'Good job!',
+                    `${response?.data?.message}`,
+                    'success'
+                )
                 // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}`;
                 router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.orderId}`)
             }
@@ -170,10 +176,25 @@ const HotelCheckOut = () => {
             setAgreedToTerms(true)
             console.error('Error Booking data:', error?.response?.data);
             if (error.response.data) {
+                // Swal.fire({
+                //     icon: "error",
+                //     title: "Oops...",
+                //     text: "Something went wrong!",
+                //     footer: `<p className='flex flex-col gap-1'>
+                //     ${
+                //         error.response.data.errorMessages.map(msg => <span className='text-red-500'>{msg?.message}</span>) 
+                //     }
+                //     <span className='text-red-500'>hello</span>
+                // </p>`
+                // });
                 error.response.data.errorMessages.map(msg => window.alert(msg?.message))
             } else {
-
-                window.alert(error.response.data.message)
+                // window.alert(error.response.data.message)
+                Swal.fire({
+                    icon: "error",
+                    title: "Oops...",
+                    text: "Something went wrong!",
+                });
             }
 
         }
@@ -284,7 +305,7 @@ const HotelCheckOut = () => {
                                     className=" hidden"
                                 />
                                 <p className="text-white">pay now                                                                       </p>
-                                <p className="text-white">BDT {totalPrice }</p>
+                                <p className="text-white">BDT {totalPrice}</p>
                             </div>
 
                         </div>
