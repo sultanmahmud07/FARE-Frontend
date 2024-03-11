@@ -10,11 +10,13 @@ import AboutUs from './Home/AboutUs/AboutUs'
 import OurPurpose from './Home/OurPurpose/OurPurpose'
 import Testimonial from './Home/Testimonial/Testimonial'
 import Blogs from './Home/Blogs/Blogs'
+import FareAds from './Home/Ads/Ads'
 
 const HotelPage = () => {
   return (
     <div>
         <Banner></Banner>
+        <FareAds></FareAds>
         <ExclusiveDeals></ExclusiveDeals>
         <ServiceShow></ServiceShow>
         <OurAccomodation></OurAccomodation>
