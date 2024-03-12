@@ -47,7 +47,10 @@ button.slick-arrow.slick-prev {
     width: 34px;
     height: 26px;
 }
-
+.add_container{
+  /* background-color: tomato; */
+  background-image: linear-gradient(to right, rgba(12, 186, 249, 0.695) , rgba(0, 0, 0, 0) );
+}
 button.slick-arrow.slick-next {
     background-color: #D5F1F1 !important;
     display: flex;

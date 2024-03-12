@@ -8,8 +8,8 @@ const Service = ({ data }) => {
 
 
     return (
-        <div className="single_count flex flex-col justify-center items-center md:my-10 p-5">
-           <div className="w-12 mb-4 bg-[#204F5E] p-[6px] rounded-md">
+        <div className="single_count flex flex-col justify-center items-center md:my-10 p-2 md:p-5">
+           <div className="w-9 md:w-12 mb-4 bg-[#204F5E] p-[6px] rounded-md">
            <Image
                 src={img}
                 alt="logo"
