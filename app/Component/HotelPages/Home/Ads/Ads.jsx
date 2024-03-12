@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import fareAds from "@@/assets/home-img/ads/ads.png";
 import Image from 'next/image';
+import { FaRegCirclePlay } from "react-icons/fa6";
 
 const FareAds = () => {
     const [showVideo, setShowVideo] = useState(false);
@@ -18,7 +19,10 @@ const FareAds = () => {
         <div id='fare_ads' className='my-2 md:my-8 mt-5 md:mt-10'>
             <div className="main_container">
                 <div className="relative">
-                    <div className="img-container cursor-pointer" onClick={handleClick}>
+                    <div className="img-container cursor-pointer relative" onClick={handleClick}>
+                        <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
+                            <span className='text-2xl md:text-4xl lg:text-5xl text-white font-bold'><FaRegCirclePlay /></span>
+                        </div>
                         <Image
                             src={fareAds}
                             alt="logo"
