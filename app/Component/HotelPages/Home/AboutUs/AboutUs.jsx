@@ -16,7 +16,7 @@ const AboutUs = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6">
                     <div className="w-full md:pr-32">
-                        <h4 className='text-2xl lg:text-3xl font-semibold my-3 md:mb-5'>Why over a million visitors choose us </h4>
+                        <h4 className='text-2xl lg:text-3xl font-semibold my-3 md:mb-5'>Why people do booking on Fare.com.bd</h4>
                         <div className="flex flex-col gap-4 md:gap-6 mt-3 lg:mt-5">
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 md:w-11 text-primary font-bold">01.</div>

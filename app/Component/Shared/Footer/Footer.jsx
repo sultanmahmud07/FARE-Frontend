@@ -174,7 +174,7 @@ const Footer = () => {
                             </div>
                         </div>
                         {!isValidEmail && <p className="text-red-500 text-sm">Please enter a valid email address.</p>} {/* Display error message when email is not valid */}
-                        <p className="text-[#FFFFFFE5]">Enter your email address for promotions and news.</p>
+                        <p className="text-[#FFFFFFE5] normal-case">Enter your email address for get promotions and news.</p>
                     </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-5  lg:gap-7 pt-5 text-[#FFFFFFE5] capitalize">

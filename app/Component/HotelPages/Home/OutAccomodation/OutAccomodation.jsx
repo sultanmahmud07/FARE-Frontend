@@ -11,7 +11,7 @@ const OurAccomodation = async () => {
             <div className="main_container">
                 <div className=''>
                     <div className='text-center md:py-5 md:mb-5'>
-                        <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>Our Best <span className='text-primary'>Accomodation</span></h2>
+                        <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>Our Best <span className='text-primary'>Accommodations</span></h2>
                     </div>
 
                     {/* projects card  */}

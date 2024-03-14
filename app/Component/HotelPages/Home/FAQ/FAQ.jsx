@@ -51,14 +51,15 @@ const FAQ = () => {
                             {"How do I book my room on Fare.com.bd?"}
                         </div>
                         <div className="collapse-content text-sm text-[]">
+                            <span className="font-semibold text-base mb-2">Please follow the below steps</span>
                             <ul className="list-disc">
-                                <li>Please follow the below steps</li>
+                                {/* <li>Please follow the below steps</li> */}
                                 <li>Click the <strong>Hotel is</strong> tab from our homepage.</li>
                                 <li>Enter your destination and expected date.</li>
-                                <li>Click the <strong>Search</strong> button. You will get a page with multiple hotel listings, which will make it easy to find the hotel of your choice</li>
+                                <li>Click the <strong>Search</strong> button. You will get a page with multiple hotel listings, which will make it easy to find the hotel of your choice.</li>
                                 <li>First, click on see details and get the full hotel details. Then select a room from the available rooms. </li>
-                                <li>hen click continue, and show a sign-in page (Dose not have an Account? Please Sign Up) which will take you to a booking page where you will need to update your information</li>
-                                <li>Finally, pay through your card or MFS to complete your booking</li>
+                                <li>Then click continue, and show a sign-in page (dose not have an account? please sign up) which will take you to a booking page where you will need to update your information.</li>
+                                <li>Finally, pay through your card or MFS to complete your booking.</li>
                                
                             </ul>
                         </div>

@@ -37,7 +37,7 @@ const ServiceShow = () => {
         {
             id: 4,
             title: "Standard Accomodation",
-            des: "Shelter, comfort, rest—a home away from home",
+            des: "Comfort and Luxury",
             img: img4,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -46,7 +46,7 @@ const ServiceShow = () => {
         {
             id: 5,
             title: "Safety & Security",
-            des: "Wake Up to Our Complimentary Breakfast",
+            des: "25 hours security, Fire exit, Fire extinguisher, CCTV in common areas.",
             img: img5,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -57,7 +57,7 @@ const ServiceShow = () => {
     return (
         <div id='services_show' className='mt-4 md:mt-12 py-5'>
             <div className="main_container">
-                <div className="md:flex grid grid-cols-2 gap-2 md:gap-5 gap-y-1 justify-between items-center">
+                <div className="md:grid-cols-5 grid grid-cols-2 gap-2 md:gap-5 gap-y-1 justify-between items-center">
                     {
                         serviceShow.map((data, i) => {
                             return (

@@ -32,11 +32,11 @@ const FareAds = () => {
                         />
                     </div> */}
                     <div className="img-container cursor-pointer relative" onClick={handleClick}>
-                        <div className="add_container absolute top-0 left-0 w-full h-full ">
+                        <div className="add_container rounded-md absolute top-0 left-0 w-full h-full ">
                             <div className="m-3 mt-4 md:m-20">
                                 <h3 className='text-sm md:text-4xl text-white md:my-4'>আপনার ভ্রমণ সহজ হোক</h3>
                             <h6 className='flex items-center gap-2 text-xs md:text-2xl text-white font-bold'>
-                                <span>Watch the film</span>
+                                <span>Take a look</span>
                             <span className=''><FaRegCirclePlay /></span>
 
                             </h6>

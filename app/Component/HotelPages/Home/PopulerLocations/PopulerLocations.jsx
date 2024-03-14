@@ -14,7 +14,7 @@ const PopulerLocations = async () => {
                 <div className="main_container ">
                     <div className='relative mx-12 md:mx-28'>
                         <div className='text-center md:py-5 md:mb-5 '>
-                            <h2 className='text-center text-2xl lg:text-4xl font-semibold pt-3 text-white'>One of the Most Popular Places in the Bangladesh</h2>
+                            <h2 className='text-center text-2xl lg:text-4xl font-semibold pt-3 text-white'>Most Popular Places in the Bangladesh</h2>
                         </div>
                         <div className="h-72 md:h-96">
                             {/* For design ============================== */}

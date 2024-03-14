@@ -19,7 +19,7 @@ const Banner2 = () => {
             </div>
             <div className="main_container">
               <div className="flex items-center justify-center flex-col gap-6 py-20">
-                <h2 className="text-xl md:text-3xl w-full md:w-3/4 text-center">Plan your vacation, Choose your Destination & make your reservation on Fare.com.bd</h2>
+                <h2 className="text-xl md:text-3xl w-full md:w-3/4 text-center">Plan your vacation, Choose your destination & make your booking on Fare.com.bd</h2>
                <Link href={"/"}> <button type="button" className="btn bg-white  md:mt-8 px-8 py-1 md:px-14 text-sm md:text-lg text-[#204F5E] hover:bg-primary hover:text-white transition">Book Now</button></Link>
               </div>
             </div>

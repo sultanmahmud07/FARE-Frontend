@@ -17,7 +17,7 @@ const Service = ({ data }) => {
                 className="w-full"
             />
            </div>
-            <h4 className="text-xs text-center md:text-sm md:my-2 font-bold">
+            <h4 className="text-xs capitalize text-center md:text-sm md:my-2 font-bold">
                 {title}
             </h4>
             <p className='text-xs text-center text-[#5A8695]'>{des}</p>

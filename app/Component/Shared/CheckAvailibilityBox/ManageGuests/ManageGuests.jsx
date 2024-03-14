@@ -192,6 +192,13 @@ const ManageGuests = ({roomData, setRoomData, handleCloseBox }) => {
                             <option value={3}>(3 years)</option>
                             <option value={4}>(4 years)</option>
                             <option value={5}>(5 years)</option>
+                            <option value={6}>(6 years)</option>
+                            <option value={7}>(7 years)</option>
+                            <option value={8}>(8 years)</option>
+                            <option value={9}>(9 years)</option>
+                            <option value={10}>(10 years)</option>
+                            <option value={11}>(11 years)</option>
+                            <option value={12}>(12 years)</option>
                           </select>
                         </div>
                         <span

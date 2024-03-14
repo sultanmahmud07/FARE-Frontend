@@ -14,7 +14,7 @@ const Blogs = async () => {
 //     fetchBlogData()
 //  }, [])
     return (
-        <div id='blogs' className='pb-5 md:pb-10 lg:pb-16'>
+        <div id='blogs' className={`pb-5 md:pb-10 lg:pb-16 ${blogsData?.data?.length > 0 ? "block" : "hidden"}`}>
             <div className="main_container">
                 <div className=''>
                     <div className='text-center md:py-5'>
