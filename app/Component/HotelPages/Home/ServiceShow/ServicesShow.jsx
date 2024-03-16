@@ -10,7 +10,7 @@ const ServiceShow = () => {
         {
             id: 1,
             title: "Best rate guarantee",
-            des: "Ensuring Your Savings, Confidence, and Satisfaction",
+            des: "Ensuring your savings, confidence, and satisfaction",
             img: img1,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -19,7 +19,7 @@ const ServiceShow = () => {
         {
             id: 2,
             title: "Flexible booking option",
-            des: "Enjoy Hassle-Free Bookings, Zero Hidden Costs Every Reservation",
+            des: "Enjoy hassle-free bookings, zero hidden costs every reservation",
             img: img2,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -28,7 +28,7 @@ const ServiceShow = () => {
         {
             id: 3,
             title: "Reservations 24/7",
-            des: "Reservations at Anyhour, Every Day, Effortlessly",
+            des: "Reservations at anyhow, every day, effortlessly",
             img: img3,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -37,7 +37,7 @@ const ServiceShow = () => {
         {
             id: 4,
             title: "Standard Accomodation",
-            des: "Comfort and Luxury",
+            des: "Comfort and luxury",
             img: img4,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
@@ -46,7 +46,7 @@ const ServiceShow = () => {
         {
             id: 5,
             title: "Safety & Security",
-            des: "25 hours security, Fire exit, Fire extinguisher, CCTV in common areas.",
+            des: "24 hours security, Fire exit, Fire extinguisher, CCTV in common areas.",
             img: img5,
             price: 6594,
             hotel: " AFTER HOURS RESIDENCE",
