@@ -148,7 +148,7 @@ button.slick-arrow.slick-next {
     background-color: #009CB9 !important;
 }
 .input{
-  background-color: white;
+  /* background-color: white; */
   border: none;
 }
 .input:focus{

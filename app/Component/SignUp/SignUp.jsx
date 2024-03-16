@@ -9,7 +9,13 @@ import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { MdOutlineMailOutline } from "react-icons/md";
+import { IoPhonePortraitOutline } from "react-icons/io5";
+import { CiUser } from "react-icons/ci";
+import logo from "@@/assets/logo/logo.png"
 import axios from "axios";
+import Image from "next/image";
+import { FcGoogle } from "react-icons/fc";
 
 const SignUp = () => {
   const [token, setToken] = useState(Cookies.get('token'))
@@ -97,6 +103,7 @@ const SignUp = () => {
       }
     } else {
       setPError("The phone field minimum 11 digits");
+      setDetailsButtonDisabled(false);
     }
   };
 
@@ -105,27 +112,38 @@ const SignUp = () => {
       <div className="flex justify-center items-center">
         <div className="card flex-shrink-0 w-full max-w-lg shadow-2xl bg-white text-gray-600">
           <div className="card-body">
-            {isLoading ? (
-              <div className="loader-line new-absulet"></div>
-            ) : (
-              <div className="h-[3px]"></div>
-            )}
             <div>
-              <h3 className="text-2xl font-bold text-gray-600 text-center">
+              <div className="img border-b flex items-center justify-center pb-3 border-gray-200">
+                <Image
+                  src={logo}
+                  alt="logo"
+                  width={200}
+                  height={100}
+                  className="w-1/4 md:rounded-b-md"
+                />
+              </div>
+              <h3 className="text-xl mt-2 font-bold text-[#1A1B1A] ">
                 Sign Up
               </h3>
             </div>
+
 
             <form onSubmit={handleSubmit(handleSigiUp)}>
               <div className="form-control">
                 <label className="label">
                   <span className="label-text font-semibold">Name</span>
                 </label>
-                <input
+               <div className="relative w-full">
+               <input
+                  placeholder="Enter your name"
                   type="text"
                   {...register("name", { required: true })}
-                  className="input input-bordered shadow input-sm"
+                  className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
                 />
+                 <span className=" absolute right-4 top-2 ">
+                 <CiUser />
+                  </span>
+               </div>
                 {errors.name && (
                   <span className="text-red-700">
                     Please provited your name
@@ -136,11 +154,17 @@ const SignUp = () => {
                 <label className="label">
                   <span className="label-text font-semibold">Email</span>
                 </label>
-                <input
-                  type="email"
-                  {...register("email", { required: true })}
-                  className="input input-bordered shadow input-sm"
-                />
+                <div className="relative w-full">
+                  <input
+                    placeholder="Enter your email"
+                    type="email"
+                    {...register("email", { required: true })}
+                    className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
+                  />
+                  <span className=" absolute right-4 top-2 ">
+                    <MdOutlineMailOutline />
+                  </span>
+                </div>
                 {errors.email && (
                   <span className="text-red-700">
                     Please provited your email
@@ -151,12 +175,17 @@ const SignUp = () => {
                 <label className="label">
                   <span className="label-text font-semibold">Phone</span>
                 </label>
-                <input
+               <div className="relative w-full"> 
+               <input
                   type="tel"
                   placeholder="+88 01********"
                   {...register("phone", { required: true })}
-                  className="input input-bordered shadow input-sm"
+                  className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
                 />
+                 <span className=" absolute right-4 top-2 ">
+                 <IoPhonePortraitOutline />
+                  </span>
+               </div>
                 {errors.phone && (
                   <span className="text-red-700">
                     Please provited your phone number
@@ -169,7 +198,8 @@ const SignUp = () => {
                 </label>
                 <div className="relative">
                   <input
-                    className="input input-bordered shadow input-sm  w-full"
+                    placeholder="Enter your password"
+                    className="input input-bordered bg-[#d8e7ff7d] rounded shadow input-sm  w-full"
                     type={showPassword ? "text" : "password"}
                     {...register("password", { required: true })}
                   />
@@ -204,11 +234,11 @@ const SignUp = () => {
               </div>
               <span className="py-1 text-center text-red-400">{msg}</span>
               <span className=" text-center text-red-700">{pError}</span>
-              <div className="form-control mt-6">
+              <div className="form-control mt-2">
                 <input
                   type="submit"
                   className="btn border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white"
-                  value="SignUp"
+                  value="Sign Up"
                   disabled={detailsButtonDisabled} // Disable the button when loading
                 />
               </div>
@@ -221,6 +251,12 @@ const SignUp = () => {
                     Sign In
                   </Link>
                 </span>
+              </div>
+              <div className="google_button flex items-center justify-center mt-2">
+                <button type="button" className="flex bg-blue-50 text-lg hover:bg-blue-100 p-1 px-4 rounded-full text-[#757575] items-center gap-3 justify-center">
+                  <span className="text-xl"><FcGoogle /></span>
+                  <span>Sign in with Google</span>
+                </button>
               </div>
             </div>
           </div>

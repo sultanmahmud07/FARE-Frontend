@@ -3,29 +3,32 @@ import React, { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { AiOutlineEye } from "react-icons/ai";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
-
+import { MdOutlineMailOutline } from "react-icons/md";
+import logo from "@@/assets/logo/logo.png"
 import axios from "axios";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
 import { AuthContext } from "@/Context/AuthProvider";
+import Image from "next/image";
+import { FcGoogle } from "react-icons/fc";
 
 const SignIn = () => {
   const [token, setToken] = useState(Cookies.get('token'))
   const [preRoute, setPreRoute] = useState(
     () => {
-        if (typeof window !== 'undefined') {
-            const userIdFromLocalStorage = localStorage.getItem('pre_route');
-            return userIdFromLocalStorage
-        }
+      if (typeof window !== 'undefined') {
+        const userIdFromLocalStorage = localStorage.getItem('pre_route');
+        return userIdFromLocalStorage
+      }
     }
-);
-const {  UserProfileData } = useContext(AuthContext)
-const router = useRouter();
-if (token) {
-  router.push(preRoute ? `${preRoute}` : "/")
-}
+  );
+  const { UserProfileData } = useContext(AuthContext)
+  const router = useRouter();
+  if (token) {
+    router.push(preRoute ? `${preRoute}` : "/")
+  }
   const [detailsButtonDisabled, setDetailsButtonDisabled] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [msg, setMsg] = useState(null);
@@ -64,15 +67,15 @@ if (token) {
         }
         // Set a cookie
         Cookies.set('token', token, { expires: 7 }); // expires in 7 days
-        if(preRoute){
+        if (preRoute) {
           router.push(preRoute);
-        }else{
+        } else {
 
           router.push("/dashboard");
         }
 
         if (typeof window !== 'undefined') {
-        localStorage.removeItem("pre_route");
+          localStorage.removeItem("pre_route");
         }
         // page reload 
         // window.location.reload()
@@ -81,12 +84,12 @@ if (token) {
     } catch (error) {
       console.log(error?.response?.data)
       setMsg(error?.response?.data?.message);
-      if(error?.response?.data){
-        error?.response?.data?.errorMessages?.map(msg =>  window.alert(msg?.message))
-    }else{
+      if (error?.response?.data) {
+        error?.response?.data?.errorMessages?.map(msg => window.alert(msg?.message))
+      } else {
 
         window.alert(error?.response?.data?.message)
-    }
+      }
       setIsLoading(false);
       setDetailsButtonDisabled(false);
     }
@@ -118,7 +121,16 @@ if (token) {
               <div className="h-[3px]"></div>
             )}
             <div>
-              <h3 className="text-2xl font-bold text-gray-600 text-center">
+              <div className="img border-b flex items-center justify-center pb-3 border-gray-200">
+                <Image
+                  src={logo}
+                  alt="logo"
+                  width={200}
+                  height={100}
+                  className="w-1/3 md:rounded-b-md"
+                />
+              </div>
+              <h3 className="text-xl my-2 font-bold text-[#1A1B1A] ">
                 Sign In
               </h3>
             </div>
@@ -128,11 +140,17 @@ if (token) {
                 <label className="label">
                   <span className="label-text font-semibold">Email</span>
                 </label>
-                <input
-                  type="email"
-                  {...register("email", { required: true })}
-                  className="input input-bordered shadow"
-                />
+                <div className="relative w-full">
+                  <input
+                    placeholder="Enter your email"
+                    type="email"
+                    {...register("email", { required: true })}
+                    className="input bg-[#d8e7ff7d] rounded w-full input-bordered shadow"
+                  />
+                  <span className=" absolute text-xl right-4 top-4 ">
+                    <MdOutlineMailOutline />
+                  </span>
+                </div>
                 {errors.email && (
                   <span className="text-red-700">
                     Please provited your email
@@ -145,14 +163,15 @@ if (token) {
                 </label>
                 <div className="relative">
                   <input
-                    className="input input-bordered shadow w-full"
+                    placeholder="Enter your password"
+                    className="input bg-[#d8e7ff7d] rounded input-bordered shadow w-full"
                     type={showPassword ? "text" : "password"}
                     {...register("password", { required: true })}
                   />
                   <button
                     type="button"
                     onClick={togglePasswordVisibility}
-                    className="focus:outline-none absolute right-4 top-4 "
+                    className="focus:outline-none absolute text-xl right-4 top-4 "
                   >
                     {showPassword ? (
                       <AiOutlineEyeInvisible />
@@ -178,7 +197,7 @@ if (token) {
                   type="submit"
                   className="btn border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white"
                   value="Sign In"
-                disabled={detailsButtonDisabled}
+                  disabled={detailsButtonDisabled}
                 />
               </div>
             </form>
@@ -190,6 +209,12 @@ if (token) {
                     Sign Up
                   </Link>
                 </span>
+              </div>
+              <div className="google_button flex items-center justify-center mt-2">
+                <button type="button" className="flex bg-blue-50 text-lg hover:bg-blue-100 p-1 px-4 rounded-full text-[#757575] items-center gap-3 justify-center">
+                  <span className="text-xl"><FcGoogle /></span>
+                  <span>Sign in with Google</span>
+                </button>
               </div>
             </div>
           </div>
