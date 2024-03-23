@@ -32,7 +32,7 @@ const Accomadation = ({ data }) => {
 
     // console.log("Top Hotels:", data)
     return (
-        <div className='p-1 rounded-md bg-white'>
+        <div className='p-1 rounded-md bg-white relative pb-14'>
             <div className="img relative lg:h-60">
                 <div className="absolute top-2 right-2 bg-white flex items-center gap-2 rounded-2xl px-2 font-semibold text-sm">
                     <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
@@ -78,7 +78,7 @@ const Accomadation = ({ data }) => {
                 <p className='text-sm text-[#5A8695]'>{description.slice(0, 70)}</p>
                 <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2 md:mt-3'><span className='text-base'><IoLocationSharp /></span><span>{address}</span></p>
             </div>
-            <div className="bottom flex justify-between items-center border-t-2 p-2 text-[#204F5E] text-xl  font-semibold">
+            <div className="bottom absolute bottom-0 left-0 w-full bg-white flex justify-between items-center border-t-2 p-2 text-[#204F5E] text-xl  font-semibold">
                 <p> BDT {price ? price.toFixed(0) : 0.00}<span className='text-sm font-normal'>/per night</span></p>
                 <Link href={url}><button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button></Link>
             </div>

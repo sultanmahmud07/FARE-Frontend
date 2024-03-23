@@ -23,7 +23,7 @@ import Cookies from 'js-cookie';
 import { BASEURL } from "@/Constant";
 import axios from 'axios';
 import { AuthContext } from "@/Context/AuthProvider";
-
+import { getAuth, signOut } from "firebase/auth";
 
 const Navbar = () => {
   const router = useRouter();
@@ -151,6 +151,13 @@ const Navbar = () => {
 
     // Remove a cookie
     Cookies.remove('token');
+    const auth = getAuth();
+    signOut(auth).then(() => {
+      // Sign-out successful.
+    }).catch((error) => {
+      console.log(error)
+      // An error happened.
+    });
     //  console.log("Cookie Removed");
     router.push("/login");
     // page reload 

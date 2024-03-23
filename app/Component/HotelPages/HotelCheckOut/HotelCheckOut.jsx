@@ -171,6 +171,7 @@ const HotelCheckOut = () => {
                 )
                 // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}`;
                 router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.orderId}`)
+                localStorage.removeItem('selected_rooms')
             }
         } catch (error) {
             setAgreedToTerms(true)

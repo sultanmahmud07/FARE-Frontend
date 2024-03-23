@@ -1,0 +1,91 @@
+"use client"
+import { FcGoogle } from "react-icons/fc";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { useState } from "react";
+import { BASEURL } from "@/Constant";
+import axios from "axios";
+import { jwtDecode } from "jwt-decode";
+import Cookies from 'js-cookie';
+import { useRouter, usePathname } from "next/navigation";
+import auth from "@/firebase.config";
+
+const GoogleSignIn = () => {
+    const [preRoute, setPreRoute] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const userIdFromLocalStorage = localStorage.getItem('pre_route');
+                return userIdFromLocalStorage
+            }
+        }
+    );
+    const [userInfo, setUserInfo] = useState("")
+    const provider = new GoogleAuthProvider();
+    const router = useRouter();
+
+    const handleGoogleSignIn = async () => {
+        signInWithPopup(auth, provider)
+            .then((result) => {
+                // console.log(result?._tokenResponse, 'gppgle result..')
+                if (result?._tokenResponse) {
+                    setUserInfo(result?._tokenResponse)
+                }
+            })
+        try {
+            // console.log(userInfo)
+            const data = {
+                name: userInfo?.displayName,
+                email: userInfo?.email,
+                emailVerified: userInfo?.emailVerified,
+            }
+            const response = await axios.post(`${BASEURL}/auth/social-login`, data,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: localStorage.getItem("token")
+                    }
+                }
+            );
+            // console.log(response?.data,'social response');
+            const decodedToken = jwtDecode(response?.data?.data?.accessToken);
+
+            console.log(decodedToken, 'decodedToken')
+
+
+            if (response?.data?.success) {
+                window.alert(response?.data?.message)
+                // console.log(decodedToken)
+
+                // if (typeof window !== 'undefined') {
+                //     localStorage.setItem("user_id", decodedToken?.userId);
+                //     localStorage.setItem("token", response?.data?.data?.accessToken);
+                // }
+            }
+            // Cookies.set('token', response?.data?.data?.accessToken, { expires: 7 }); // expires in 7 days
+            // if (preRoute) {
+            //     router.push(preRoute);
+            // } else {
+
+            //     router.push("/dashboard");
+            // }
+
+            // if (typeof window !== 'undefined') {
+            //     localStorage.removeItem("pre_route");
+            // }
+        } catch (error) {
+            console.error('Google:', error);
+        }
+    };
+
+    //   console.log(userInfo)
+    return (
+        <div className="google_button flex items-center justify-center mt-2">
+            <button onClick={handleGoogleSignIn} type="button" className="flex bg-blue-50 text-lg hover:bg-blue-100 p-1 px-4 rounded-full text-[#757575] items-center gap-3 justify-center">
+                <span className="text-xl"><FcGoogle /></span>
+                <span>Sign in with Google</span>
+            </button>
+        </div>
+    )
+}
+
+export default GoogleSignIn

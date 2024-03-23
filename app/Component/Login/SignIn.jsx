@@ -12,7 +12,7 @@ import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
 import { AuthContext } from "@/Context/AuthProvider";
 import Image from "next/image";
-import { FcGoogle } from "react-icons/fc";
+import GoogleSignIn from "../Shared/GoogleSignIn/GoogleSignIn";
 
 const SignIn = () => {
   const [token, setToken] = useState(Cookies.get('token'))
@@ -210,12 +210,7 @@ const SignIn = () => {
                   </Link>
                 </span>
               </div>
-              <div className="google_button flex items-center justify-center mt-2">
-                <button type="button" className="flex bg-blue-50 text-lg hover:bg-blue-100 p-1 px-4 rounded-full text-[#757575] items-center gap-3 justify-center">
-                  <span className="text-xl"><FcGoogle /></span>
-                  <span>Sign in with Google</span>
-                </button>
-              </div>
+              <GoogleSignIn></GoogleSignIn>
             </div>
           </div>
         </div>
