@@ -24,6 +24,7 @@ import { BASEURL } from "@/Constant";
 import axios from 'axios';
 import { AuthContext } from "@/Context/AuthProvider";
 import { getAuth, signOut } from "firebase/auth";
+import auth from "@/firebase.config";
 
 const Navbar = () => {
   const router = useRouter();
@@ -151,7 +152,6 @@ const Navbar = () => {
 
     // Remove a cookie
     Cookies.remove('token');
-    const auth = getAuth();
     signOut(auth).then(() => {
       // Sign-out successful.
     }).catch((error) => {

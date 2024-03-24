@@ -49,29 +49,26 @@ const GoogleSignIn = () => {
             // console.log(response?.data,'social response');
             const decodedToken = jwtDecode(response?.data?.data?.accessToken);
 
-            console.log(decodedToken, 'decodedToken')
-
-
+            // console.log(decodedToken, 'decodedToken')
             if (response?.data?.success) {
-                window.alert(response?.data?.message)
-                // console.log(decodedToken)
+                console.log(decodedToken)
 
-                // if (typeof window !== 'undefined') {
-                //     localStorage.setItem("user_id", decodedToken?.userId);
-                //     localStorage.setItem("token", response?.data?.data?.accessToken);
-                // }
+                if (typeof window !== 'undefined') {
+                    localStorage.setItem("user_id", decodedToken?._id);
+                    localStorage.setItem("token", response?.data?.data?.accessToken);
+                }
             }
-            // Cookies.set('token', response?.data?.data?.accessToken, { expires: 7 }); // expires in 7 days
-            // if (preRoute) {
-            //     router.push(preRoute);
-            // } else {
+            Cookies.set('token', response?.data?.data?.accessToken, { expires: 7 }); // expires in 7 days
+            if (preRoute) {
+                router.push(preRoute);
+            } else {
 
-            //     router.push("/dashboard");
-            // }
+                router.push("/dashboard");
+            }
 
-            // if (typeof window !== 'undefined') {
-            //     localStorage.removeItem("pre_route");
-            // }
+            if (typeof window !== 'undefined') {
+                localStorage.removeItem("pre_route");
+            }
         } catch (error) {
             console.error('Google:', error);
         }
