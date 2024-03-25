@@ -66,27 +66,37 @@ const SignUp = () => {
           registerData
         );
         console.log(response.data.data);
-        const id = response?.data?.data?.newUser?._id;
-        const name = response?.data?.data?.newUser?.name;
-        const token = response?.data?.data?.accessToken;
+        const email = response?.data?.data?.newUser?.email;
 
-        if (response?.data?.data?.accessToken) {
+        if (email) {
           setMsg(null);
-          localStorage.setItem("user_id", id);
-          localStorage.setItem("user_name", name);
-          localStorage.setItem("token", token);
-          // Set a cookie
-          Cookies.set('token', token, { expires: 7 }); // expires in 7 days
-          if (preRoute) {
-            router.push(preRoute);
-          } else {
-            console.log("hello")
-            router.push("/dashboard");
-          }
+          localStorage.setItem("email", email);
+          router.push("/email-verify");
           localStorage.removeItem("pre_route");
-          // page reload 
-          // window.location.reload()
         }
+        // const id = response?.data?.data?.newUser?._id;
+        // const name = response?.data?.data?.newUser?.name;
+        // const token = response?.data?.data?.accessToken;
+
+        // if (response?.data?.data?.accessToken) {
+        //   setMsg(null);
+        //   localStorage.setItem("user_id", id);
+        //   localStorage.setItem("user_name", name);
+        //   localStorage.setItem("token", token);
+        //   localStorage.setItem("email", email);
+        //   // Set a cookie
+        //   Cookies.set('token', token, { expires: 7 }); // expires in 7 days
+        //   if (preRoute) {
+        //     router.push(preRoute);
+        //   } else {
+        //     console.log("hello")
+        //     router.push("/dashboard");
+        //   }
+        //   localStorage.removeItem("pre_route");
+        //   // page reload 
+        //   // window.location.reload()
+        // }
+      
 
         return <div>Loading................</div>;
       } catch (error) {

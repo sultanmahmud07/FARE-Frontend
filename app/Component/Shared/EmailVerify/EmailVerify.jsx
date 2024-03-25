@@ -4,15 +4,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useRouter } from "next/navigation";
+import Cookies from 'js-cookie';
 import { BASEURL } from "@/Constant";
+import { jwtDecode } from "jwt-decode";
 
 const EmailVerify = () => {
-    const email = "hello@gmail.com";
-    const token = "ase";
+    const router = useRouter()
+    const [email, setEmail] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const emailFromLocalStorage = localStorage.getItem('email');
+                return emailFromLocalStorage
+            }
+        }
+    );
+    const [preRoute, setPreRoute] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const userIdFromLocalStorage = localStorage.getItem('pre_route');
+                return userIdFromLocalStorage
+            }
+        }
+    );
+    // const email = "hello@gmail.com";
     const [verificationCode, setVerificationCode] = useState('');
-    const [timer, setTimer] = useState(30); // Initial countdown timer value
+    const [timer, setTimer] = useState(5); // Initial countdown timer value
     const [resendDisabled, setResendDisabled] = useState(true);
-    const [inputValues, setInputValues] = useState(['', '', '', '']);
+    // const [inputValues, setInputValues] = useState(['', '', '', '']);
+    const [inputValues, setInputValues] = useState(null);
 
     useEffect(() => {
         const interval = setInterval(() => {
@@ -33,44 +53,72 @@ const EmailVerify = () => {
         const code = newInputValues.join('');
         setVerificationCode(code);
     };
-
+    //=====================================================
+    //<<<<< This code for Email Varification >>>>>>>>>
+    //=====================================================
     const LoginWithOtp = async (event) => {
         event.preventDefault();
         const data = {
-            verificationCode: verificationCode,
+            verificationCode: inputValues,
         }
-        console.log(data)
+        // console.log(data)
         try {
             const response = await axios.post(`${BASEURL}/user/verify-user`, data);
-          
-            console.log(response.data)
-            // const token = response?.data?.data?.accessToken;
-            // const userId = response?.data?.data?.user?._id;
-            // const isVerified = response?.data?.data?.user?.isVerified;
-      
-            // if (response.data.success == true) {
-            //   localStorage.setItem("token", token);
-            //   localStorage.setItem("user_id", userId);
-            //   localStorage.setItem("isVerified", isVerified);
-            //   // localStorage.removeItem("email");
-            //   navigate("/");
-            // }
+
+            console.log(response?.data)
+            const decodedToken = jwtDecode(response?.data?.data?.accessToken);
+            console.log(decodedToken)
+            const id = decodedToken?._id;
+            const name = decodedToken?.name;
+            const token = response?.data?.data?.accessToken;
+
+            if (name) {
+              setInputValues(null);
+              localStorage.setItem("user_id", id);
+              localStorage.setItem("user_name", name);
+              localStorage.setItem("token", token);
+              // Set a cookie
+              Cookies.set('token', token, { expires: 7 }); // expires in 7 days
+              if (preRoute) {
+                router.push(preRoute);
+              } else {
+                console.log("hello")
+                router.push("/dashboard");
+              }
+              localStorage.removeItem("pre_route");
+              localStorage.removeItem("email");
+            }else(
+                window.alert("Unauthorize")
+            )
             return response.data;
-          } catch (error) {
-          
+        } catch (error) {
+
+            console.log(error);
+            throw new Error(error);
+        }
+    };
+    //=====================================================
+    //<<<<< This code for Email resend >>>>>>>>>
+    //=====================================================
+    const handleResend = async () => {
+        const data = {
+            email: email,
+        }
+        try {
+            const response = await axios.post(`${BASEURL}/user/resend-verification-code`, data);
+
+            console.log(response.data)
+            // Reset timer and any other necessary state
+            setTimer(5);
+            setResendDisabled(true);
+            setInputValues(null)
+            return response.data;
+        } catch (error) {
+
             console.log(error.response.data);
             throw new Error(error.response.data.message);
-          }
+        }
     };
-
-    const handleResend = () => {
-        // Reset timer and any other necessary state
-        setTimer(30);
-        setResendDisabled(true);
-        // Send verification code again
-        console.log("Resending verification code...");
-    };
-    console.log(verificationCode);
     return (
         <>
             <div className="h-screen flex justify-center items-center">
@@ -90,17 +138,17 @@ const EmailVerify = () => {
                         <div className="">
                             <div>
                                 <h3 className="text-2xl md:my-3 font-bold capitalize">
-                                Enter Verification Code
+                                    Enter Verification Code
                                 </h3>
                                 <p className="text-xs font-semibold my-2 md:my-5">
                                     The SMS with a verification code was sent to the specified{" "}
-                                    <span className="font-bold">{email}</span>. If this number is
+                                    <span className="font-bold text-black">{email}</span>. If this number is
                                     not yours and you misspelled it, click edit.
                                 </p>
                             </div>
 
                             <form onSubmit={LoginWithOtp}>
-                                <div className="input_box grid grid-cols-4 gap-8 my-3">
+                                {/* <div className="input_box grid grid-cols-4 gap-8 my-3">
                                     {inputValues.map((value, index) => (
                                         <input
                                             key={index}
@@ -113,20 +161,30 @@ const EmailVerify = () => {
                                             className="input bg-[#d8e7ff7d] text-center font-bold text-xl w-full  input-bordered"
                                         />
                                     ))}
+                                </div> */}
+                                <div className="input_box  my-3">
+                                    <input
+                                        type="number"
+                                        placeholder="0"
+                                        value={inputValues}
+                                        onChange={(e) => setInputValues(e.target.value)}
+                                        required
+                                        className="input bg-[#d8e7ff7d] text-center font-bold text-xl w-full  input-bordered"
+                                    />
                                 </div>
                                 <div id="time_count" className="text-[#64748B] text-sm pt-4">
                                     {timer > 0
-                                     ? 
-                                     <span>{`Send again in ${timer} seconds`}</span>
-                                      :
-                                      <span
-                                      onClick={handleResend}
-                                      className="text-green-600 cursor-pointer font-semibold my-2 text-sm"
-                                  // className="btn border-none bg-gradient-to-r from-[#199332] to-[#5CB324] hover:bg-gradient-to-r text-lg hover:from-[#5CB324] hover:to-[#199332] transition text-white"
-                                  >
-                                      Re-Send
-                                  </span>
-                                       }
+                                        ?
+                                        <span>{`Send again in ${timer} seconds`}</span>
+                                        :
+                                        <span
+                                            onClick={handleResend}
+                                            className="text-green-600 cursor-pointer font-semibold my-2 text-sm"
+                                        // className="btn border-none bg-gradient-to-r from-[#199332] to-[#5CB324] hover:bg-gradient-to-r text-lg hover:from-[#5CB324] hover:to-[#199332] transition text-white"
+                                        >
+                                            Re-Send
+                                        </span>
+                                    }
                                 </div>
                                 {/* {
                                     resendDisabled &&
