@@ -1,4 +1,5 @@
-import EmailVerify from "../Component/EmailVerify/EmailVerify";
+import EmailVerify from "../Component/Shared/EmailVerify/EmailVerify";
+
 
 
 export default function page  () {

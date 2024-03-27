@@ -8,6 +8,7 @@ import { jwtDecode } from "jwt-decode";
 import Cookies from 'js-cookie';
 import { useRouter, usePathname } from "next/navigation";
 import auth from "@/firebase.config";
+import { toast } from "react-hot-toast";
 
 const GoogleSignIn = () => {
     const [preRoute, setPreRoute] = useState(
@@ -22,58 +23,100 @@ const GoogleSignIn = () => {
     const provider = new GoogleAuthProvider();
     const router = useRouter();
 
+    // const handleGoogleSignIn = async () => {
+    //     signInWithPopup(auth, provider)
+    //         .then((result) => {
+    //             console.log(result, 'gppgle result..')
+    //             if (result?._tokenResponse) {
+    //                 setUserInfo(result?._tokenResponse)
+    //             }
+    //         })
+    //     try {
+    //         // console.log(userInfo)
+    //         const data = {
+    //             name: userInfo?.displayName,
+    //             email: userInfo?.email,
+    //             emailVerified: userInfo?.emailVerified,
+    //         }
+    //         const response = await axios.post(`${BASEURL}/auth/social-login`, data,
+    //             {
+    //                 headers: {
+    //                     Accept: 'application/json',
+    //                     'Content-Type': 'application/json',
+    //                     Authorization: localStorage.getItem("token")
+    //                 }
+    //             }
+    //         );
+    //         // console.log(response?.data,'social response');
+    //         const decodedToken = jwtDecode(response?.data?.data?.accessToken);
+
+    //         // console.log(decodedToken, 'decodedToken')
+    //         if (response?.data?.success) {
+    //             console.log(decodedToken)
+
+    //             if (typeof window !== 'undefined') {
+    //                 localStorage.setItem("user_id", decodedToken?._id);
+    //                 localStorage.setItem("token", response?.data?.data?.accessToken);
+    //             }
+    //         }
+    //         Cookies.set('token', response?.data?.data?.accessToken, { expires: 7 }); // expires in 7 days
+    //         if (preRoute) {
+    //             router.push(preRoute);
+    //         } else {
+
+    //             router.push("/dashboard");
+    //         }
+
+    //         if (typeof window !== 'undefined') {
+    //             localStorage.removeItem("pre_route");
+    //         }
+    //     } catch (error) {
+    //         console.error('Google:', error);
+    //     }
+    // };
     const handleGoogleSignIn = async () => {
-        signInWithPopup(auth, provider)
-            .then((result) => {
-                // console.log(result?._tokenResponse, 'gppgle result..')
-                if (result?._tokenResponse) {
-                    setUserInfo(result?._tokenResponse)
-                }
-            })
-        try {
-            // console.log(userInfo)
+        signInWithPopup(auth, provider).then(async (result) => {
+          const user = result?.user;
+          if (user) {
             const data = {
-                name: userInfo?.displayName,
-                email: userInfo?.email,
-                emailVerified: userInfo?.emailVerified,
-            }
-            const response = await axios.post(`${BASEURL}/auth/social-login`, data,
-                {
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization: localStorage.getItem("token")
-                    }
-                }
+              name: user?.displayName,
+              email: user?.email,
+              emailVerified: user?.emailVerified,
+            };
+            const response = await axios.post(
+              `${BASEURL}/auth/social-login`,
+              data,
+              {
+                headers: {
+                  Accept: "application/json",
+                  "Content-Type": "application/json",
+                  Authorization: localStorage.getItem("token"),
+                },
+              }
             );
-            // console.log(response?.data,'social response');
-            const decodedToken = jwtDecode(response?.data?.data?.accessToken);
-
-            // console.log(decodedToken, 'decodedToken')
-            if (response?.data?.success) {
-                console.log(decodedToken)
-
-                if (typeof window !== 'undefined') {
-                    localStorage.setItem("user_id", decodedToken?._id);
-                    localStorage.setItem("token", response?.data?.data?.accessToken);
-                }
+            const accessToken = response?.data?.data?.accessToken;
+            const message = response?.data?.message;
+            const success = response?.data?.success;
+            const decodedToken = jwtDecode(accessToken);
+            if (success) {
+              toast.success(message);
+              if (typeof window !== "undefined") {
+                localStorage.setItem("user_id", decodedToken?._id);
+                localStorage.setItem("token", response?.data?.data?.accessToken);
+              }
             }
-            Cookies.set('token', response?.data?.data?.accessToken, { expires: 7 }); // expires in 7 days
+            Cookies.set("token", response?.data?.data?.accessToken, { expires: 7 });
             if (preRoute) {
-                router.push(preRoute);
+              router.push(preRoute);
             } else {
-
-                router.push("/dashboard");
+              router.push("/dashboard");
             }
-
-            if (typeof window !== 'undefined') {
-                localStorage.removeItem("pre_route");
+            if (typeof window !== "undefined") {
+              localStorage.removeItem("pre_route");
             }
-        } catch (error) {
-            console.error('Google:', error);
-        }
-    };
-
+          }
+        });
+      };
     //   console.log(userInfo)
     return (
         <div className="google_button flex items-center justify-center mt-2">
