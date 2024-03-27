@@ -151,20 +151,6 @@ const EmailVerify = () => {
                             </div>
 
                             <form onSubmit={LoginWithOtp}>
-                                {/* <div className="input_box grid grid-cols-4 gap-8 my-3">
-                                    {inputValues.map((value, index) => (
-                                        <input
-                                            key={index}
-                                            type="text"
-                                            maxLength={1}
-                                            placeholder="0"
-                                            value={value}
-                                            onChange={(e) => handleChange(index, e.target.value)}
-                                            required
-                                            className="input bg-[#d8e7ff7d] text-center font-bold text-xl w-full  input-bordered"
-                                        />
-                                    ))}
-                                </div> */}
                                 <div className="input_box  my-3">
                                     <input
                                         type="number"
@@ -189,17 +175,6 @@ const EmailVerify = () => {
                                         </span>
                                     }
                                 </div>
-                                {/* {
-                                    resendDisabled &&
-                                    !timer > 0 && (
-                                        <span
-                                            onClick={handleResend}
-                                            className="text-green-600 font-semibold my-2 text-sm"
-                                        // className="btn border-none bg-gradient-to-r from-[#199332] to-[#5CB324] hover:bg-gradient-to-r text-lg hover:from-[#5CB324] hover:to-[#199332] transition text-white"
-                                        >
-                                            Resend
-                                        </span>
-                                    )} */}
                                 <div className="form-control mt-6">
                                     <input
                                     disabled={isLoading}
@@ -210,14 +185,6 @@ const EmailVerify = () => {
                                 </div>
                             </form>
                             <div>
-                                {/* <div className="text-center p-1 mt-4 text-sm">
-                                    <span>Dont have an Account?</span>{" "}
-                                    <span>
-                                        <Link href="/signup" className="text-primary font-semibold">
-                                            Sign Up
-                                        </Link>
-                                    </span>
-                                </div> */}
                             </div>
                         </div>
                     </div>
