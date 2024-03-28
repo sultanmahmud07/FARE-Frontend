@@ -13,7 +13,7 @@ import GuestReviewShow from "./GuestReviewShow/GuestReviewShow"
 const HotelDetails = ({ singleHotelData }) => {
   const [reviews, setReviews] = useState([])
   const { hotelId, _id, name, logo, images, price, amenities, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
-console.log(singleHotelData.data.logo)
+// console.log(singleHotelData.data.logo)
   const fetchReviewData = async () => {
     try {
       const response = await axios.get(`${BASEURL}/user/hotel-review/${_id}`,

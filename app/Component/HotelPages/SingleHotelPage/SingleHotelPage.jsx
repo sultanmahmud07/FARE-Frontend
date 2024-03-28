@@ -22,7 +22,7 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy,
                 <HotelDetails singleHotelData={singleHotelData}></HotelDetails>
                 <Alart></Alart>
                 <AuthProvider>
-                    <SelectHotelRooms slag={slag} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
+                    <SelectHotelRooms slag={slag} hotelId={singleHotelData.data._id} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
                 </AuthProvider>
                 <AboutProperty singleHotelData={singleHotelData}></AboutProperty>
                 <PropertyAminities singleHotelData={singleHotelData}></PropertyAminities>

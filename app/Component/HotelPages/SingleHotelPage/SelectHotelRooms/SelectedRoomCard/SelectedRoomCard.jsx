@@ -21,14 +21,22 @@ import NewRefundPolicy from "./RefundPolicy/NewRefundPolicy";
 const SelectedRoomCard = ({ room }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
-    const total_rooms = searchParams.get('total_rooms');
-    const startDate = searchParams.get('checkin');
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
+    const total_rooms = searchParams.get('total_rooms');
+    const selectStartDate = searchParams.get('checkin');
+    const generateStartDate = new Date();
+    const defaultCheckIn = generateStartDate?.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    });
+    const [startDate, setStartDate] = useState(selectStartDate ? selectStartDate : defaultCheckIn)
     const [openFacility, setOpenFacility] = useState(room)
     const [newRoomPrices, setNewRoomPrices] = useState(null)
     const [openPolicy, setOpenPolicy] = useState(room?.policy)
-
-
+    // console.log("select:",startDate)
+    // console.log("default:", defaultCheckIn)
+    console.log(startDate)
     const cencelModal = () => {
         setOpenFacility(null)
     };
@@ -89,15 +97,15 @@ const SelectedRoomCard = ({ room }) => {
     // ===============================================
     //       This code for new price show 
     // ===============================================
-    const parts = startDate.split('/');
+    const parts = startDate?.split('/');
     const formattedDate = `${parts[1]}/${parts[0]}/${parts[2]}`;
     useEffect(() => {
         const availableRoom = availability?.find(item => item.availableDate === formattedDate);
         //    console.log(availableRoom)
         if (availableRoom) {
             setNewRoomPrices(availableRoom);
-        }else{
-            setNewRoomPrices(null) 
+        } else {
+            setNewRoomPrices(null)
         }
     }, [formattedDate, availability]);
 
@@ -107,11 +115,14 @@ const SelectedRoomCard = ({ room }) => {
     const handleSelectRoom = () => {
         const oldPrices = {
             basePrice,
-            price:roomPrice,
+            price: roomPrice,
             available
         }
-        const roomWithNewPrice = { ...room,  newRoomPrices:newRoomPrices ? newRoomPrices : oldPrices };
+        const roomWithNewPrice = { ...room, newRoomPrices: newRoomPrices ? newRoomPrices : oldPrices };
         setSelectedRoom(prevSelectedRooms => [...prevSelectedRooms, roomWithNewPrice]);
+    };
+    const handleSelectRoomWithoutInfo = () => {
+      window.alert("Please 1'st modify your room info and search room.")
     };
 
     // console.log(selectedRoom)
@@ -188,11 +199,18 @@ const SelectedRoomCard = ({ room }) => {
                 <div className="border-t-2 mt-2 pt-1">
                     <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{newRoomPrices?.discValues ? newRoomPrices?.discValues.toFixed(0) : discValue.toFixed(0)}% OFF </span>
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices :  basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices : basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                    <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available :  available} Room Left</p>
+                    <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available : available} Room Left</p>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
-                        <button disabled={total_rooms == selectedRoom.length} onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                        {/* {
+                            selectStartDate
+                                ?
+                                <button disabled={total_rooms == selectedRoom.length} onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                                :
+                                <button  onClick={handleSelectRoomWithoutInfo} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
+                        } */}
+                         <button disabled={total_rooms == selectedRoom.length} onClick={handleSelectRoom} id="select_room_btn" type="button" className='btn h-9  bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>Select Room</button>
                     </div>
                 </div>
             </div>

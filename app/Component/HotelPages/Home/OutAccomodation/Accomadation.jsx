@@ -28,7 +28,8 @@ const Accomadation = ({ data }) => {
         month: '2-digit',
         day: '2-digit',
     });
-    const url = `/hotel/${slag}?checkin=${checkIn}&checkout=${checkOut}&search=&rooms=1,1&child_ages=,&total_rooms=1&adult=1&child=0&total_guest=1`
+    // const url = `/hotel/${slag}?checkin=${checkIn}&checkout=${checkOut}&search=&rooms=1,1&child_ages=,&total_rooms=1&adult=1&child=0&total_guest=1`
+    const url = `/hotel/${slag}`
 
     // console.log("Top Hotels:", data)
     return (

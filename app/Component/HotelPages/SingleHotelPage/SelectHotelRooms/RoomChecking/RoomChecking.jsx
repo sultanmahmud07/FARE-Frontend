@@ -138,7 +138,6 @@ const RoomChecking = ({ slag }) => {
         }
 
     }, [roomData, adult, child])
-    // console.log(myLocation)
 
     const handleRoomSearch = () => {
 

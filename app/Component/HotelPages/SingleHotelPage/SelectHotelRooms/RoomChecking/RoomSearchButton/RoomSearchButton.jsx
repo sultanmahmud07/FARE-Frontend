@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import getSearchHotels from '@/app/lib/getSearchHotels'
 import { AuthContext } from '@/Context/AuthProvider'
 
 const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd }) => {
