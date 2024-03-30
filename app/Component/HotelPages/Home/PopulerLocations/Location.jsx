@@ -7,7 +7,10 @@ import { useState } from 'react';
 const Location = ({ data }) => {
 	const [descriptionDetails, setdescriptionDetails] = useState(false);
   const { name, description, link, image } = data;
-  // console.log(data)
+
+  // console.log(image, 'images')
+
+  // console.log(data, 'popular location...')
   return (
     <div className="ml-6 pt-5">
       <div className='location_card z-30 '>

@@ -36,7 +36,7 @@ const HotelDetails = ({ singleHotelData }) => {
       fetchReviewData()
     }
   }, [_id]);
-  // console.log(amenities)
+  console.log(logo)
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
       <div className="left_details md:col-span-4">
