@@ -76,6 +76,7 @@ const GoogleSignIn = () => {
   // };
   const handleGoogleSignIn = async () => {
     signInWithPopup(auth, provider).then(async (result) => {
+      console.log(result)
       const user = result?.user;
       try {
         if (user) {
