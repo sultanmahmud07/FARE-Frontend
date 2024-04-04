@@ -66,7 +66,7 @@ const SearchButton = ({ myLocation, roomData, setMyLocation, totalRooms, totalGu
       sort: 'POPULARITY'
     }
     setDateMsg("")
-    const searchHotels = await getSearchHotels(searchParams)
+    // const searchHotels = await getSearchHotels(searchParams)
     // console.log("URL:", searchParams)
     // console.log(":", searchParams)
   }

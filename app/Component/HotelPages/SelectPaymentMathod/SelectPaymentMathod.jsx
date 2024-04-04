@@ -17,6 +17,10 @@ import multiplePayment from "@@/assets/payment2/multiple-payment-2.png";
 import manuBkash from "@@/assets/payment2/1.png";
 import manuNagad from "@@/assets/payment2/2.png";
 import manuCard from "@@/assets/payment2/3.png";
+import i1 from "@@/assets/payment2/multiple-mathod/i-1.png";
+import i2 from "@@/assets/payment2/multiple-mathod/i-2.png";
+import i3 from "@@/assets/payment2/multiple-mathod/i-3.png";
+import i4 from "@@/assets/payment2/multiple-mathod/i-4.png";
 import Timer from "./TimeCount/TimeCount";
 import SSLPaymentCard from "./SSLPaymentCard/SSLPaymentCard";
 
@@ -49,7 +53,7 @@ const SelectPaymentMathod = () => {
             );
             // console.log('response', response.data.data)
             setBookingData(response.data.data)
-            
+
         } catch (error) {
             console.error("Error fetching data:", error);
             setDetailsButtonDisabled(false);
@@ -57,7 +61,24 @@ const SelectPaymentMathod = () => {
         }
     };
 
-
+    const multiplePaymentMethod = [
+        {
+            id: 1,
+            img: i1,
+        },
+        {
+            id: 2,
+            img: i2,
+        },
+        {
+            id: 3,
+            img: i3,
+        },
+        {
+            id: 4,
+            img: i4,
+        },
+    ]
 
 
     useEffect(() => {
@@ -94,32 +115,32 @@ const SelectPaymentMathod = () => {
             orderId: bookingData?.orderId
         }
         try {
-          const response = await axios.post(`${BASEURL}/payment/ssl/pay-now`, data ,
-            {
-              headers: {
-                Accept: 'application/json',
-                'Content-Type': 'application/json',
-                Authorization: localStorage.getItem("token")
-              }
+            const response = await axios.post(`${BASEURL}/payment/ssl/pay-now`, data,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: localStorage.getItem("token")
+                    }
+                }
+            );
+            // console.log(response)
+            console.log(response?.data?.data);
+            const url = response?.data?.data;
+
+            // Open new window with the URL
+            if (url) {
+                window.open(url, '_blank');
             }
-          );
-          // console.log(response)
-          console.log(response?.data?.data);
-          const url = response?.data?.data;
-          
-        // Open new window with the URL
-        if (url) {
-            window.open(url, '_blank');
-        }
-        setIsLoading(false);
-        setDetailsButtonDisabled(false);
+            setIsLoading(false);
+            setDetailsButtonDisabled(false);
         } catch (error) {
-          console.error('Error fetching data:', error);
-          setIsLoading(false);
-          setDetailsButtonDisabled(false);
+            console.error('Error fetching data:', error);
+            setIsLoading(false);
+            setDetailsButtonDisabled(false);
         }
-      };
-// console.log(bookingData)
+    };
+    // console.log(bookingData)
     return (
         <div className="main_container md:pt-12">
             <div className=" payment-margin  mb-20 md:mb-52">
@@ -135,9 +156,9 @@ const SelectPaymentMathod = () => {
                         </div>
                         <div className="text[#1A1B1A] text-xl md:text-3xl my-3 md:my-0 font-bold">
                             <h4 className="flex items-center gap-2 md:gap-4 relative">
-                            {/* <span className=""><MdAccessTimeFilled /></span><span>20 : 00</span> */}
-                            <p className="flex items-center gap-2"><MdAccessTimeFilled /><Timer></Timer></p>
-                            <p className="absolute top-5 md:top-8 left-2 md:right-3 flex items-center text-xs justify-center gap-4 ml-5 md:ml-12 md:gap-8"><span>min</span><span>sec</span></p>
+                                {/* <span className=""><MdAccessTimeFilled /></span><span>20 : 00</span> */}
+                                <p className="flex items-center gap-2"><MdAccessTimeFilled /><Timer></Timer></p>
+                                <p className="absolute top-5 md:top-8 left-2 md:right-3 flex items-center text-xs justify-center gap-4 ml-5 md:ml-12 md:gap-8"><span>min</span><span>sec</span></p>
                             </h4>
                         </div>
                     </div>
@@ -196,8 +217,16 @@ const SelectPaymentMathod = () => {
                                 ) : (
                                     <div className="h-[3px]"></div>
                                 )}
-                                <div className="logo my-5 flex items-centerm justify-center">
-                                    <Image className="w-full" src={multiplePayment} alt="" />
+                                <div className="logo my-5 grid grid-cols-4 gap-3 md:mb-8">
+                                    {
+                                        multiplePaymentMethod.map((item, i) => {
+                                            return (
+                                                <div key={item.id} className="w-full shadow rounded-sm p-2">
+                                                    <Image className="w-full" src={item.img} alt="" />
+                                                </div>
+                                            )
+                                        })
+                                    }
                                 </div>
                                 <SSLPaymentCard bookingData={bookingData} />
                                 <button

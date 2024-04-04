@@ -136,7 +136,8 @@ const HotelCard = ({ grid, hotel }) => {
                         <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
                         <p className="text-[#204F5E] text-sm font-bold"><del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                         <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {price}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                        <div className="bottom flex justify-between items-center border-t-2 mt-2 pt-2 text-[#204F5E] text-xl  font-semibold">
+                        <p className='text-xs text-[#5A8695] my-2'>(Price includes TAX & Services)</p>
+                        <div className="bottom flex justify-between items-center border-t-2 mt-2 md:mt-4 pt-2 text-[#204F5E] text-xl  font-semibold">
                             {/* <RedirectBtn slag={slag}></RedirectBtn> */}
                             <button disabled={bookClicked} onClick={handleReditectHotel} type="button" className='btn h-9 bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>
                                 {bookClicked ? "Loading.." : "Book now"}

@@ -4,11 +4,14 @@ import getSearchHotels from "@/app/lib/getSearchHotels"
 
 
 export default async function page ({searchParams}) {
-  const searchHotels = await getSearchHotels(searchParams)
-  // console.log("hotel search from page:",searchHotels)
+  // const searchHotels = await getSearchHotels(searchParams)
+  // console.log("hotel search from page:",searchParams)
   return (
     <div className="pt-14">
-     <SearchHotels searchHotels={searchHotels}></SearchHotels>
+     <SearchHotels
+      props={searchParams}
+      //  searchHotels={searchHotels}
+       ></SearchHotels>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 const Timer = () => {
-  const [timeRemaining, setTimeRemaining] = useState(30 * 60); // Initial time in seconds
+  const [timeRemaining, setTimeRemaining] = useState(15 * 60); // Initial time in seconds
   const [timerExpired, setTimerExpired] = useState(false);
 
   useEffect(() => {

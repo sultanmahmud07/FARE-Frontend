@@ -18,11 +18,13 @@ import RoomFacilityModalBox from "./RoomFacilityModalBox/RoomFacilityModalBox";
 import RefundPolicy from "./RefundPolicy/RefundPolicy";
 import NewRefundPolicy from "./RefundPolicy/NewRefundPolicy";
 
-const SelectedRoomCard = ({ room }) => {
+const SelectedRoomCard = ({ room, hiddenRoom, setHiddenRoom}) => {
+    // const [hiddenRoom, setHiddenRoom] = useState(false)
     const router = useRouter()
     const searchParams = useSearchParams()
     const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
     const total_rooms = searchParams.get('total_rooms');
+    const total_guest = searchParams.get('total_guest');
     const selectStartDate = searchParams.get('checkin');
     const generateStartDate = new Date();
     const defaultCheckIn = generateStartDate?.toLocaleDateString('en-US', {
@@ -36,7 +38,7 @@ const SelectedRoomCard = ({ room }) => {
     const [openPolicy, setOpenPolicy] = useState(room?.policy)
     // console.log("select:",startDate)
     // console.log("default:", defaultCheckIn)
-    console.log(startDate)
+    // console.log(startDate)
     const cencelModal = () => {
         setOpenFacility(null)
     };
@@ -44,7 +46,6 @@ const SelectedRoomCard = ({ room }) => {
         setOpenPolicy(null)
     };
     // console.log(startDate)
-
 
 
     const { bed_type, room_view_title, available, smoking, title, food_package, adult, availability, size, roomPrice, basePrice, discValue, images } = room;
@@ -124,10 +125,20 @@ const SelectedRoomCard = ({ room }) => {
     const handleSelectRoomWithoutInfo = () => {
       window.alert("Please 1'st modify your room info and search room.")
     };
-
-    // console.log(selectedRoom)
+//============= Room hidden and show depend on search ============== //
+useEffect(() => {
+    if(available == 0 || available < total_rooms){
+        setHiddenRoom(true)
+    }else if(adult < total_guest){
+        setHiddenRoom(true)
+    }else{
+        setHiddenRoom(false)
+    }
+},[adult, available, total_rooms, total_guest])
+    // console.log(total_guest, "total_guest")
+    console.log("roomHidden:", hiddenRoom)
     return (
-        <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"}`}>
+        <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"} ${adult < total_guest ? "hidden" : "block"}`}>
             <div className="h-44 md:h-40 lg:min-h-64 ">
                 {
                     images[0]?.imageUrl ?
@@ -201,7 +212,10 @@ const SelectedRoomCard = ({ room }) => {
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
                     <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices : basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                     <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                    <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available : available} Room Left</p>
+                   <div className="flex items-center justify-between my-2">
+                   <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
+                   <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available : available} Room Left</p>
+                   </div>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">
                         {/* {
                             selectStartDate

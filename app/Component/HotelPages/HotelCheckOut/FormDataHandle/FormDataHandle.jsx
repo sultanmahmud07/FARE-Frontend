@@ -115,8 +115,8 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                     </label>
                 </div>
             </div>
-            {/* <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
-                <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">amazing OFFERS</h2>
+           <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
+                <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Get Your Coupon</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-5">
                     {
                         coupons.map((item, i) => {
@@ -136,11 +136,11 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                                             />
                                         </div>
                                         <div className="l">
-                                            <h5 className='flex justify-between items-center w-full'>
+                                            <h5 className='flex blur-sm justify-between items-center w-full'>
                                                 <span className="label-text">{item.title}</span>
                                                 <input type="radio" name="radio-10" className="radio checked:bg-secondary" />
                                             </h5>
-                                            <span className='text-xs'>{item.des}</span>
+                                            <span className='text-xs blur-sm'>{item.des}</span>
                                             <Link href={""} className='text-[10px] text-primary block mt-2'>{item.terms}</Link>
                                         </div>
                                     </label>
@@ -149,7 +149,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                         })
                     }
                 </div>
-            </div> */}
+            </div> 
             <ExtraServices></ExtraServices>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation & Refund policy</h2>

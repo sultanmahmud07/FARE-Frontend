@@ -274,8 +274,9 @@ const HotelCheckOut = () => {
                                 </div>
                                 <div className="pament_amount flex flex-col gap-2 my-4">
                                     <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {daysDifference}</span></p>
-                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
-                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Amazing Offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p>
+                                    {/* <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p> */}
+                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT 0.00</span></p>
+                                    <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
                                     <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPrice}</span></h5>
                                 </div>
                                 <div className="flex">

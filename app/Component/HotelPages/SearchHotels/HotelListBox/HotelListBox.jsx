@@ -27,6 +27,7 @@ const HotelListBox = ({ searchHotels }) => {
         child: child,
         totalGuest: totalGuest
     };
+    console.log(grid)
     return (
         <div className="grid grid-cols-1 md:grid-cols-8 gap-5 mt-4 md:mt-16">
             <div className="left_filter_side col-span-2 hidden md:block">
@@ -57,8 +58,8 @@ const HotelListBox = ({ searchHotels }) => {
                             <div className="flex items-center justify-end gap-2 md:gap-7">
                                 <span>View</span>
                                 <div className="flex items-center justify-center gap-2">
-                                    <p onClick={() => setGrid(false)} className="bg-white shadow-md text-black h-10 w-10 flex items-center justify-center rounded-md cursor-pointer text-xl font-bold"><span className=""><FaList /></span></p>
-                                    <p onClick={() => setGrid(true)} className="bg-white shadow-md text-black h-10 w-10 flex items-center justify-center rounded-md cursor-pointer text-xl font-bold"><span className=""><TfiLayoutGrid2 /></span></p>
+                                    <p onClick={() => setGrid(false)} className={`${grid ? "bg-white" : "bg-secondary text-white"}  shadow-md text-black h-10 w-10 flex items-center justify-center rounded-md cursor-pointer text-xl font-bold`}><span className=""><FaList /></span></p>
+                                    <p onClick={() => setGrid(true)} className={`${!grid ? "bg-white" : "bg-secondary text-white"} shadow-md text-black h-10 w-10 flex items-center justify-center rounded-md cursor-pointer text-xl font-bold`}><span className=""><TfiLayoutGrid2 /></span></p>
                                 </div>
                                 <select className="select select-bordered h-10 select-sm bg-white max-w-sm shadow-md">
                                     <option>Low to High</option>
