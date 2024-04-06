@@ -43,8 +43,10 @@ const AuthProvider = ({ children }) => {
     }
   };
   useEffect(() => {
+   if(userId){
     UserProfileData()
-  }, []);
+   }
+  }, [userId]);
   // console.log(userData)
 
 
