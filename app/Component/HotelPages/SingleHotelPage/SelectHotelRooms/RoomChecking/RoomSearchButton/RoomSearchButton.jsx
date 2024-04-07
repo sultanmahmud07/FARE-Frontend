@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { AuthContext } from '@/Context/AuthProvider'
 
-const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd }) => {
+const RoomSearchButton = ({slag, setDateErrorMsg, dateErrorMsg, myLocation, roomData, setMyLocation, totalRooms, totalGuest, adult, child, start, end, setEnd }) => {
   const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -13,6 +13,11 @@ const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms
 
 
   const handleHotelSearch = async () => {
+    if(!end){
+      // console.log(" Nai")
+      setDateErrorMsg("Please select checkout date")
+      return;
+    }
     // Format the date
     const checkIn = start?.toLocaleDateString('en-US', {
       year: 'numeric',
@@ -38,6 +43,7 @@ const RoomSearchButton = ({slag, myLocation, roomData, setMyLocation, totalRooms
     setSelectedRoom([])
     // // Push the route with the constructed URL
     router.replace(url);
+    setDateErrorMsg("")
     // const searchParams = {
     //   checkin: checkIn,
     //   checkout: checkOut,

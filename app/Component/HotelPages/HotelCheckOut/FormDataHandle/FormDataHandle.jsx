@@ -150,6 +150,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                     }
                 </div>
             </div> 
+            
             <ExtraServices></ExtraServices>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation & Refund policy</h2>

@@ -25,6 +25,9 @@ const RoomChecking = ({ slag }) => {
         checkOut ? moment(checkOut).toDate() : moment().add(2, "days").toDate()
     );
     const [isCalenderShown, setIsCalenderShown] = useState(false);
+    const [dateErrorMsg, setDateErrorMsg] = useState("")
+    // console.log(start)
+    // console.log(end)
     //==========This state for Room managment =============
     const defaultRoomData = [
         {
@@ -171,6 +174,7 @@ const RoomChecking = ({ slag }) => {
                             <span>Children</span>
                             <span>{child}</span>
                         </div>
+                        <span className="text-red-500 text-xs">{dateErrorMsg}</span>
                         {/* This is calander show div  */}
                         {
                             isOpenBox &&
@@ -185,6 +189,8 @@ const RoomChecking = ({ slag }) => {
                 <div className='w-full md:mt-2'>
                     {/* <button onClick={handleRoomSearch} className='btn btn-secondary  w-full h-full text-white font-semibold uppercase'>Search Room</button> */}
                     <RoomSearchButton
+                        dateErrorMsg={dateErrorMsg}
+                        setDateErrorMsg={setDateErrorMsg}
                         slag={slag}
                         roomData={roomData}
                         totalRooms={totalRooms}

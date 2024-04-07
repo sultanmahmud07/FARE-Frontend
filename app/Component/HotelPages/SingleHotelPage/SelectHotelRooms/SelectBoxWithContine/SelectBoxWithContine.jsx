@@ -1,5 +1,5 @@
 "use client"
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoCloseCircleOutline } from "react-icons/io5";
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -9,6 +9,7 @@ import moment from "moment/moment";
 const SelectBoxWithContine = () => {
     const { selectedRoom, setSelectedRoom, handleRemoveRoom, userData } = useContext(AuthContext)
     const [serviceOpen, setServiceOpen] = useState(false)
+    const [totalPriceWithDay, setTotalPriceWithDay] = useState(null)
     const router = useRouter()
     const searchParams = useSearchParams()
     const checkIn = searchParams.get('checkin');
@@ -63,7 +64,11 @@ const SelectBoxWithContine = () => {
         // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&rooms=${selectedRoom?.length}&adult=${adult}&child=${child}`;
         router.push(`/hotel/hotel-chekout?${queryParams}`)
     }
-
+    useEffect( () => {
+        const day = daysDifference == 0 ? 1 : daysDifference;
+        setTotalPriceWithDay(totalPrice * day)
+        // console.log(day)
+    },[totalPrice, daysDifference])
     // console.log("selected Rooms:", selectedRoom)
     return (
         <div className="selectd_room md:sticky md:top-[75px] md:left-0  w-full flex flex-col p-3  shadow-md bg-white rounded">
@@ -79,7 +84,7 @@ const SelectBoxWithContine = () => {
                                             <h5 className="flex justify-between items-center p-1 px-2  text-white font-semibold bg-[#000000d5]">Selected Room 0{i + 1} <span onClick={() => handleRemoveRoom(room)} className="cursor-pointer"><IoCloseCircleOutline /></span></h5>
                                             <div className="containt p-4">
                                                 <h6 className="font-semibold mb-1">{room?.title}</h6>
-                                                <p className="text-sm">{checkIn ? daysDifference : 2} Night
+                                                <p className="text-sm">{checkIn ? daysDifference == 0 ? 1 : daysDifference : 2} Night
                                                     {/* (1 Adults , 1 Children) */}
                                                 </p>
                                                 <div className="extra_services ">
@@ -102,14 +107,15 @@ const SelectBoxWithContine = () => {
                             }
                         </div>
                         <div className="pament_amount flex flex-col gap-2 my-4">
-                            <p className=" flex items-center justify-between  text-[#242424]"><span>Accommodation Fee</span> <span className="w-1/3">BDT {totalPrice} x {checkIn ? daysDifference : 2}</span></p>
+                            <p className=" flex items-center justify-between  text-[#242424]"><span>Accommodation Fee</span> <span className="w-1/3">BDT {totalPrice} x {checkIn ? daysDifference == 0 ? 1 : daysDifference : 2}</span></p>
                             <p className=" flex items-center justify-between  text-[#242424]"><span>Extra Service</span> <span className="w-1/3">BDT 0.00</span></p>
                             <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
                             <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]">
                                 <span>Total Cost</span>
                                 {
                                     checkIn ?
-                                        <span className="w-1/3">BDT {totalPrice * daysDifference}</span>
+                                        <span className="w-1/3">BDT {totalPriceWithDay}</span>
+                                        // <span className="w-1/3">BDT {totalPrice * daysDifference}</span>
                                         :
                                         <span className="w-1/3">BDT {totalPrice * 2}</span>
 
