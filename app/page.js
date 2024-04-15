@@ -4,7 +4,7 @@ import HappyWishModal from './Component/Shared/HappyWish/HappyWishModal'
 export default function Home() {
   return (
    <main>
-    <HappyWishModal></HappyWishModal>
+    {/* <HappyWishModal></HappyWishModal> */}
     <HotelPage></HotelPage>
    </main>
   )

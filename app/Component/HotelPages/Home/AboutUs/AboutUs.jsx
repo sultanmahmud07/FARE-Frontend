@@ -12,35 +12,37 @@ const AboutUs = () => {
         <section id='about_us' className='py-10 md:py-14'>
             <div className="main_container">
                 <div className='text-center md:py-5 md:mb-5'>
-                    <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>About <span className='text-primary'>Us</span></h2>
+                    {/* <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>About <span className='text-primary'>Us</span></h2> */}
+                    <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>
+                        Why <span className='text-primary'>Fare</span></h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6">
                     <div className="w-full md:pr-32">
-                        <h4 className='text-2xl lg:text-3xl font-semibold my-3 md:mb-5'>Why people do booking on Fare.com.bd</h4>
-                        {/* <div className="flex flex-col gap-4 md:gap-6 mt-3 lg:mt-5">
+                        <h4 className='text-xl lg:text-2xl font-semibold my-3 md:mb-5'>For hassle free and cost saving, people depend on Fare.com.bd and confirm their booking.</h4>
+                        <div className="flex flex-col gap-4 md:gap-6 mt-3 lg:mt-5">
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 md:w-11 text-primary font-bold">01.</div>
                                 <div className="">
-                                    <h6 className="text- font-semibold mb-2">Luxurious Accommodations</h6>
-                                    <p className="text-sm">One of the main draws of luxurious rooms with fine furniture, premium amenities & designs can be their attractiveness. </p>
+                                    <h6 className="text- font-semibold mb-2">Search Simply</h6>
+                                    <p className="text-sm">Search through large number of hotels in just a few seconds.</p>
                                 </div>
                             </div>
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 md:w-11 text-primary font-bold">02.</div>
                                 <div className="">
-                                    <h6 className="text- font-semibold mb-2">Seaside Residence</h6>
-                                    <p className="text-sm">Where Serenity Meets Adventure, Unveiling Natures Splendor in Every Grain of Sand and Whisper of Waves.</p>
+                                    <h6 className="text- font-semibold mb-2">Compare Confidently</h6>
+                                    <p className="text-sm">Compare your designated hotel prices from different categories hotels</p>
                                 </div>
                             </div>
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 md:w-11 text-primary font-bold">03.</div>
                                 <div className="">
-                                    <h6 className="text- font-semibold mb-2">Delicious Food and Superior Cooking</h6>
-                                    <p className="text-sm">Focusing a premium on food quality might make your hotel stand out. From luxurious restaurants to luxurious room service menus. </p>
+                                    <h6 className="text- font-semibold mb-2">Save Big</h6>
+                                    <p className="text-sm">Find a fantastic offer to your stay reserve on our website. </p>
                                 </div>
                             </div>
-                        </div> */}
-                        <div className="flex flex-col gap-4 md:gap-6 mt-3 lg:mt-5">
+                        </div>
+                        {/* <div className="flex flex-col gap-4 md:gap-6 mt-3 lg:mt-5">
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 md:w-11 text-primary font-bold">01.</div>
                                 <div className="">
@@ -69,7 +71,7 @@ const AboutUs = () => {
                                     </ul>
                                 </div>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                     <div className="grid grid-cols-2 w-full md:pr-32">
                         <div className="w-full flex items-center relative">

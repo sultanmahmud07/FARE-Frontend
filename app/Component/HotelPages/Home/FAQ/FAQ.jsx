@@ -1,5 +1,6 @@
 
 
+import Link from "next/link";
 const FAQ = () => {
     const data = [
         {
@@ -105,6 +106,13 @@ const FAQ = () => {
                             <p>{"Yes, we will be available to answer any questions or address any concerns that you may have. You can get in touch with us anytime. We are committed to providing unparalleled service and helping our clients create memorable vacations that they will always remember."}</p>
                         </div>
                     </div>
+                </div>
+                <div className="flex justify-center md:mt-7">
+                   <Link href="/faq">
+                   <button type="button" className="btn btn-sm btn-primary btn-outline">
+                        See more
+                    </button>
+                    </Link>
                 </div>
             </div>
         </section>
