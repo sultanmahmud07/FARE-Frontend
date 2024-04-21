@@ -118,7 +118,7 @@ const FilterHotel = ({ filterData }) => {
                         <div className="form-control bg-white w-full h-10 px-2 rounded-md shadow">
                             <label className="cursor-pointer justify-start gap-3 label">
                                 <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
-                                <span className=" text-sm  text-[#6D7991]">Poor     (7+)     </span>
+                                <span className=" text-sm  text-[#6D7991]">Good     (7+)     </span>
                             </label>
                         </div>
                     </div>
@@ -131,6 +131,12 @@ const FilterHotel = ({ filterData }) => {
                         <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
                             <span className=" text-sm  text-[#6D7991]">Fully refundable</span>
+                        </label>
+                    </div>
+                    <div className="form-control bg-white w-full h-10 px-2 rounded-md shadow mt-2">
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">Non-refundable</span>
                         </label>
                     </div>
                 </div>
@@ -162,17 +168,29 @@ const FilterHotel = ({ filterData }) => {
                         <span className="text-[#32353C] font-semibold text-sm">Accommodation Type</span>
                     </label>
                     <div className="flex flex-col ">
-                        <label className="cursor-pointer justify-start gap-3 label">
+                    <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
                             <span className=" text-sm  text-[#6D7991]">Hotel</span>
                         </label>
                         <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
-                            <span className=" text-sm  text-[#6D7991]">Hotel Resort</span>
+                            <span className=" text-sm  text-[#6D7991]">Business Hotel</span>
                         </label>
                         <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
-                            <span className=" text-sm  text-[#6D7991]">Apartment</span>
+                            <span className=" text-sm  text-[#6D7991]">Luxury Hotel</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">Resort</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">Service Apartment</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">Airport Hotel</span>
                         </label>
                     </div>
                 </div>
@@ -181,10 +199,6 @@ const FilterHotel = ({ filterData }) => {
                         <span className="text-[#32353C] font-semibold text-sm">Additional Services</span>
                     </label>
                     <div className="flex flex-col ">
-                        <label className="cursor-pointer justify-start gap-3 label">
-                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
-                            <span className=" text-sm  text-[#6D7991]">Massage</span>
-                        </label>
                         <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
                             <span className=" text-sm  text-[#6D7991]">Room Service</span>
@@ -196,6 +210,22 @@ const FilterHotel = ({ filterData }) => {
                         <label className="cursor-pointer justify-start gap-3 label">
                             <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
                             <span className=" text-sm  text-[#6D7991]">Transportation Services</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">GYM</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">Restaurant</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">SPA</span>
+                        </label>
+                        <label className="cursor-pointer justify-start gap-3 label">
+                            <input type="checkbox" className="checkbox checkbox-sm checkbox-success" />
+                            <span className=" text-sm  text-[#6D7991]">BAR</span>
                         </label>
                     </div>
                 </div>

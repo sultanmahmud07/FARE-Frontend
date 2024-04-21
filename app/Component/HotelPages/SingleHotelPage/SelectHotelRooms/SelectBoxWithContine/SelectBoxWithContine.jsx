@@ -84,7 +84,7 @@ const SelectBoxWithContine = () => {
                                             <h5 className="flex justify-between items-center p-1 px-2  text-white font-semibold bg-[#000000d5]">Selected Room 0{i + 1} <span onClick={() => handleRemoveRoom(room)} className="cursor-pointer"><IoCloseCircleOutline /></span></h5>
                                             <div className="containt p-4">
                                                 <h6 className="font-semibold mb-1">{room?.title}</h6>
-                                                <p className="text-sm">{checkIn ? daysDifference == 0 ? 1 : daysDifference : 2} Night
+                                                <p className="text-sm">{checkIn ? daysDifference == 0 ? 1 : daysDifference : 2} <span>{`Night${daysDifference > 1 ? "s" : ""}`}</span>
                                                     {/* (1 Adults , 1 Children) */}
                                                 </p>
                                                 <div className="extra_services ">

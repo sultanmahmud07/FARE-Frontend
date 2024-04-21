@@ -23,8 +23,8 @@ const HotelCheckOut = () => {
     const adult = searchParams.get('adult');
     const child = searchParams.get('child');
     const pathname = usePathname();
- 
-     const [totalPriceWithDay, setTotalPriceWithDay] = useState(null)
+
+    const [totalPriceWithDay, setTotalPriceWithDay] = useState(null)
     if (!token) {
         const queryParams = `checkin=${checkIn}&checkout=${checkOut}&rooms=${rooms}&adult=${adult}&child=${child}`;
         const preRoute = `/hotel/hotel-chekout?${queryParams}`
@@ -38,6 +38,7 @@ const HotelCheckOut = () => {
         name: "",
         number: "",
     })
+    const [userAddress, setUserAddress] = useState("")
     const [agreedToTerms, setAgreedToTerms] = useState(false);
     const [userId, setUserId] = useState(
         () => {
@@ -56,6 +57,7 @@ const HotelCheckOut = () => {
             }
         }
     );
+    const [selectedExtraService, setSelectedExtraService] = useState([]);
     const [userData, setUserData] = useState(null);
     const [hotelData, setHotelData] = useState(null);
     // Convert the date strings to Date objects
@@ -121,9 +123,33 @@ const HotelCheckOut = () => {
         return acc + parseFloat(room?.newRoomPrices?.price);
     }, 0); // Initial accumulator value is 0
 
+    const totalExtraServicePrice = selectedExtraService?.reduce((acc, service) => {
+        return acc + parseFloat(service?.price);
+    }, 0); // Initial accumulator value is 0
+    const extraServiceIds = selectedExtraService.map(item => ({ service_id: item._id }));
+ 
     const totalPrice = totalRoomPrice //* daysDifference == 0 ? 1 : daysDifference
-    const roomIds = selectedRooms?.map(room => ({ room: room._id }));
+    const totalRooms = selectedRooms?.reduce((acc, room) => {
+        const existingRoomIndex = acc.findIndex(r => r.roomId === room.roomId);
+        if (existingRoomIndex !== -1) {
+            // If room with the same ID exists, add roomPrice to the existing room
+            // acc[existingRoomIndex].roomPrice += room.roomPrice;
+            acc[existingRoomIndex].totalRoom += 1;
+        } else {
+            // If room with the same ID doesn't exist, add a new room object
+            acc.push({
+                roomId: room.roomId,
+                totalRoom: 1,
+                totalDays: Number(daysDifference),
+                roomPrice: room.roomPrice,
+                total_adult: Number(adult),
+                total_child: Number(child)
+            });
+        }
+        return acc;
+    }, []);
 
+    // console.log(selectedRooms)
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
@@ -136,24 +162,24 @@ const HotelCheckOut = () => {
             check_in_date: formattedDateCheckIn,
             check_out_date: formattedDateCheckOut,
             couponCode: "",
+            address: userAddress,
             primaryContact: fromPrimaryData,
-            totalPrice: totalPriceWithDay,
-            hotel: hotelData?._id,
-            user: userData?._id,
-            total_room: totalRoom,
-            total_days: Number(daysDifference),
-            total_child: Number(child),
-            total_adult: Number(adult),
-            rooms: roomIds,
-            services: [
-                // {
-                //     service_id: "id"
-                // }
-            ],
+            userId: userData?._id,
+            bookingInfo: {
+                hotelId: hotelData?.hotelId,
+                rooms: totalRooms,
+            },
+            // totalPrice: totalPriceWithDay,
+            // total_roo m: totalRoom,
+            // total_days: Number(daysDifference),
+            // total_child: Number(child),
+            // total_adult: Number(adult),
+            services: extraServiceIds,
             request: [
                 "",
             ]
         }
+        // console.log(bookingData)
         try {
             const response = await axios.post(`${BASEURL}/user/booking`, bookingData,
                 {
@@ -172,7 +198,7 @@ const HotelCheckOut = () => {
                     'success'
                 )
                 // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&search=&location=${myLocation?.name}`;
-                router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.orderId}`)
+                router.push(`/hotel/select-payment?booking_id=${response?.data?.data[0]?.bookingId}`)
                 localStorage.removeItem('selected_rooms')
             }
         } catch (error) {
@@ -211,12 +237,14 @@ const HotelCheckOut = () => {
     const handleSubmitCall = (e) => {
         handleSubmit(e);
     };
-    useEffect( () => {
+    useEffect(() => {
         const day = daysDifference == 0 ? 1 : daysDifference;
         setTotalPriceWithDay(totalPrice * day)
         // console.log(day)
-    },[totalPrice, daysDifference])
-    // console.log(totalPriceWithDay)
+    }, [totalPrice, daysDifference])
+
+    console.log(extraServiceIds)
+    console.log(totalExtraServicePrice)
     return (
         <div className="pt-8 md:pt-12">
             <div className='main_container'>
@@ -229,9 +257,13 @@ const HotelCheckOut = () => {
                                 checkIn={formattedCheckIn}
                                 checkOut={formattedCheckOut}
                                 userData={userData}
+                                userAddress={userAddress}
+                                setUserAddress={setUserAddress}
                                 fromPrimaryData={fromPrimaryData}
                                 setFromPrimaryData={setFromPrimaryData}
                                 selectedRooms={selectedRooms}
+                                selectedExtraService={selectedExtraService}
+                                setSelectedExtraService={setSelectedExtraService}
                             ></FormDataHandle>
                         </div>
                     </div>
@@ -270,7 +302,7 @@ const HotelCheckOut = () => {
                                     {
                                         selectedRooms?.map((room, i) => {
                                             return (
-                                                <p key={room?.id} className="flex items-center capitalize gap-2 text-[#1A1B1A]">
+                                                <p key={i} className="flex items-center capitalize gap-2 text-[#1A1B1A]">
                                                     <span>{room?.title}</span>
                                                     {/* <span className="text-[#5A8695] text-xs"> ({room?.adult} Adults, {room?.child} child)</span> */}
                                                 </p>
@@ -282,9 +314,9 @@ const HotelCheckOut = () => {
                                 <div className="pament_amount flex flex-col gap-2 my-4">
                                     <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference == 0 ? 1 : daysDifference} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {daysDifference == 0 ? 1 : daysDifference}</span></p>
                                     {/* <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p> */}
-                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT 0.00</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT {totalExtraServicePrice}</span></p>
                                     <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
-                                    <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay}</span></h5>
+                                    <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay + totalExtraServicePrice}</span></h5>
                                 </div>
                                 <div className="flex">
                                     <label className="label cursor-pointer items-center text-sm">
@@ -314,7 +346,7 @@ const HotelCheckOut = () => {
                                     className=" hidden"
                                 />
                                 <p className="text-white">pay now                                                                       </p>
-                                <p className="text-white">BDT {totalPriceWithDay}</p>
+                                <p className="text-white">BDT {totalPriceWithDay + totalExtraServicePrice}</p>
                             </div>
 
                         </div>

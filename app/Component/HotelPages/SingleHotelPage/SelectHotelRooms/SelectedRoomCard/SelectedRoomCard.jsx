@@ -194,7 +194,7 @@ useEffect(() => {
                 <div className="policy my-2">
                     <p className="font-semibold text-black">Cancellation Policy</p>
                     <p className="text-xs font-semibold text-black my-2">REFUNDABLE
-                        <span className="text-gray-500"> ( before {refundDate})</span>
+                        {/* <span className="text-gray-500"> ( before {refundDate})</span> */}
                     </p>
                     {/* <NewRefundPolicy policy={policy}></NewRefundPolicy> */}
                     <button onClick={() => handleOpenPolicyModal(room)} className="flex items-center gap-1 text-primary font-semibold text-xs cursor-pointer uppercase my-2"><span>see More</span><span><IoIosArrowForward /></span></button>

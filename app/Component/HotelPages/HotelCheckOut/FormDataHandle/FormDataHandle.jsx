@@ -1,11 +1,11 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import couponIcon from "@@/assets/payment2/coupon/icon.png"
 import Image from 'next/image'
 import Link from 'next/link'
 import ExtraServices from './ExtraServices/ExtraServices'
 
-const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setFromPrimaryData }) => {
+const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setUserAddress, userAddress, setFromPrimaryData }) => {
     const [selectedCoupon, setSelectedCoupon] = useState(null);
 
     const handleCouponSelection = (id) => {
@@ -41,7 +41,21 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
             terms: "Terms & Condition"
         },
     ]
-    // console.log("select", userData)
+    useEffect(() => {
+        if (userData?.name) {
+            setFromPrimaryData({
+                ...fromPrimaryData,
+                name: userData?.name,
+            })
+        }
+        if (userData?.phone) {
+            setFromPrimaryData({
+                ...fromPrimaryData,
+                number: userData?.phone,
+            })
+        }
+    }, [userData?.name])
+    // console.log("select", fromPrimaryData)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
@@ -89,7 +103,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                 <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
                     <label className="form-control capitalize w-full ">
                         <div className="label">
-                            <span className="label-text text-sm">PRIMARY CONTACT</span>
+                            <span className="label-text text-sm">CONTACT NAME</span>
                         </div>
                         <input
                             onChange={(e) => setFromPrimaryData({
@@ -97,6 +111,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                                 name: e.target.value,
                             })}
                             required
+                            value={fromPrimaryData?.name}
                             //  defaultValue={userData?.name}
                             name='primary_name' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
                     </label>
@@ -110,12 +125,24 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                                 number: e.target.value,
                             })}
                             required
+                            value={fromPrimaryData?.number}
                             //  defaultValue={userData?.phone}
-                            name='primary_number' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
+                            name='primary_number' type="number" placeholder="+88 01******" className="input shadow-md rounded  w-full " />
+                    </label>
+                    <label className="form-control capitalize w-full ">
+                        <div className="label">
+                            <span className="label-text text-sm">ADDRESS</span>
+                        </div>
+                        <input
+                            onChange={(e) => setUserAddress(e.target.value)}
+                            required
+                            value={userAddress}
+                            //  defaultValue={userData?.phone}
+                            name='primary_address' type="text" placeholder="Enter address here" className="input shadow-md rounded  w-full " />
                     </label>
                 </div>
             </div>
-           <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
+            <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Get Your Coupon</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-5">
                     {
@@ -141,7 +168,7 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                                                 <input type="radio" name="radio-10" className="radio checked:bg-secondary" />
                                             </h5>
                                             <span className='text-xs blur-sm'>{item.des}</span>
-                                            <Link href={""} className='text-[10px] text-primary block mt-2'>{item.terms}</Link>
+                                            <Link href={""} className='text-[10px] blur-sm text-primary block mt-2'>{item.terms}</Link>
                                         </div>
                                     </label>
                                 </div>
@@ -149,9 +176,12 @@ const FormDataHandle = ({ checkIn, checkOut, adult, child, userData, selectedRoo
                         })
                     }
                 </div>
-            </div> 
-            
-            <ExtraServices></ExtraServices>
+            </div>
+
+            <ExtraServices
+                selectedExtraService={selectedExtraService}
+                setSelectedExtraService={setSelectedExtraService}
+            ></ExtraServices>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Cancellation & Refund policy</h2>
                 <div className="flex flex-col gap-4">
