@@ -88,6 +88,7 @@ const DashBoard = () => {
         },
 
     ]
+    // console.log(overViewData)
     return (
      <div className="ll">
            <div className="grid grid-cols-2 md:grid-cols-4 gap-3  p-5 mt-5">
@@ -116,7 +117,7 @@ const DashBoard = () => {
                     className="w-[50px] h-[50] m-auto"
                 />
                 <h2 className='overview-title'>BDT {overViewData?.totalPrice}  <span className='text-[#0F930F]'>PAID</span></h2>
-                <p className='overview-title'>BDT 0.00  <span className='text-[#FF212E]'>UNPAID</span></p>
+                <p className='overview-title'>BDT {overViewData?.totalUnPaidBookingAmount}  <span className='text-[#FF212E]'>UNPAID</span></p>
             </div>
 
         </div>

@@ -3,12 +3,11 @@ import { useState } from "react";
 import { FaStar } from "react-icons/fa6";
 
 const FilterHotel = ({ filterData }) => {
-    const { checkIn, checkOut, adult, child, totalGuest, } = filterData;
-    const [hotelName, setHotelName] = useState("")
-    const [minPrice, setMinPrice] = useState(null)
-    const [maxPrice, setMaxPrice] = useState(null)
-    const [stare, setStare] = useState(null)
-    console.log(stare)
+    const { checkIn, checkOut, adult, child, totalGuest, setHotelName, setMinPrice, setMaxPrice, stare, setStare } = filterData;
+    // const [hotelName, setHotelName] = useState("")
+    // const [minPrice, setMinPrice] = useState(null)
+    // const [maxPrice, setMaxPrice] = useState(null)
+    // const [stare, setStare] = useState(null)
     const stareData = [
         {
             id: 1,
@@ -34,6 +33,7 @@ const FilterHotel = ({ filterData }) => {
     const handleSelectStare = (item) => {
         setStare(item.stare)
     }
+    // console.log(hotelName)
     return (
         <div className="box p-2">
             <div className="flex flex-col gap-3">

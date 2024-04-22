@@ -3,8 +3,8 @@ import axios from 'axios';
 import Link from 'next/link';
 
 const BookingCard = ({ item, fetchBookingData }) => {
-    const { hotel_name, booking_date, paymentStatus, amount, adult, child, room, number, booking_id, booking_status } = item;
-    // console.log(item)
+    const { hotel_name, bookingId, bookingInfo, booking_date, paymentStatus, amount, adult, child, room, number, booking_id, booking_status } = item;
+    console.log(item)
     const paymentUrl = `/hotel/select-payment?booking_id=${booking_id}`
 
     const handleBookingCancel = async () => {
@@ -36,7 +36,7 @@ const BookingCard = ({ item, fetchBookingData }) => {
             <div className="booking-data">
                 <h5 className="booking-data-title">Hotel name</h5>
                 <p>{item.hotel_name}</p>
-                <p>Booking id:{item.booking_id}</p>
+                <p>Booking id:{item.bookingId}</p>
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">amount</h5>
@@ -53,9 +53,18 @@ const BookingCard = ({ item, fetchBookingData }) => {
 
             <div className="booking-data">
                 <h5 className="booking-data-title">Guest</h5>
-                <p>Adult:{item.adult}</p>
-                <p>Child: {item.child}</p>
-                <p>Room: {item.room}</p>
+                {
+                    bookingInfo.map((info, i) => {
+                        return (
+                            <div key={i}>
+                                <p>Adult:{info.adult}</p>
+                                <p>Child: {info.child}</p>
+                                <p>Room: {info.room}</p>
+                            </div>
+                        )
+                    })
+                }
+
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">Availability</h5>
@@ -64,7 +73,7 @@ const BookingCard = ({ item, fetchBookingData }) => {
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">booking date</h5>
-                <p>{new Date(item.booking_date).toLocaleDateString('en-US')}</p>
+                <p>{booking_date}</p>
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">Number</h5>
@@ -75,15 +84,15 @@ const BookingCard = ({ item, fetchBookingData }) => {
                 <div className="flex flex-col items-start">
                     <button className="booking-data-btn bg-primary text-white ">{booking_status}</button>
                     {
-                    booking_status == 'pending' &&
-                    <>
-                    <Link className='w-full' href={paymentUrl}>
-                        <button className="booking-data-btn text-[#36D399] border-2 border-[#36D399]">Pay Now</button>
-                    </Link>
-                    <button onClick={() => handleBookingCancel()} className="booking-data-btn text-[#1A1B1A] border-2 border-[#1A1B1A]">Cancel</button>
-                    </>
-                     }
-                     
+                        booking_status == 'pending' &&
+                        <>
+                            <Link className='w-full' href={paymentUrl}>
+                                <button className="booking-data-btn text-[#36D399] border-2 border-[#36D399]">Pay Now</button>
+                            </Link>
+                            <button onClick={() => handleBookingCancel()} className="booking-data-btn text-[#1A1B1A] border-2 border-[#1A1B1A]">Cancel</button>
+                        </>
+                    }
+
                 </div>
             </div>
         </div>
