@@ -10,12 +10,11 @@ const PaymentStatus = () => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const status = searchParams.get('payment_status');
-    const statusCode = searchParams.get('statusCode');
-    // console.log(status)
+    const statusCode = searchParams.get('statusCode'); 
     return (
         <div className="ll">
             <div className="main_container flex items-center justify-center">
-                {/* Payment successfull  */}
+                {/* Payment successful  */}
                 {
                     statusCode == 200 &&
                     <div className="main-box bg-white shadow w-full md:w-1/2 flex flex-col gap-5 items-center justify-center p-7 py-14">
@@ -26,7 +25,7 @@ const PaymentStatus = () => {
                             height={200}
                             className="w-32 md:w-52"
                         />
-                        <h3 className='font-semibold text-2xl text-secondary'>Payment Successfull!</h3>
+                        <h3 className='font-semibold text-2xl text-secondary'>Payment Successful!</h3>
                         <p>Successfully made payment and hotel booking</p>
                         <Link href={`/`}><button className='btn bg-secondary shadow rounded-full uppercase btn-secondary text-white btn-sm px-5'>Go to booking</button></Link>
                     </div>

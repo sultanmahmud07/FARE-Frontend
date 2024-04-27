@@ -49,7 +49,7 @@ button.slick-arrow.slick-prev {
 }
 .add_container{
   /* background-color: tomato; */
-  background-image: linear-gradient(to right, rgba(12, 186, 249, 0.695) , rgba(0, 0, 0, 0) );
+  background-image: linear-gradient(to right, rgba(12, 12, 12, 0.345) , rgba(0, 0, 0, 0) );
 }
 button.slick-arrow.slick-next {
     background-color: #D5F1F1 !important;

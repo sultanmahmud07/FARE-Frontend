@@ -16,7 +16,7 @@ const FareAds = () => {
     };
 
     return (
-        <div id='fare_ads' className='my-0 md:my-5 mt-5 md:mt-8'>
+        <div id='fare_ads' className='my-0 md:my-5 mt-10 md:mt-8'>
             <div className="main_container">
                 <div className="relative">
                     {/* <div className="img-container cursor-pointer relative" onClick={handleClick}>

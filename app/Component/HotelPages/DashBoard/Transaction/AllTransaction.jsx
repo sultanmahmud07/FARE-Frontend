@@ -73,12 +73,12 @@ const AllTransaction = () => {
                     <>
                         {
                             transactionData?.map((item, index) => {
-                                // console.log(item)
+                                console.log(item)
                                 return (
-                                    <div key={index} className='grid md:grid-cols-4 grid-cols-2 gap-3 boking-data-main text-center'>
+                                    <div key={index} className='grid md:grid-cols-5 grid-cols-2 gap-3 boking-data-main text-center'>
                                     <div className="booking-data">
                                         <h5 className="booking-data-title">Booking id</h5>
-                                        <p>{item.order_id}</p>
+                                        <p>{item.booking_id}</p>
                                     </div>
                                     <div className="booking-data">
                                         <h5 className="booking-data-title">Amount</h5>
@@ -91,6 +91,10 @@ const AllTransaction = () => {
                                     <div className="booking-data">
                                         <h5 className="booking-data-title">Transaction id</h5>
                                         <p>{item.transaction_id}</p>
+                                    </div>
+                                    <div className="booking-data">
+                                        <h5 className="booking-data-title">Date</h5>
+                                        <p>{item.createdAt}</p>
                                     </div>
             
             

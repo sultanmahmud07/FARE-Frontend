@@ -48,14 +48,17 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                 name: userData?.name,
             })
         }
+    }, [userData?.name])
+
+    useEffect(() => {
         if (userData?.phone) {
             setFromPrimaryData({
                 ...fromPrimaryData,
                 number: userData?.phone,
             })
         }
-    }, [userData?.name])
-    // console.log("select", fromPrimaryData)
+    }, [])
+    console.log("select", userData)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">

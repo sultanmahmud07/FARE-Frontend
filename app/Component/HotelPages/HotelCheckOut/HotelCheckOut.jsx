@@ -204,7 +204,7 @@ const HotelCheckOut = () => {
         } catch (error) {
             setAgreedToTerms(true)
             console.error('Error Booking data:', error?.response?.data);
-            if (error.response.data) {
+            if (error?.response?.data) {
                 // Swal.fire({
                 //     icon: "error",
                 //     title: "Oops...",
@@ -243,8 +243,8 @@ const HotelCheckOut = () => {
         // console.log(day)
     }, [totalPrice, daysDifference])
 
-    console.log(extraServiceIds)
-    console.log(totalExtraServicePrice)
+    // console.log(extraServiceIds)
+    // console.log(totalExtraServicePrice)
     return (
         <div className="pt-8 md:pt-12">
             <div className='main_container'>
