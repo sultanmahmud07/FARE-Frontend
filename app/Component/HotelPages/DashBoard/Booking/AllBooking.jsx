@@ -14,8 +14,10 @@ const AllBooking = () => {
         }
     );
     const [bookingData, setBooking] = useState([]);
+    const [isLoading, setIsLoading] = useState(true)
     // User profile data load here =======================
     const fetchBookingData = async () => {
+        setIsLoading(true)
         try {
             const response = await axios.get(`${BASEURL}/user/booking/${userId}`,
                 {
@@ -28,8 +30,10 @@ const AllBooking = () => {
             );
             // console.log(response)
             setBooking(response?.data?.data);
+            setIsLoading(false)
         } catch (error) {
             console.error('Error fetching data:', error);
+            setIsLoading(false)
         }
     };
     useEffect(() => {
@@ -37,6 +41,10 @@ const AllBooking = () => {
             fetchBookingData()
         }
     }, [userId]);
+
+    if(isLoading){
+        return(<p>Loading...</p>)
+    }
     // console.log(bookingData)
     return (
         <div className="bg-white md:p-5 mt-5">

@@ -8,7 +8,7 @@ import { FaRegUser } from "react-icons/fa";
 import { CiCalendar } from "react-icons/ci";
 import Image from "next/image";
 import Link from 'next/link';
-import TimeAgo from 'timeago-react';
+// import TimeAgo from 'timeago-react';
 const BlogsSlider = ({ data }) => {
     const settings = {
         dots: false,
@@ -60,10 +60,10 @@ const BlogsSlider = ({ data }) => {
                                         <p className='flex items-center gap-2 text-xs font-semibold'><span className='bg-white h-6 w-6 rounded-full flex items-center justify-center'><FaRegUser /></span> <span className=''>{item.created_by}</span></p>
                                         <p className='flex items-center gap-2 text-xs font-semibold'><span className='bg-white h-6 w-6 rounded-full flex items-center justify-center'><CiCalendar /></span> <span className=''>
                                             {/* {item.createdAt} */}
-                                            <TimeAgo
+                                            {/* <TimeAgo
                                                 datetime={item.createdAt}
                                                 locale='vi'
-                                            />
+                                            /> */}
                                         </span></p>
                                     </div>
                                     <div className="p-4">

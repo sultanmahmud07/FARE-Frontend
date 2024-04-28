@@ -3,14 +3,18 @@ import { BASEURL } from '@/Constant';
 import React, { useEffect, useState } from 'react'
 import axios from 'axios';
 import Link from 'next/link';
-
 import toast from "react-hot-toast";
+import { format, render, cancel, register } from 'timeago.js';
+import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
 
 const BookingDetails = ({ bookingId }) => {
     const [bookingData, setBookingData] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
+    const [cancelBooking, setCancelBooking] = useState(null);
     // console.log(bookingId)
-
+    const cencelModal = () => {
+        setCancelBooking(null)
+    };
     const bookingDetailsData = async () => {
         setIsLoading(true)
         try {
@@ -66,7 +70,7 @@ const BookingDetails = ({ bookingId }) => {
         return (<p>Loading...</p>)
     }
 
-    console.log(bookingData?.result?.paymentStatus)
+    console.log(bookingData)
     const paymentUrl = `/hotel/select-payment?booking_id=${bookingId}`
     return (
         <div className='flex flex-col gap-5'>
@@ -94,32 +98,44 @@ const BookingDetails = ({ bookingId }) => {
                         </div>
                     </div>
                 </div>
-                <div className="flex items-center gap-3 my-3">
-                    <p className='text-[#A6A6A6] font-semibold uppercase'>status</p>
-                    {
-                        bookingData?.result?.paymentStatus == "canceled" &&
-                        <button type="button" className='btn btn-xs  bg-white hover:bg-white border-2 border-red-600 text-red-600 capitalize'>{bookingData?.result?.paymentStatus}</button>
-                    }
-                    {
-                        bookingData?.result?.paymentStatus == "paid" &&
-                        <button type="button" className='btn btn-xs  bg-green-600 hover:bg-green-600 border-2 px-5 border-green-600 text-white capitalize'>{bookingData?.result?.paymentStatus}</button>
-                    }
-                    {
-                        bookingData?.result?.paymentStatus == "unpaid" &&
-                        <>
-                            <button type="button" className='btn btn-xs cursor-wait bg-red-600 hover:bg-red-700 text-white'>Unpaid</button>
-                            <Link href={paymentUrl}>
-                                <button type="button" className='btn btn-xs btn-success text-white'>Pay Now</button>
-                            </Link>
-                            <button onClick={() => handleBookingCancel()} type="button" className='btn btn-xs border border-black text-black bg-none'>Cancel</button>
-                        </>
-                    }
+                <div className="flex items-center justify-between my-3">
+                    <div className="flex items-center gap-3 ">
+                        <p className='text-[#A6A6A6] font-semibold uppercase'>status</p>
+                        {
+                            bookingData?.result?.paymentStatus == "canceled" &&
+                            <button type="button" className='btn btn-xs  bg-white hover:bg-white border-2 border-red-600 text-red-600 capitalize'>{bookingData?.result?.paymentStatus}</button>
+                        }
+                        {
+                            bookingData?.result?.paymentStatus == "paid" &&
+                            <button type="button" className='btn btn-xs  bg-green-600 hover:bg-green-600 border-2 px-5 border-green-600 text-white capitalize'>{bookingData?.result?.paymentStatus}</button>
+                        }
+                        {
+                            bookingData?.result?.paymentStatus == "unpaid" &&
+                            <>
+                                <button type="button" className='btn btn-xs cursor-wait bg-red-600 hover:bg-red-700 text-white'>Unpaid</button>
+                                <Link href={paymentUrl}>
+                                    <button type="button" className='btn btn-xs btn-success text-white'>Pay Now</button>
+                                </Link>
+                                <label
+                                    onClick={() => setCancelBooking(bookingData)}
+                                    htmlFor="confirmation-modal"
+                                    className='btn btn-xs border border-black text-black bg-none'
+                                >
+                                    Cancel
+                                </label>
+                                {/* <button onClick={() => handleBookingCancel()} type="button" className='btn btn-xs border border-black text-black bg-none'>Cancel</button> */}
+                            </>
+                        }
 
+                    </div>
+                    <div className="time">
+                        {/* <p className='mr-5'>{format('2016-06-12', 'en_US')}</p> */}
+                    </div>
                 </div>
             </div>
             <div className="bg-white shadow-md rounded  p-4 text-sm text-[#204F5E]">
                 <div className="b_top_item grid grid-cols-6 font-bold text-md p-2 capitalize bg-green-100">
-                    <div className="col-span-4 grid grid-cols-8">
+                    <div className="col-span-4 grid grid-cols-10">
                         <div className="col-span-4">
                             <h5>{bookingData?.hotelName}</h5>
                         </div>
@@ -128,6 +144,9 @@ const BookingDetails = ({ bookingId }) => {
                         </div>
                         <div className="col-span-2">
                             <p>Child </p>
+                        </div>
+                        <div className="col-span-2">
+                            <p>Quantity</p>
                         </div>
                     </div>
                     <div className="col-span-2">
@@ -140,7 +159,7 @@ const BookingDetails = ({ bookingId }) => {
                         bookingData?.result?.BookedRoomdata?.roomData?.map((item, i) => {
                             return (
                                 <div key={i} className="b_top_item grid grid-cols-6">
-                                    <div className="col-span-4 grid grid-cols-8">
+                                    <div className="col-span-4 grid grid-cols-10">
                                         <div className="col-span-4">
                                             <h5>{item?.roomName}</h5>
                                         </div>
@@ -149,6 +168,9 @@ const BookingDetails = ({ bookingId }) => {
                                         </div>
                                         <div className="col-span-2">
                                             <p>Child {item?.totalChild}</p>
+                                        </div>
+                                        <div className="col-span-2">
+                                            <p> {item?.totalRoom} Room{item?.totalRoom > 1 && "s"}</p>
                                         </div>
                                     </div>
                                     <div className="col-span-2">
@@ -180,6 +202,16 @@ const BookingDetails = ({ bookingId }) => {
                     </div>
                 </div>
             </div>
+            {
+                cancelBooking && <ConfirmationModal
+                    title={`Are you sure you want to cancel?`}
+                    message={`If you cancel this booking. It cannot be undo`}
+                    closeModal={cencelModal}
+                    successAction={handleBookingCancel}
+                    successButton={`Confirm`}
+                    modalData={cancelBooking}
+                ></ConfirmationModal>
+            }
         </div>
     )
 }

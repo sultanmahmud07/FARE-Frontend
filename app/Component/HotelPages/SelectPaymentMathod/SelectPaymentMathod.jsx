@@ -24,6 +24,7 @@ import i4 from "@@/assets/payment2/multiple-mathod/i-4.png";
 import Timer from "./TimeCount/TimeCount";
 import SSLPaymentCard from "./SSLPaymentCard/SSLPaymentCard";
 
+import toast from "react-hot-toast";
 
 
 const SelectPaymentMathod = () => {
@@ -131,6 +132,8 @@ const SelectPaymentMathod = () => {
             // Open new window with the URL
             if (url) {
                 window.open(url, '_blank');
+            }else{
+                toast.error("There are some problem!") 
             }
             setIsLoading(false);
             setDetailsButtonDisabled(false);
