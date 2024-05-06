@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { LiaEditSolid } from 'react-icons/lia';
 import Image from 'next/image';
 import profileImage from '@@/assets/client-dashboard-profile-image/1.jpg';
@@ -17,12 +17,15 @@ import Cookies from 'js-cookie';
 import { useRouter } from 'next/navigation'
 import { getAuth, signOut } from "firebase/auth";
 import auth from "@/firebase.config";
+import { AuthContext } from '@/Context/AuthProvider';
 
 const ClientNavBar = () => {
+    const {  userData, UserProfileData } = useContext(AuthContext)
     const fileInputRef = useRef(null);
     const [profileImageFile, setProfileImageFile] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
     const router = useRouter();
+    const formData = new FormData(); // Initialize FormData object
 
     const handleUploadProfile = () => {
         // Trigger click on file input
@@ -35,39 +38,40 @@ const ClientNavBar = () => {
     };
 
     const handleSaveProfile = async () => {
-        setIsLoading(true)
-        let formData = new FormData();
-        if(profileImageFile){
-            formData.append('image', profileImageFile);
-
-        }else{
-            console.log("image not found")
-            
+        setIsLoading(true);
+        if (profileImageFile) {
+            formData.append('images', profileImageFile); // Append the image file to formData
+        } else {
+            console.log("image not found");
         }
-        console.log(formData)
+        // console.log(formData)
         try {
             const response = await axios.patch(`${BASEURL}/user/${localStorage.getItem("user_id")}`, formData, {
                 headers: {
                     Accept: 'application/json',
-                    'Content-Type': 'application/json',
                     Authorization: localStorage.getItem("token")
                 }
             });
+
             console.log(response);
-            toast.success(response?.data?.message)
-            setIsLoading(false)
+            toast.success(response?.data?.message);
+            setProfileImageFile(null)
+            setIsLoading(false);
+            UserProfileData()
             // window.location.reload();
         } catch (error) {
             console.error('Error fetching data:', error);
-            toast.error(error?.response?.data?.message)
-            setIsLoading(false)
+            toast.error(error?.response?.data?.message);
+            setIsLoading(false);
+            setProfileImageFile(null)
         }
     };
+
     useEffect(() => {
-        if(profileImageFile){
-            handleSaveProfile()
+        if (profileImageFile) {
+            handleSaveProfile(); // Call handleSaveProfile when profileImageFile changes
         }
-    },[profileImageFile])
+    }, [profileImageFile]);
 
     const handleSignOut = () => {
         localStorage.removeItem("user_id");
@@ -77,12 +81,12 @@ const ClientNavBar = () => {
         Cookies.remove('token');
         signOut(auth).then(() => {
         }).catch((error) => {
-          console.log(error)
+            console.log(error)
         });
         router.push("/login");
         window.location.reload()
-      }
-// console.log(profileImageFile)
+    };
+console.log("profile:", userData.image)
     return (
         <div className="client-nav-bar-main">
             <div className="client-nav-bar-main-inner flex items-center">
@@ -97,19 +101,19 @@ const ClientNavBar = () => {
                 </div>
                 {
                     isLoading ?
-                    <span className="loading loading-spinner text-success ml-4 mt-2"></span>
-                    :
-                    <div
-                        id="upload_profile"
-                        className="client-nav-bar-main-profile-edit flex items-center"
-                        onClick={handleUploadProfile}
-                        style={{ cursor: 'pointer' }}
-                    >
-                        <span className="me-2">
-                            <LiaEditSolid />
-                        </span>
-                        <span>Edit</span>
-                    </div>
+                        <span className="loading loading-spinner text-success ml-4 mt-2"></span>
+                        :
+                        <div
+                            id="upload_profile"
+                            className="client-nav-bar-main-profile-edit flex items-center"
+                            onClick={handleUploadProfile}
+                            style={{ cursor: 'pointer' }}
+                        >
+                            <span className="me-2">
+                                <LiaEditSolid />
+                            </span>
+                            <span>Edit</span>
+                        </div>
                 }
                 {/* Hidden file input */}
                 <input

@@ -3,6 +3,7 @@ import ClientNavBar from "@/app/Component/HotelPages/DashBoard/ClientNavBar/Clie
 import { useState } from "react";
 import Cookies from 'js-cookie';
 import { usePathname, useRouter} from "next/navigation";
+import AuthProvider from "@/Context/AuthProvider";
 
 export default function BookingLayout ({ children }) {
   const [token, setToken] = useState(Cookies.get('token'))
@@ -20,7 +21,9 @@ export default function BookingLayout ({ children }) {
       <div className="main_container">
         <div className="grid md:grid-cols-10 grid-cols-1 md:gap-5">
           <div className="col-span-2 hidden md:block">
+            <AuthProvider>
             <ClientNavBar></ClientNavBar>
+            </AuthProvider>
           </div>
           <div className="col-span-8">
             {children}

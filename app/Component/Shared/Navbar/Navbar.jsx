@@ -227,7 +227,7 @@ const Navbar = () => {
               token
                 ?
                 <div className="flex items-center gap-2">
-                  <Link href="/dashboard/profile" className="text-secondary font-bold text-sm uppercase">{userData?.name}</Link>
+                  <Link href="/dashboard/profile" className="text-secondary hidden md:block font-bold text-sm uppercase">{userData?.name}</Link>
                   <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 profile_border  rounded-full">
@@ -237,6 +237,7 @@ const Navbar = () => {
                     </div>
                   </label>
                   <ul tabIndex={0} className="dropdown-content mt-3 rounded shadow-md bg-base-100  w-52">
+                  <Link href="/dashboard/profile" className="text-secondary mx-6 pt-10 md:hidden font-bold text-xs uppercase">{userData?.name}</Link>
                     <li>
                       <NavLink
                         href="/dashboard"
