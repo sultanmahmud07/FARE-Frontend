@@ -182,7 +182,7 @@ const Navbar = () => {
   //    const storedToken = Cookies.get('token');
   //   //  console.log("Cookie Value:", storedToken);
   // },[token])
-  // console.log(userData)
+  console.log(userData)
   return (
     <nav className={`z-50  w-full fixed top-0 left-0 right-0 py-3  shadow-md  ${isSticky ? " bg-white nav_shadow" : "bg-white "}`}>
       <div className={`main_container flex justify-between items-center  ${isSticky ? "" : "navber_border"}`}>
@@ -226,7 +226,9 @@ const Navbar = () => {
             {
               token
                 ?
-                <div className="dropdown dropdown-end">
+                <div className="flex items-center gap-2">
+                  <Link href="/dashboard/profile" className="text-secondary font-bold text-sm uppercase">{userData?.name}</Link>
+                  <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 profile_border  rounded-full">
                       {isLoading ? <Image src={adminProfileImg} /> : <Image src={adminProfileImg} />}
@@ -275,6 +277,7 @@ const Navbar = () => {
                     </li>
                     <li onClick={handleSignOut}><button type="button" className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3 w-full"><span className="text-base"><HiOutlineLogout /></span>Logout </button></li>
                   </ul>
+                </div>
                 </div>
                 :
                 <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-sm">SIGN IN</span></button></Link>

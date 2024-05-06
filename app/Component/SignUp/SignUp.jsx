@@ -17,6 +17,7 @@ import axios from "axios";
 import Image from "next/image";
 import { FcGoogle } from "react-icons/fc";
 import GoogleSignIn from "../Shared/GoogleSignIn/GoogleSignIn";
+import toast from "react-hot-toast";
 
 const SignUp = () => {
   const [token, setToken] = useState(Cookies.get('token'))
@@ -104,10 +105,10 @@ const SignUp = () => {
         console.log(error)
         setMsg(error?.response?.data?.message);
         if (error?.response?.data) {
-          error.response?.data?.errorMessages.map(msg => window.alert(msg?.message))
+          error.response?.data?.errorMessages.map(msg =>  toast.error(msg?.message))
         } else {
 
-          window.alert(error?.response?.data?.message)
+          toast.error(error?.response?.data?.message)
         }
         setIsLoading(false);
         setDetailsButtonDisabled(false);

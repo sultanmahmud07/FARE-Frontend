@@ -6,11 +6,20 @@ import Link from 'next/link';
 import toast from "react-hot-toast";
 import { format, render, cancel, register } from 'timeago.js';
 import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
+import { useSearchParams } from "next/navigation";
 
 const BookingDetails = ({ bookingId }) => {
+   // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
+   // http://localhost:3000/dashboard/booking/5660?message=Cancel?payment_status=0&msg=You%20have%20canceled%20Payment%20Procedure
     const [bookingData, setBookingData] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [cancelBooking, setCancelBooking] = useState(null);
+    const searchParams = useSearchParams()
+    const cancelMessage = searchParams.get('msg');
+    const successMessage = searchParams.get('message');
+    // console.log(cancelMessage)
+    // console.log(successMessage)
+
     // console.log(bookingId)
     const cencelModal = () => {
         setCancelBooking(null)
@@ -66,11 +75,19 @@ const BookingDetails = ({ bookingId }) => {
             console.error('Booking cancel error:', error);
         }
     };
+    useEffect(() => {
+        if(successMessage == "Your Payment Is successful"){
+            toast.success(successMessage)
+        }
+        if(cancelMessage == "You have canceled Payment Procedure"){
+            toast.error(cancelMessage)
+        }
+    },[successMessage, cancelMessage])
     if (isLoading) {
         return (<p>Loading...</p>)
     }
 
-    console.log(bookingData)
+    // console.log(bookingData)
     const paymentUrl = `/hotel/select-payment?booking_id=${bookingId}`
     return (
         <div className='flex flex-col gap-5'>

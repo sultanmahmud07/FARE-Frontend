@@ -9,6 +9,7 @@ import { BASEURL } from "@/Constant";
 import { useEffect, useState } from "react";
 import AllBooking from "../Booking/AllBooking";
 
+
 const DashBoard = () => {
     const [userId, setUserId] = useState(
         () => {
@@ -117,7 +118,8 @@ const DashBoard = () => {
                     className="w-[50px] h-[50] m-auto"
                 />
                 <h2 className='overview-title'>BDT {overViewData?.totalPrice}  <span className='text-[#0F930F]'>PAID</span></h2>
-                <p className='overview-title'>BDT {overViewData?.totalUnPaidBookingAmount}  <span className='text-[#FF212E]'>UNPAID</span></p>
+                {/* <p className='overview-title'>BDT {overViewData?.totalUnPaidBookingAmount}  <span className='text-[#FF212E]'>UNPAID</span></p> */}
+                <p className='overview-title'>Balance BDT <span className="font-bold text-yellow-500">{overViewData?.totalUnPaidBookingAmount}</span></p>
             </div>
 
         </div>

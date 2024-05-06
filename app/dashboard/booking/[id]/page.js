@@ -2,7 +2,7 @@ import BookingDetails from "@/app/Component/HotelPages/DashBoard/Booking/Booking
 
 
 export default async function page (props){
-    // console.log(props.params.id)
+    // console.log("Query:", props.params)
     return (
         <div className="pt-5">
            <BookingDetails bookingId={props?.params?.id}></BookingDetails>

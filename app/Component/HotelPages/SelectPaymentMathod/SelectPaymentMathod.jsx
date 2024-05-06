@@ -132,8 +132,8 @@ const SelectPaymentMathod = () => {
             // Open new window with the URL
             if (url) {
                 window.open(url, '_blank');
-            }else{
-                toast.error("There are some problem!") 
+            } else {
+                toast.error("There are some problem!")
             }
             setIsLoading(false);
             setDetailsButtonDisabled(false);
@@ -155,7 +155,7 @@ const SelectPaymentMathod = () => {
                         <div className="flex flex-col gap-1 uppercase text-xs md:text-sm text-[#5A5A5A] mt-1">
                             <p className="">Order id : {bookingData?.orderId}</p>
                             <p className="">name :  {bookingData?.userName}</p>
-                            <p className="">due amount :  {bookingData?.dueAmount}</p>
+                            <p className="">due amount :  BDT {bookingData?.dueAmount}</p>
                         </div>
                         <div className="text[#1A1B1A] text-xl md:text-3xl my-3 md:my-0 font-bold">
                             <h4 className="flex items-center gap-2 md:gap-4 relative">
@@ -304,6 +304,7 @@ const SelectPaymentMathod = () => {
                                 <div className="flex justify-between items-center gap-6 mt-6">
                                     <button
                                         onClick={() => redirectToOnlinePayment("visa")}
+                                        // onClick={() => toast("This method is not available right now. try another method")}
                                         type="button"
                                         className="w-full flex items-center h-full"
                                         disabled={detailsButtonDisabled}
@@ -316,6 +317,7 @@ const SelectPaymentMathod = () => {
                                     <button
                                         type="button"
                                         onClick={() => redirectToOnlinePayment("master")}
+                                        // onClick={() => toast("This method is not available right now. try another method")}
                                         className="w-full h-full"
                                         disabled={detailsButtonDisabled}
                                     >
@@ -327,6 +329,7 @@ const SelectPaymentMathod = () => {
                                     <button
                                         type="button"
                                         onClick={() => redirectToOnlinePayment("nexus")}
+                                        // onClick={() => toast("This method is not available right now. try another method")}
                                         className="w-full h-full"
                                         disabled={detailsButtonDisabled}
                                     >

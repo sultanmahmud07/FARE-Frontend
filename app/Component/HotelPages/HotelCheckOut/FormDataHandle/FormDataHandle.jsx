@@ -41,24 +41,19 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
             terms: "Terms & Condition"
         },
     ]
-    useEffect(() => {
-        if (userData?.name) {
-            setFromPrimaryData({
-                ...fromPrimaryData,
-                name: userData?.name,
-            })
-        }
-    }, [userData?.name])
 
     useEffect(() => {
-        if (userData?.phone) {
+        if (userData) {
             setFromPrimaryData({
-                ...fromPrimaryData,
-                number: userData?.phone,
-            })
+                name: userData?.name || '',
+                number: userData?.phone || '',
+            });
+            setUserAddress(userData?.present_address || '');
         }
-    }, [])
-    console.log("select", userData)
+    }, [userData, setFromPrimaryData, setUserAddress]);
+    // console.log("select", fromPrimaryData.name)
+    // console.log("select", fromPrimaryData.number)
+    // console.log("select", userAddress)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
@@ -132,17 +127,20 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                             //  defaultValue={userData?.phone}
                             name='primary_number' type="number" placeholder="+88 01******" className="input shadow-md rounded  w-full " />
                     </label>
-                    <label className="form-control capitalize w-full ">
-                        <div className="label">
-                            <span className="label-text text-sm">ADDRESS</span>
-                        </div>
-                        <input
-                            onChange={(e) => setUserAddress(e.target.value)}
-                            required
-                            value={userAddress}
-                            //  defaultValue={userData?.phone}
-                            name='primary_address' type="text" placeholder="Enter address here" className="input shadow-md rounded  w-full " />
-                    </label>
+                    {
+                        !userData?.present_address &&
+                        <label className="form-control capitalize w-full ">
+                            <div className="label">
+                                <span className="label-text text-sm">ADDRESS</span>
+                            </div>
+                            <input
+                                onChange={(e) => setUserAddress(e.target.value)}
+                                required
+                                value={userAddress}
+                                //  defaultValue={userData?.phone}
+                                name='primary_address' type="text" placeholder="Enter address here" className="input shadow-md rounded  w-full " />
+                        </label>
+                    }
                 </div>
             </div>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">

@@ -79,19 +79,19 @@ const Review = () => {
         <div className='review-section-main'>
             <ul className='review-tab'>
                 <li
-                    className={` py-2 flex-1 bg-[#F3FDFD] list-item ${activeTab === 0 ? 'active' : ''}`}
+                    className={` py-2 flex-1 bg-[#F3FDFD] list-item ${activeTab === 0 ? 'active text-primary' : ''}`}
                     onClick={() => handleTabClick(0)}
                 >
                     <div className='flex items-center justify-center'>
                         <a className='label-design'>
                             {tabs[0].label}
                         </a>
-                        <span className='ms-3 all-review-number'>3</span>
+                        {/* <span className='ms-3 all-review-number'>0</span> */}
                     </div>
                 </li>
 
                 <li
-                    className={` py-2 flex-1 bg-[#F3FDFD] list-item ${activeTab === 1 ? 'active' : ''}`}
+                    className={` py-2 flex-1 bg-[#F3FDFD] list-item ${activeTab === 1 ? 'active text-primary' : ''}`}
                     onClick={() => handleTabClick(1)}
                 >
                     <a className='label-design-two'>
@@ -121,7 +121,7 @@ const Review = () => {
                     //         </div>
                     //     </div>
                     // ))
-                    <h3 className='text-center text-gray-400 mt-4'>No Review available</h3>
+                    <h3 className='text-center text-gray-400 mt-4 py-24'>No Review available</h3>
                 }
                 {activeTab === 1 &&
                     // historyData.map((item, index) => (
@@ -156,7 +156,7 @@ const Review = () => {
                     //         </div>
                     //     </div>
                     // ))
-                    <h3 className='text-center text-gray-400 mt-4'>No Review available</h3>
+                    <h3 className='text-center text-gray-400 mt-4 py-24'>No Review available</h3>
                 }
             </div>
             {/*<div className='popupwindow'>*/}

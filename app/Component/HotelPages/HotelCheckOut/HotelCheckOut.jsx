@@ -243,7 +243,7 @@ const HotelCheckOut = () => {
         // console.log(day)
     }, [totalPrice, daysDifference])
 
-    // console.log(extraServiceIds)
+    // console.log(userData.present_address)
     // console.log(totalExtraServicePrice)
     return (
         <div className="pt-8 md:pt-12">

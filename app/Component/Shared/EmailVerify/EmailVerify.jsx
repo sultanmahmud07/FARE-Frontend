@@ -90,11 +90,11 @@ const EmailVerify = () => {
             )
             toast.success(message);
             setIsLoading(false)
-            return response.data;
+            return response?.data;
         } catch (error) {
             setIsLoading(false)
-            console.log(error.response.data.message);
-            toast.error(error.response.data.message);
+            console.log(error?.response?.data?.message);
+            toast.error(error?.response?.data?.message);
             // throw new Error(error);
         }
     };
@@ -113,11 +113,11 @@ const EmailVerify = () => {
             setTimer(120);
             setResendDisabled(true);
             setInputValues(null)
-            return response.data;
+            return response?.data;
         } catch (error) {
 
             console.log(error.response.data);
-            throw new Error(error.response.data.message);
+            throw new Error(error?.response?.data?.message);
         }
     };
     return (
