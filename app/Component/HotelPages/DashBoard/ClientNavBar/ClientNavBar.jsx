@@ -57,8 +57,8 @@ const ClientNavBar = () => {
             toast.success(response?.data?.message);
             setProfileImageFile(null)
             setIsLoading(false);
-            UserProfileData()
-            // window.location.reload();
+            UserProfileData();
+            window.location.reload();
         } catch (error) {
             console.error('Error fetching data:', error);
             toast.error(error?.response?.data?.message);
@@ -86,16 +86,17 @@ const ClientNavBar = () => {
         router.push("/login");
         window.location.reload()
     };
-console.log("profile:", userData.image)
+console.log("profile:", userData?.image)
     return (
         <div className="client-nav-bar-main">
             <div className="client-nav-bar-main-inner flex items-center">
                 <div className="client-nav-bar-main-profile me-2">
                     <Image
-                        src={profileImageFile ? URL.createObjectURL(profileImageFile) : adminProfileImg}
+                        // src={profileImageFile ? URL.createObjectURL(profileImageFile) : adminProfileImg}
+                        src={userData?.image ? userData?.image : adminProfileImg}
                         width={100}
                         height={100}
-                        alt="Picture of the author"
+                        alt="Profile image"
                         className="client-nav-bar-profile-image rounded-full"
                     />
                 </div>

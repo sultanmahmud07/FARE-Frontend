@@ -38,7 +38,7 @@ const ProfileDetails = () => {
     useEffect(() => {
         UserProfileData()
     }, [userId]);
-    console.log(userData)
+    // console.log(userData)
     return (
         <div className="bg-white md:p-5 mt-5">
             <div className='flex items-center justify-between'>

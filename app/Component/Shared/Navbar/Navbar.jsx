@@ -28,7 +28,7 @@ import auth from "@/firebase.config";
 
 const Navbar = () => {
   const router = useRouter();
-  // const { userData, UserProfileData } = useContext(AuthContext)
+  // const {  userData, UserProfileData } = useContext(AuthContext)
   const [navToggle, setNavToggle] = useState(false);
   const [token, setToken] = useState(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -227,11 +227,11 @@ const Navbar = () => {
               token
                 ?
                 <div className="flex items-center gap-2">
-                  <Link href="/dashboard/profile" className="text-secondary hidden md:block font-bold text-sm uppercase">{userData?.name}</Link>
+                 <Link href="/dashboard/profile" className="text-secondary hidden md:block font-bold text-sm uppercase">{userData?.name}</Link>
                   <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 profile_border  rounded-full">
-                      {isLoading ? <Image src={adminProfileImg} /> : <Image src={adminProfileImg} />}
+                      {isLoading ? <Image src={adminProfileImg}  alt="Profile image" /> : <Image width={100} height={100} src={userData?.image ? userData?.image : adminProfileImg}  alt="Profile image" />}
 
 
                     </div>
