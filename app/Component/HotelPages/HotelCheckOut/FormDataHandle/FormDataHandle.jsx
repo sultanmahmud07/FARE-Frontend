@@ -4,9 +4,13 @@ import couponIcon from "@@/assets/payment2/coupon/icon.png"
 import Image from 'next/image'
 import Link from 'next/link'
 import ExtraServices from './ExtraServices/ExtraServices'
+import PhoneInput from "react-phone-input-2";
+// import "react-phone-input-2/lib/bootstrap.css";
+import 'react-phone-input-2/lib/style.css'
 
-const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setUserAddress, userAddress, setFromPrimaryData }) => {
+const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setUserAddress, setPhone, phone, userAddress, setFromPrimaryData }) => {
     const [selectedCoupon, setSelectedCoupon] = useState(null);
+    // const [phone, setPhone] = useState("");
 
     const handleCouponSelection = (id) => {
         setSelectedCoupon(id);
@@ -49,11 +53,12 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                 number: userData?.phone || '',
             });
             setUserAddress(userData?.present_address || '');
+            setPhone(userData?.phone || "");
         }
-    }, [userData, setFromPrimaryData, setUserAddress]);
+    }, [userData, setFromPrimaryData, setPhone, setUserAddress]);
     // console.log("select", fromPrimaryData.name)
     // console.log("select", fromPrimaryData.number)
-    // console.log("select", userAddress)
+    console.log("select", phone)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
@@ -101,7 +106,7 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                 <div className="grid grid-cols-1 md:grid-cols-2 md:gap-5">
                     <label className="form-control capitalize w-full ">
                         <div className="label">
-                            <span className="label-text text-sm">CONTACT NAME</span>
+                            <span className="label-text text-sm">GUEST NAME</span>
                         </div>
                         <input
                             onChange={(e) => setFromPrimaryData({
@@ -111,11 +116,11 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                             required
                             value={fromPrimaryData?.name}
                             //  defaultValue={userData?.name}
-                            name='primary_name' type="text" placeholder="Type here" className="input shadow-md rounded  w-full " />
+                            name='primary_name' type="text" placeholder="Type here" className="custom_input" />
                     </label>
-                    <label className="form-control capitalize w-full ">
+                    {/* <label className="form-control capitalize w-full ">
                         <div className="label">
-                            <span className="label-text text-sm">MOBILE NUMBER</span>
+                            <span className="label-text text-sm">WHAT'S APP NUMBER</span>
                         </div>
                         <input
                             onChange={(e) => setFromPrimaryData({
@@ -126,19 +131,30 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                             value={fromPrimaryData?.number}
                             //  defaultValue={userData?.phone}
                             name='primary_number' type="number" placeholder="+88 01******" className="input shadow-md rounded  w-full " />
+                    </label> */}
+                    <label className="form-control capitalize w-full ">
+                        <div className="label">
+                            <span className="label-text text-sm">WHAT'S APP NUMBER</span>
+                        </div>
+                        <PhoneInput
+                            country={"bd"}
+                            enableSearch={true}
+                            value={phone}
+                            onChange={(phone) => setPhone(phone)}
+                        />
                     </label>
                     {
                         !userData?.present_address &&
                         <label className="form-control capitalize w-full ">
                             <div className="label">
-                                <span className="label-text text-sm">ADDRESS</span>
+                                <span className="label-text text-sm">GUEST ADDRESS</span>
                             </div>
                             <input
                                 onChange={(e) => setUserAddress(e.target.value)}
                                 required
                                 value={userAddress}
                                 //  defaultValue={userData?.phone}
-                                name='primary_address' type="text" placeholder="Enter address here" className="input shadow-md rounded  w-full " />
+                                name='primary_address' type="text" placeholder="Enter guest address" className="custom_input" />
                         </label>
                     }
                 </div>

@@ -4,13 +4,13 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios';
 import Link from 'next/link';
 import toast from "react-hot-toast";
-import { format, render, cancel, register } from 'timeago.js';
+// import { format, render, cancel, register } from 'timeago.js';
 import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
 import { useSearchParams } from "next/navigation";
 
 const BookingDetails = ({ bookingId }) => {
-   // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
-   // http://localhost:3000/dashboard/booking/5660?message=Cancel?payment_status=0&msg=You%20have%20canceled%20Payment%20Procedure
+    // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
+    // http://localhost:3000/dashboard/booking/5660?message=Cancel?payment_status=0&msg=You%20have%20canceled%20Payment%20Procedure
     const [bookingData, setBookingData] = useState(null)
     const [isLoading, setIsLoading] = useState(true)
     const [cancelBooking, setCancelBooking] = useState(null);
@@ -54,7 +54,7 @@ const BookingDetails = ({ bookingId }) => {
             paymentStatus: "canceled"
         }
         try {
-            const response = await axios.patch(`${BASEURL}/user/booking/cancel/${bookingId}`, data,
+            const response = await axios.patch(`${BASEURL}/user/cancel-booking/${bookingId}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -76,18 +76,18 @@ const BookingDetails = ({ bookingId }) => {
         }
     };
     useEffect(() => {
-        if(successMessage == "Your Payment Is successful"){
+        if (successMessage == "Your Payment Is successful") {
             toast.success(successMessage)
         }
-        if(cancelMessage == "You have canceled Payment Procedure"){
+        if (cancelMessage == "You have canceled Payment Procedure") {
             toast.error(cancelMessage)
         }
-    },[successMessage, cancelMessage])
+    }, [successMessage, cancelMessage])
     if (isLoading) {
         return (<p>Loading...</p>)
     }
 
-    // console.log(bookingData)
+    console.log(bookingData)
     const paymentUrl = `/hotel/select-payment?booking_id=${bookingId}`
     return (
         <div className='flex flex-col gap-5'>
@@ -97,6 +97,7 @@ const BookingDetails = ({ bookingId }) => {
                         <div className="flex flex-col gap-1 ">
                             <h4 className=' font-semibold  flex items-center gap-4'><span className='text-[#A6A6A6] uppercase'>Hotel name:</span> <span className='text-[##204F5E] capitalize'>{bookingData?.hotelName}</span></h4>
                             <span>Booking Details: {bookingData?.result?.bookingId}</span>
+                            <p>Booking Status: <span className='text-secondary font-bold capitalize'>{bookingData?.result?.bookingStatus}</span></p>
                         </div>
                     </div>
                     <div className="col-span-4 grid grid-cols-3">
@@ -117,35 +118,32 @@ const BookingDetails = ({ bookingId }) => {
                 </div>
                 <div className="flex items-center justify-between my-3">
                     <div className="flex items-center gap-3 ">
-                        <p className='text-[#A6A6A6] font-semibold uppercase'>status</p>
-                        {
-                            bookingData?.result?.paymentStatus == "canceled" &&
-                            <button type="button" className='btn btn-xs  bg-white hover:bg-white border-2 border-red-600 text-red-600 capitalize'>{bookingData?.result?.paymentStatus}</button>
-                        }
+                        <p className='text-[#A6A6A6] font-semibold uppercase'>Payment status</p>
                         {
                             bookingData?.result?.paymentStatus == "paid" &&
                             <button type="button" className='btn btn-xs  bg-green-600 hover:bg-green-600 border-2 px-5 border-green-600 text-white capitalize'>{bookingData?.result?.paymentStatus}</button>
                         }
                         {
                             bookingData?.result?.paymentStatus == "unpaid" &&
-                            <>
-                                <button type="button" className='btn btn-xs cursor-wait bg-red-600 hover:bg-red-700 text-white'>Unpaid</button>
-                                <Link href={paymentUrl}>
-                                    <button type="button" className='btn btn-xs btn-success text-white'>Pay Now</button>
-                                </Link>
-                                <label
-                                    onClick={() => setCancelBooking(bookingData)}
-                                    htmlFor="confirmation-modal"
-                                    className='btn btn-xs border border-black text-black bg-none'
-                                >
-                                    Cancel
-                                </label>
-                                {/* <button onClick={() => handleBookingCancel()} type="button" className='btn btn-xs border border-black text-black bg-none'>Cancel</button> */}
-                            </>
-                        }
+                            <button type="button" className='btn btn-xs cursor-wait bg-red-600 hover:bg-red-700 text-white'>Unpaid</button>
 
+                        }
+                        <div className={`flex items-center gap-3 ${bookingData?.result?.bookingStatus == "pending" ? "block" : "hidden"}`}>
+                            <label
+                                onClick={() => setCancelBooking(bookingData)}
+                                htmlFor="confirmation-modal"
+                                className='btn btn-xs border border-black text-black bg-none'
+                            >
+                                Cancel
+                            </label>
+                            <Link href={paymentUrl}>
+                                <button type="button" className='btn btn-xs btn-success text-white'>Pay Now</button>
+                            </Link>
+                            {/* <button onClick={() => handleBookingCancel()} type="button" className='btn btn-xs border border-black text-black bg-none'>Cancel</button> */}
+                        </div>
                     </div>
                     <div className="time">
+
                         {/* <p className='mr-5'>{format('2016-06-12', 'en_US')}</p> */}
                     </div>
                 </div>

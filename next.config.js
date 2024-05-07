@@ -6,13 +6,13 @@ module.exports = {
   //   domains: ["192.168.0.131"],
   // },
   images: {
-    domains: ["office.iithost.com", "i.ibb.co", "localhost", "data.fare.com.bd"],
+    // domains: ["office.iithost.com", "i.ibb.co", "localhost", "data.fare.com.bd"],
     remotePatterns: [
-      // {
-      //   protocol: 'https',
-      //   hostname: "**",
-      //   // pathname: '**',
-      // },
+      {
+        protocol: 'https',
+        hostname: "**",
+        // pathname: '**',
+      },
     ],
   },
 }

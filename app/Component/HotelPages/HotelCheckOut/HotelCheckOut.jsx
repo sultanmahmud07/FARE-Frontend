@@ -39,6 +39,7 @@ const HotelCheckOut = () => {
         number: "",
     })
     const [userAddress, setUserAddress] = useState("")
+    const [phone, setPhone] = useState("");
     const [agreedToTerms, setAgreedToTerms] = useState(false);
     const [userId, setUserId] = useState(
         () => {
@@ -149,7 +150,7 @@ const HotelCheckOut = () => {
         return acc;
     }, []);
 
-    // console.log(selectedRooms)
+    console.log("fromPrimaryData", fromPrimaryData?.name)
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
@@ -158,12 +159,16 @@ const HotelCheckOut = () => {
         const parts2 = checkOut.split('/');
         const formattedDateCheckIn = `${parts1[1]}/${parts1[0]}/${parts1[2]}`;
         const formattedDateCheckOut = `${parts2[1]}/${parts2[0]}/${parts2[2]}`;
+        const primaryContact = {
+            name: fromPrimaryData?.name,
+            number: phone,
+        }
         const bookingData = {
             check_in_date: formattedDateCheckIn,
             check_out_date: formattedDateCheckOut,
             couponCode: "",
             address: userAddress,
-            primaryContact: fromPrimaryData,
+            primaryContact: primaryContact,
             userId: userData?._id,
             bookingInfo: {
                 hotelId: hotelData?.hotelId,
@@ -244,7 +249,7 @@ const HotelCheckOut = () => {
     }, [totalPrice, daysDifference])
 
     // console.log(userData.present_address)
-    // console.log(totalExtraServicePrice)
+    console.log(phone)
     return (
         <div className="pt-8 md:pt-12">
             <div className='main_container'>
@@ -256,6 +261,8 @@ const HotelCheckOut = () => {
                                 child={child}
                                 checkIn={formattedCheckIn}
                                 checkOut={formattedCheckOut}
+                                phone={phone}
+                                setPhone={setPhone}
                                 userData={userData}
                                 userAddress={userAddress}
                                 setUserAddress={setUserAddress}

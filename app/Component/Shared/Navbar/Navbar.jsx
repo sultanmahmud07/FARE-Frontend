@@ -182,7 +182,7 @@ const Navbar = () => {
   //    const storedToken = Cookies.get('token');
   //   //  console.log("Cookie Value:", storedToken);
   // },[token])
-  console.log(userData)
+  // console.log(userData)
   return (
     <nav className={`z-50  w-full fixed top-0 left-0 right-0 py-3  shadow-md  ${isSticky ? " bg-white nav_shadow" : "bg-white "}`}>
       <div className={`main_container flex justify-between items-center  ${isSticky ? "" : "navber_border"}`}>

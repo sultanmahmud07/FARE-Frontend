@@ -27,13 +27,13 @@
     "react-hook-form": "^7.50.0",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^5.0.1",
+    "react-phone-input-2": "^2.15.1",
     "react-photo-view": "^1.2.4",
     "react-scroll": "^1.9.0",
     "react-simple-image-slider": "^2.4.1",
     "react-slick": "^0.29.0",
     "slick-carousel": "^1.8.1",
-    "sweetalert2": "^11.10.6",
-    "timeago.js": "^4.0.2"
+    "sweetalert2": "^11.10.6"
   },
   "devDependencies": {
     "autoprefixer": "^10.0.1",

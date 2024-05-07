@@ -130,7 +130,7 @@ console.log("profile:", userData?.image)
                         <NavLink
                             href="/dashboard"
                             activeClassName="nav_active bg-secondary"
-                            exact={true}
+                            exact={"/dashboard" === "/dashboard"}
                             className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3"
                         >
                             <span className="text-base">
@@ -143,7 +143,7 @@ console.log("profile:", userData?.image)
                         <NavLink
                             href="/dashboard/booking"
                             activeClassName="nav_active bg-secondary"
-                            exact={true}
+                            exact={"/dashboard/booking" === "/dashboard"}
                             className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3"
                         >
                             <span className="text-base">
@@ -156,7 +156,7 @@ console.log("profile:", userData?.image)
                         <NavLink
                             href="/dashboard/transaction"
                             activeClassName="nav_active bg-secondary"
-                            exact={true}
+                            exact={"/dashboard/transaction" === "/dashboard"}
                             className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3"
                         >
                             <span className="text-base">
@@ -169,7 +169,7 @@ console.log("profile:", userData?.image)
                         <NavLink
                             href="/dashboard/profile"
                             activeClassName="nav_active bg-secondary"
-                            exact={true}
+                            exact={"/dashboard/profile" === "/dashboard"}
                             className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3"
                         >
                             <span className="text-base">
@@ -182,7 +182,7 @@ console.log("profile:", userData?.image)
                         <NavLink
                             href="/dashboard/review"
                             activeClassName="nav_active bg-secondary"
-                            exact={true}
+                            exact={"/dashboard/review" === "/dashboard"}
                             className="p-2 px-5 md:px-6 text-sm font-semibold hover:bg-secondary text-[#6E6B7B] hover:text-white flex items-center gap-3"
                         >
                             <span className="text-base">

@@ -28,7 +28,7 @@ const AllBooking = () => {
                     }
                 }
             );
-            // console.log(response)
+            console.log(response?.data)
             setBooking(response?.data?.data);
             setIsLoading(false)
         } catch (error) {
@@ -50,7 +50,7 @@ const AllBooking = () => {
         <div className="bg-white md:p-5 mt-5">
             <h2 className='common-title-css p-5 md:p-0 mb-5 text-center md:text-start'>All Booking</h2>
             {
-                bookingData.length > 0 ?
+                bookingData?.length > 0 ?
                     <>
                         {
                             bookingData?.map((item, index) => {
