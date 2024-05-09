@@ -5,6 +5,7 @@ import axios from 'axios';
 import {BASEURL} from "@/Constant";
 import ProfileShow from "@/app/Component/HotelPages/DashBoard/MyAccount/ProfileShow";
 import ProfileEdit from "@/app/Component/HotelPages/DashBoard/MyAccount/ProfileEdit";
+import Spinner from "@/app/Component/Shared/Spinner";
 
 const ProfileDetails = () => {
     const [userId, setUserId] = useState(
@@ -17,8 +18,10 @@ const ProfileDetails = () => {
     );
     const [userData, setUserData] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     // User profile data load here =======================
     const UserProfileData = async () => {
+        setIsLoading(true)
         try {
             const response = await axios.get(`${BASEURL}/user/${userId}`,
                 {
@@ -30,8 +33,10 @@ const ProfileDetails = () => {
                 }
             );
             setUserData(response?.data?.data);
+            setIsLoading(false)
         } catch (error) {
             console.error('Error fetching data:', error);
+            setIsLoading(false)
         }
     };
 
@@ -39,6 +44,9 @@ const ProfileDetails = () => {
         UserProfileData()
     }, [userId]);
     // console.log(userData)
+    if(isLoading){
+        return<Spinner></Spinner>
+    }
     return (
         <div className="bg-white md:p-5 mt-5">
             <div className='flex items-center justify-between'>

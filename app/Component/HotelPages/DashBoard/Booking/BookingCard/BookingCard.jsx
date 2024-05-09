@@ -81,7 +81,7 @@ const BookingCard = ({ item, fetchBookingData }) => {
             <div className="booking-data">
                 <h5 className="booking-data-title">Availability</h5>
                 <p>Check In: {check_in_date}</p>
-                <p>Out: {check_out_date}</p>
+                <p>Check Out: {check_out_date}</p>
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">booking date</h5>

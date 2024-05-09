@@ -1,5 +1,6 @@
 "use client"
 import { BASEURL } from "@/Constant";
+import Spinner from "@/app/Component/Shared/Spinner";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -14,9 +15,11 @@ const AllTransaction = () => {
             }
         }
     );
+    const [isLoading, setIsLoading] = useState(true)
     const [transactionData, setTransactionData] = useState([]);
     // User profile data load here =======================
     const fetchTransactionData = async () => {
+        setIsLoading(true)
         try {
             const response = await axios.get(`${BASEURL}/user/my-transaction/${userId}`,
                 {
@@ -29,8 +32,10 @@ const AllTransaction = () => {
             );
             // console.log(response)
             setTransactionData(response?.data?.data);
+            setIsLoading(false)
         } catch (error) {
             console.error('Error fetching data:', error);
+            setIsLoading(false)
         }
     };
     useEffect(() => {
@@ -38,33 +43,9 @@ const AllTransaction = () => {
             fetchTransactionData()
         }
     }, [userId]);
-    // console.log(transactionData)
-    // const transactionData = [
-    //     {
-    //         payment_method: "bKash",
-    //         user_id: "U-658452",
-    //         order_id: "O-658452",
-    //         booking_id: "B-457589",
-    //         hotel_id: "H-54",
-    //         amount: "5000",
-    //         transaction_id: "T-46857",
-    //         paymentID: "P-87549",
-    //         account: "01770277616",
-    //         note: "your requirement. Here's how you can achieve this in your Next.js component.",
-    //     },
-    //     {
-    //         payment_method: "Nagad",
-    //         user_id: "U-658452",
-    //         order_id: "O-658452",
-    //         booking_id: "B-457589",
-    //         hotel_id: "H-54",
-    //         amount: "5000",
-    //         transaction_id: "T-46857",
-    //         paymentID: "P-87549",
-    //         account: "01770277616",
-    //         note: "your requirement. Here's how you can achieve this in your Next.js component.",
-    //     },
-    // ]
+    if(isLoading){
+        return(<Spinner></Spinner>)
+    }
     return (
         <div className="bg-white md:p-5">
               <h2 className='common-title-css p-5 md:p-0 mb-5 text-center md:text-start'>All Transaction</h2>

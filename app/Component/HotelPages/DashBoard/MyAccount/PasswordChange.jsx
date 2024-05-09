@@ -63,7 +63,7 @@ const PasswordChange = () => {
         <div className="bg-white md:p-5 mt-5">
             <form onSubmit={handleSubmit}>
                 <div className='flex items-center justify-between  mb-5'>
-                    <h2 className='common-title-css p-5 md:p-0 text-center md:text-start uppercase'>settings</h2>
+                    <h2 className='common-title-css p-5 md:p-0 text-center md:text-start uppercase'>Password change</h2>
                     <button type="submit" className='pass-change-save'>Save</button>
                 </div>
                 <div className='bg-white shadow p-10'>

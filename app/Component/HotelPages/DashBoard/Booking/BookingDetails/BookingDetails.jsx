@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 // import { format, render, cancel, register } from 'timeago.js';
 import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
 import { useSearchParams } from "next/navigation";
+import Spinner from '@/app/Component/Shared/Spinner';
 
 const BookingDetails = ({ bookingId }) => {
     // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
@@ -84,7 +85,7 @@ const BookingDetails = ({ bookingId }) => {
         }
     }, [successMessage, cancelMessage])
     if (isLoading) {
-        return (<p>Loading...</p>)
+        return (<Spinner></Spinner>)
     }
 
     console.log(bookingData)
@@ -211,7 +212,7 @@ const BookingDetails = ({ bookingId }) => {
                             </p>
                             <p className='grid grid-cols-2 gap-2 text-black my-2 font-bold'>
                                 <span>Total Cost</span>
-                                <span>BDT {bookingData?.result?.totalPrice}</span>
+                                <span>BDT {bookingData?.result?.totalPrice} Only</span>
                             </p>
                         </div>
                     </div>

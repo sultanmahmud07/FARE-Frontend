@@ -4,6 +4,7 @@ import hotel from "@@/assets/hotel-booking.png";
 import airTicket from "@@/assets/airticket.png";
 import carRental from "@@/assets/car-rental.png";
 import dollar from "@@/assets/dollar.png";
+import taka from "@@/assets/tk.png";
 import axios from "axios";
 import { BASEURL } from "@/Constant";
 import { useEffect, useState } from "react";
@@ -96,10 +97,10 @@ const DashBoard = () => {
             {data.map((item,index)=>(
                 <div key={index} className='text-center overview-box bg-white py-4 rounded'>
                     <Image
-                        src={item.icon}
+                        src={item?.icon}
                         alt="hotel"
-                        width={500}
-                        height={500}
+                        width={100}
+                        height={100}
                         placeholder="blur"
                         className="w-[50px] h-[50] m-auto"
                     />
@@ -110,16 +111,15 @@ const DashBoard = () => {
 
             <div className='text-center overview-box py-4 bg-white rounded'>
                 <Image
-                    src={dollar}
+                    src={taka}
                     alt="hotel"
-                    width={500}
-                    height={500}
-                    placeholder="blur"
+                    width={100}
+                    height={100}
                     className="w-[50px] h-[50] m-auto"
                 />
                 <h2 className='overview-title'>BDT {overViewData?.totalPrice}  <span className='text-[#0F930F]'>PAID</span></h2>
                 {/* <p className='overview-title'>BDT {overViewData?.totalUnPaidBookingAmount}  <span className='text-[#FF212E]'>UNPAID</span></p> */}
-                <p className='overview-title'>Balance BDT <span className="font-bold text-yellow-500">{overViewData?.totalUnPaidBookingAmount}</span></p>
+                <p className='overview-title'>Balance BDT <span className="font-bold text-yellow-500">0.00</span></p>
             </div>
 
         </div>

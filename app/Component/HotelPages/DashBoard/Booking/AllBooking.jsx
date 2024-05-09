@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import BookingCard from "./BookingCard/BookingCard";
 import axios from "axios";
 import { BASEURL } from "@/Constant";
+import Spinner from "@/app/Component/Shared/Spinner";
 
 const AllBooking = () => {
     const [userId, setUserId] = useState(
@@ -43,7 +44,7 @@ const AllBooking = () => {
     }, [userId]);
 
     if(isLoading){
-        return(<p>Loading...</p>)
+        return(<Spinner></Spinner>)
     }
     // console.log(bookingData)
     return (

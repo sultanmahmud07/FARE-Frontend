@@ -58,7 +58,7 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
     }, [userData, setFromPrimaryData, setPhone, setUserAddress]);
     // console.log("select", fromPrimaryData.name)
     // console.log("select", fromPrimaryData.number)
-    console.log("select", phone)
+    // console.log("select", phone)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
