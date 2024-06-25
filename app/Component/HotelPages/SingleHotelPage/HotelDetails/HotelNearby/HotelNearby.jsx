@@ -40,12 +40,12 @@ const HotelNearby = ({ hotelId, address }) => {
                     // console.log(data)
                     return (
                         <div key={data._id}>
-                            <h4 className="text-black font-semibold my-2 mt-4">{data?.nearby_title}</h4>
+                            <h4 className="text-black font-semibold my-2">{data?.nearby_title}</h4>
                             <div className="flex flex-col gap-2">
                                 {
                                     data?.nearby_items?.slice(0, 4)?.map((item, i) => {
                                         return (
-                                            <p key={item._id} className='text-sm text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{item?.title}</span></p>
+                                            <p key={item._id} className='text-xs text-[#5A8695] flex items-center gap-1 '><span className='text-base'><IoLocationSharp /></span><span>{item?.title}</span></p>
                                         )
                                     })
                                 }
@@ -54,7 +54,7 @@ const HotelNearby = ({ hotelId, address }) => {
                     )
                 })
             }
-            <button onClick={() => document.getElementById('nearby_modal').showModal()} className="flex items-center gap-1 text-primary font-semibold text-xs pt-5 ml-2 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
+            <button onClick={() => document.getElementById('nearby_modal').showModal()} className="flex items-center gap-1 text-primary font-semibold text-[10px] pt-5 ml-2 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
             {/* You can open the modal using document.getElementById('ID').showModal() method */}
             <dialog id="nearby_modal" className="modal ">
                 <div className="modal-box p-0 relative">

@@ -34,7 +34,7 @@ const Card = ({ deals }) => {
             />
             <Link href={`/hotel${link}`}>
                 <div className="card-text-b  flex items-center justify-center flex-col w-full h-full text-white">
-                    <h2 className="card-title gap-8 text-base text-center md:text-2xl font-bold shadow-md text-white uppercase md:my-2">{title}</h2>
+                    <h2 className="card-title gap-8 text-sm text-center md:text-xl font-bold shadow-md text-white uppercase md:my-2">{title}</h2>
                     {/* <p className='text-white text-sm hidden md:block'><span>{"A luxurious accomodation for two person in the banani diplomatic zone"}</span></p>
                     <p className='text-white font-semibold mt-2'>50% off </p> */}
                     <p className='text-white text-sm font-semibold my-2'>BDT {price} / per night </p>

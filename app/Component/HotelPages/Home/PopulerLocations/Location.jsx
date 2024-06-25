@@ -26,7 +26,7 @@ const Location = ({ data }) => {
         </div>
         <div className="p-3 ">
           <Link href={link} target='blank'><h3 className='text-[#204F5E] hover:text-secondary transition text-xl md:py-2 uppercase text-center'>{name}</h3></Link>
-          <p className={`text-sm hidden md:block text-[#5A8695] text-center ${descriptionDetails && "bg-base-100"}`}>
+          <p className={`text-xs hidden md:block text-[#5A8695] text-center ${descriptionDetails && "bg-base-100"}`}>
             {description?.length > 140 ? description.substring(0, 140) : description}
             {!descriptionDetails && description?.length > 140 && (
               <>

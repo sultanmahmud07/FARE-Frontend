@@ -112,8 +112,7 @@ const PopularAminity = ({amenities}) => {
                 alt="logo"
                 width={100}
                 placeholder="blur"
-                className="w-6"
-                sizes="100vw"
+                className="w-5"
               />
               <p className="text-xs text-center text-black">{item.name}</p>
             </div>

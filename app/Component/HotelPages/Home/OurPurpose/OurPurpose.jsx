@@ -67,12 +67,12 @@ const OurPurpose = () => {
                             </div>
                     </div>
                     <div className=" w-full py-6 md:py-0 md:pl-32">
-                        <h4 className='text-2xl lg:text-3xl font-semibold md:pt-12 my-7  '>Our purpose</h4>
-                        <p className="text-sm mb-3">The primary goal of a hotel reservation website is to facilitate seamless, convenient, and satisfying booking experiences for potential guests.</p>
-                        <p className="text-sm mb-3">A hotel reservation website is main objective is to expedite the booking process by guaranteeing an intuitive user interface for simple room selection, safe payment processing, and the display of distinctive features. Its goals are to deliver a smooth, customized experience, build confidence, and turn visitors into happy, booked guests.</p>
-                        <div className="flex items-center justify-start gap-5 w-full my-8 md:my-12 md:pb-10">
-                            <button type="button" className="btn rounded-full shadow bg-secondary  px-8  md:px-14 text-sm  text-white hover:bg-primary hover:text-white transition">Get in touch</button>
-                           <Link href={"/"}> <button type="button" className="btn rounded-full border shadow bg-white   px-8  md:px-14 text-sm  text-[#204F5E] hover:bg-primary hover:text-white transition">Book Now</button></Link>
+                        <h4 className='text-2xl lg:text-3xl font-semibold md:pt-12 my-5  '>Our purpose</h4>
+                        <p className="text-xs mb-3">The primary goal of a hotel reservation website is to facilitate seamless, convenient, and satisfying booking experiences for potential guests.</p>
+                        <p className="text-xs mb-3">A hotel reservation website is main objective is to expedite the booking process by guaranteeing an intuitive user interface for simple room selection, safe payment processing, and the display of distinctive features. Its goals are to deliver a smooth, customized experience, build confidence, and turn visitors into happy, booked guests.</p>
+                        <div className="flex items-center justify-start gap-5 w-full my-5 md:mt-8 md:pb-3">
+                            <button type="button" className="py-3  rounded-full shadow bg-secondary  px-8  md:px-14 text-xs  text-white hover:bg-primary hover:text-white transition">Get in touch</button>
+                           <Link href={"/"}> <button type="button" className="py-3 rounded-full border shadow bg-white   px-8  md:px-14 text-xs  text-[#204F5E] hover:bg-primary hover:text-white transition">Book Now</button></Link>
                         </div>
                     </div>
                 </div>

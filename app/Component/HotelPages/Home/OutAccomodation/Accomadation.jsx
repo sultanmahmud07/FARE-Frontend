@@ -31,10 +31,10 @@ const Accomadation = ({ data }) => {
     // const url = `/hotel/${slag}?checkin=${checkIn}&checkout=${checkOut}&search=&rooms=1,1&child_ages=,&total_rooms=1&adult=1&child=0&total_guest=1`
     const url = `/hotel/${slag}`
 
-    console.log("Top Hotels:", images[0]?.imageUrl)
+    // console.log("Top Hotels:", images[0]?.imageUrl)
     return (
         <div className='p-1 rounded-md bg-white relative pb-14'>
-            <div className="img relative lg:h-60">
+            <div className="img relative lg:h-52 ">
                 <div className="absolute top-2 right-2 bg-white flex items-center gap-2 rounded-2xl px-2 font-semibold text-sm">
                     <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
                 </div>
@@ -67,7 +67,7 @@ const Accomadation = ({ data }) => {
                                     src={facility}
                                     alt="logo"
                                     width={50}
-                                    className="w-6  rounded-t-md"
+                                    className="w-5  rounded-t-md"
                                 />
                             </div>
                         )
@@ -75,16 +75,16 @@ const Accomadation = ({ data }) => {
                 }
             </div>
             <div className="containt p-2">
-                <h3 className='text-[#204F5E] text-xl md:py-2 uppercase '>{name}</h3>
-                <p className='text-sm text-[#5A8695]'>{description.slice(0, 70)}</p>
-                <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2 md:mt-3'><span className='text-base'><IoLocationSharp /></span><span>{address}</span></p>
+                <h3 className='text-[#204F5E] text-sm md:text-md md:py-2 uppercase '>{name}</h3>
+                <p className='text-xs text-[#5A8695]'>{description.slice(0, 70)}</p>
+                <p className='text-xs text-[#5A8695] flex items-start gap-1 my-2 md:mt-3'><span className='text-base'><IoLocationSharp /></span><span>{address}</span></p>
                
             </div>
             <div className="bottom absolute bottom-0 left-0 w-full border-t-2 p-2 bg-white">
-            <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
-            <div className=" flex justify-between items-center  text-[#204F5E] text-xl  font-semibold">
+            <p className='text-[10px] text-[#5A8695]'>(Price includes TAX & Services)</p>
+            <div className=" flex justify-between items-center  text-[#0a181d] text-sm  font-semibold">
                 <p> BDT {price ? price.toFixed(0) : 0.00}<span className='text-sm font-normal'>/per night</span></p>
-                <Link href={url}><button type="button" className='btn btn-primary btn-outline btn-sm'>Book now</button></Link>
+                <Link href={url}><button type="button" className='btn btn-primary btn-outline btn-xs'>Book now</button></Link>
             </div>
             </div>
         </div>

@@ -27,15 +27,15 @@ const ExclusiveDeals = async () => {
             hotel: "STUDIO23",
             link: "/studio23"
         },
-        {
-            id: 3,
-            title: "Deluxe Double Room",
-            des: "A luxurious accomodation for two person in the banani diplomatic zone",
-            image: img3,
-            price: 7182,
-            hotel: " AFTER HOURS RESIDENCE",
-            link: "/after_hours_residence"
-        },
+        // {
+        //     id: 3,
+        //     title: "Deluxe Double Room",
+        //     des: "A luxurious accomodation for two person in the banani diplomatic zone",
+        //     image: img3,
+        //     price: 7182,
+        //     hotel: " AFTER HOURS RESIDENCE",
+        //     link: "/after_hours_residence"
+        // },
         {
             id: 4,
             title: "Deluxe Room",
@@ -98,7 +98,7 @@ const ExclusiveDeals = async () => {
         <div className="main_container">
             <div className=''>
                 <div className='text-center'>
-                    <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>Exclusive<span className='text-primary'> Deals</span></h2>
+                    <h2 className='text-center text-2xl lg:text-3xl font-semibold md:pt-3 '>Exclusive<span className='text-primary'> Deals</span></h2>
                 </div>
 
                 {/* projects card  */}

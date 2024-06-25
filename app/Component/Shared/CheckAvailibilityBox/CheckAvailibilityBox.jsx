@@ -231,8 +231,8 @@ const CheckAvailibilityBox = () => {
         <div id='check_box' className="w-full shadow-md rounded-md z-30 md:relative">
             <div className="bg-[#fff0] p-1 rounded-md">
                 <div className='relative grid grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-2 md:gap-5 w-full bg-white rounded-md p-2 text-sm text-[#204F5E]'>
-                    <div className="p-2 my-2 check_box_border w-full md:relative">
-                        <span className='uppercase block mb-2'>Search</span>
+                    <div className="p-2 pb-1 mt-2 check_box_border w-full md:relative">
+                        <span className='uppercase block mb-2 text-xs'>Search</span>
                         <p className='flex items-center gap-1 text-sm font-semibold relative'>
                             {isLoading ?
                                 <span className="w-4 absolute right-0 top-1">
@@ -246,7 +246,7 @@ const CheckAvailibilityBox = () => {
                                     className="w-4"
                                 />
                             </span>
-                            <input onChange={handleGetInputValue} value={searchInputValue} type="text" className="input text-[#204F5E] text-sm border-none w-full input-xs" placeholder="Dhaka Banani, Dhaka" />
+                            <input onChange={handleGetInputValue} value={searchInputValue} type="text" className="input text-[#204F5E] text-xs border-none w-full input-xs" placeholder="Dhaka Banani, Dhaka" />
                         </p>
 
                         {/*==================================================
@@ -264,8 +264,8 @@ const CheckAvailibilityBox = () => {
                             ></ShowLocations>
                         }
                     </div>
-                    <div className="p-2 my-2 check_box_border w-full">
-                        <span className='uppercase block mb-2'>Check in</span>
+                    <div className="p-2 pb-1 mt-2 check_box_border w-full">
+                        <span className='uppercase block mb-2 text-xs'>Check in</span>
                         <p className='flex items-center gap-1 text-sm font-semibold'>
                             <span>
                                 <Image
@@ -275,12 +275,12 @@ const CheckAvailibilityBox = () => {
                                     className="w-4"
                                 />
                             </span>
-                            <span className="cursor-pointer" onClick={handleCalenderDisplay}>{moment(start).format("D/M/YYYY")}</span>
+                            <span className="cursor-pointer text-xs" onClick={handleCalenderDisplay}>{moment(start).format("D/M/YYYY")}</span>
                         </p>
                     </div>
-                    <div className="p-2 my-2 check_box_border w-full">
+                    <div className="p-2 pb-1 mt-2 check_box_border w-full">
                         <span className="text-xs text-red-500">{dataMsg}</span>
-                        <span className='uppercase block mb-2'>Check out</span>
+                        <span className='uppercase block mb-2 text-xs'>Check out</span>
                         <p className='flex items-center gap-1 text-sm font-semibold'>
                             <span>
                                 <Image
@@ -290,11 +290,11 @@ const CheckAvailibilityBox = () => {
                                     className="w-4"
                                 />
                             </span>
-                            <span className="cursor-pointer" onClick={handleCalenderDisplay}> {end != null ? moment(end).format("D/M/YYYY") : "Select End Date"}</span>
+                            <span className="cursor-pointer text-xs" onClick={handleCalenderDisplay}> {end != null ? moment(end).format("D/M/YYYY") : "Select End Date"}</span>
                         </p>
                     </div>
-                    <div className="p-2 my-2 check_box_border md:relative w-full">
-                        <span className='uppercase block mb-2'>Guests</span>
+                    <div className="p-2 pb-1 mt-2 check_box_border md:relative w-full">
+                        <span className='uppercase block mb-2 text-xs'>Guests</span>
                         <p onClick={() => setIsOpenBox(true)} className='flex cursor-pointer items-center gap-1 text-sm font-semibold'>
                             <span>
                                 <Image
@@ -304,7 +304,7 @@ const CheckAvailibilityBox = () => {
                                     className="w-4"
                                 />
                             </span>
-                            <span>{totalGuest} Guests , {totalRooms} Room </span>
+                            <span className=" text-xs">{totalGuest} Guests , {totalRooms} Room </span>
                         </p>
                         {/* This is calander show div  */}
                         {

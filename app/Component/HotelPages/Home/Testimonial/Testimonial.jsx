@@ -122,7 +122,7 @@ const Testimonial = () => {
             <div className="main_container">
                 <div className=''>
                     <div className='text-center md:py-5 md:mb-5'>
-                        <h2 className='text-center text-4xl lg:text-4xl font-semibold pt-3 '>Customer <span className='text-primary'>Says</span></h2>
+                        <h2 className='text-center text-2xl lg:text-3xl font-semibold pt-3 '>Customer <span className='text-primary'>Says</span></h2>
                     </div>
                     <TestimonitalSider showTestimonial={showTestimonial} setShowTestimonial={setShowTestimonial} data={testimonial}></TestimonitalSider>
                     <div className="show flex items-center justify-center">

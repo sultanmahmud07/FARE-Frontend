@@ -8,7 +8,7 @@ const PropertyAccessibility = ({hotelAccessibility}) => {
                 <h2 className='text-2xl my-3'>Accessibility</h2>
             </div>
             <div className="col-span-6">
-                <p className='text-sm md:text-base my-3'>{hotelAccessibility?.data?.title}</p>
+                <p className='text-xs md:text-sm my-3'>{hotelAccessibility?.data?.title}</p>
             <div className="l">
                 <h3 id="policies" className='my-2 md:my-3 text-sm'>COMMON AREAS & ROOM</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 md:gap-2">

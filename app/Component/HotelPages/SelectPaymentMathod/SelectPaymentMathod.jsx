@@ -148,7 +148,7 @@ const SelectPaymentMathod = () => {
         <div className="main_container md:pt-12">
             <div className=" payment-margin  mb-20 md:mb-52">
                 <div className="payment-title w-full p-5 md:px-10 mb-5 shadow-md rounded-md bg-white">
-                    <h4 className="text[#1A1B1A] uppercase font-bold text-sm md:text-lg ">
+                    <h4 className="text[#1A1B1A] uppercase font-bold text-xs md:text-base ">
                         Booking Confirmed. Complete payment before timeout
                     </h4>
                     <div className="flex flex-col-reverse md:flex-row justify-between ">
@@ -168,7 +168,7 @@ const SelectPaymentMathod = () => {
                 </div>
                 <div className="all-payment-method my-5 md:my-10 flex gap-3 flex-col md:flex-row w-full">
                     <div className=" md:w-[400px]">
-                        <div className="flex flex-col gap-3 shadow text-left w-full bg-white">
+                        <div className="flex text-sm flex-col gap-2 shadow text-left w-full bg-white">
                             <button
                                 className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center  ${activeTab === 4 ? "bg-secondary text-white" : ""
                                     }`}

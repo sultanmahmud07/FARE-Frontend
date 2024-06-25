@@ -108,7 +108,7 @@ const ManageGuests = ({roomData, setRoomData, handleCloseBox }) => {
   },[pathname])
   // console.log("My Data:",hotelRoomPage)
   return (
-    <div className={`bg-white shadow z-10 w-full absolute p-2 rounded left-0  ${hotelRoomPage ? "top-10" : "md:left-[-40px] md:top-20 md:w-80"}`}>
+    <div className={`bg-white shadow z-10 w-full text-xs absolute p-2 rounded left-0  ${hotelRoomPage ? "top-10" : "md:left-[-40px] md:top-20 md:w-80"}`}>
       <div className="room_container flex flex-col gap-2">
         {roomData?.map((room, i) => {
           return (

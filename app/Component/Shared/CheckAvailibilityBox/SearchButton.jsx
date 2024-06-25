@@ -76,7 +76,7 @@ useEffect(() => {
 },[searchParams])
   return (
     <div className='w-full h-full'>
-      <button  onClick={handleHotelSearch} className='btn btn-secondary w-full h-full text-white font-semibold uppercase'>
+      <button  onClick={handleHotelSearch} className='rounded-md  py-3 bg-secondary w-full h-full text-white text-xs font-semibold uppercase'>
         {searchClicked ? "Start Checking.." : "Check Availability"}
       </button>
     </div>

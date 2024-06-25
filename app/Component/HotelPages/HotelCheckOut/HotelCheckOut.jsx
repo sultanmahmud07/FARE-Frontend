@@ -150,7 +150,7 @@ const HotelCheckOut = () => {
         return acc;
     }, []);
 
-    console.log("fromPrimaryData", fromPrimaryData?.name)
+    // console.log("fromPrimaryData", fromPrimaryData?.name)
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
@@ -249,9 +249,9 @@ const HotelCheckOut = () => {
     }, [totalPrice, daysDifference])
 
     // console.log(userData.present_address)
-    console.log(phone)
+    // console.log(phone)
     return (
-        <div className="pt-8 md:pt-12">
+        <div className="pt-6">
             <div className='main_container'>
                 <form onSubmit={handleSubmit} className="grid grid-cols-1 md:gap-16 gap-5 md:grid-cols-6 md:mb-20">
                     <div className="left_details md:col-span-4">
@@ -276,7 +276,7 @@ const HotelCheckOut = () => {
                     </div>
                     <div className="right_side md:col-span-2">
                         <div className="confirm-booking-right text-xs md:text-base bg-white shadow-md">
-                            <h2 className="text-center bg-primary p-2 uppercase font-semibold text-base text-white">booking summary</h2>
+                            <h2 className="text-center bg-primary p-2 uppercase font-semibold text-sm text-white">booking summary</h2>
                             <div className="img ">
                                 {
                                     hotelData?.images[0]?.imageUrl ?
@@ -285,7 +285,7 @@ const HotelCheckOut = () => {
                                             alt="hotel-image-here"
                                             width={300}
                                             height={200}
-                                            className="w-full h-52"
+                                            className="w-full h-44"
                                         />
                                         :
                                         <Image
@@ -298,8 +298,8 @@ const HotelCheckOut = () => {
                                 }
 
                             </div>
-                            <div className="other_information p-3 md:p-4 flex flex-col gap-3">
-                                <div className="flex flex-col gap-2 text-xs md:text-sm font-semibold uppercase">
+                            <div className="other_information p-2 md:p-3 flex flex-col gap-3">
+                                <div className="flex flex-col gap-2 text-xs font-semibold uppercase">
                                     <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check in :</span> <span className="text-[#5A8695]">{formattedCheckIn}</span></p>
                                     <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check out :</span> <span className="text-[#5A8695]">{formattedCheckOut}</span></p>
                                     <p className="flex items-center justify-between text-[#1A1B1A]"><span>stay :</span> <span className="text-[#5A8695]"> {daysDifference == 0 ? 1 : daysDifference} night</span></p>
@@ -318,7 +318,7 @@ const HotelCheckOut = () => {
                                     }
 
                                 </div>
-                                <div className="pament_amount flex flex-col gap-2 my-4">
+                                <div className="pament_amount flex flex-col text-xs gap-2 my-4">
                                     <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference == 0 ? 1 : daysDifference} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {daysDifference == 0 ? 1 : daysDifference}</span></p>
                                     {/* <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p> */}
                                     <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT {totalExtraServicePrice}</span></p>
@@ -326,7 +326,7 @@ const HotelCheckOut = () => {
                                     <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay + totalExtraServicePrice}</span></h5>
                                 </div>
                                 <div className="flex">
-                                    <label className="label cursor-pointer items-center text-sm">
+                                    <label className="label cursor-pointer items-center text-xs">
                                         <input
                                             checked={agreedToTerms}
                                             type="checkbox"
@@ -334,7 +334,7 @@ const HotelCheckOut = () => {
                                             onClick={() => setAgreedToTerms(!agreedToTerms)}
                                         />
 
-                                        <span className="label-text ">I accept all
+                                        <span className="label-text text-xs">I accept all
                                             <Link href='/terms-conditions' target='_blank' className='text-blue-700 ms-2'>Terms & Conditions</Link>,
                                             <Link href='/refund-policy' target='_blank' className='text-blue-700 ms-2'>Refund Policy</Link> and
                                             <Link href='/privacy-policy' target='_blank' className='text-blue-700 ms-2'>Privacy & Policy</Link>
@@ -344,7 +344,7 @@ const HotelCheckOut = () => {
                             </div>
 
                             <div
-                                className={`font-bold uppercase p-3 w-full flex items-center justify-between ${agreedToTerms ? 'bg-secondary text-white cursor-pointer' : 'disabled cursor-wait bg-[#009db96e] ' // Add the 'disabled' class when agreedToTerms is false
+                                className={`font-bold text-sm uppercase p-3 w-full flex items-center justify-between ${agreedToTerms ? 'bg-secondary text-white cursor-pointer' : 'disabled cursor-wait bg-[#009db96e] ' // Add the 'disabled' class when agreedToTerms is false
                                     }`}
                                 onClick={agreedToTerms ? handleSubmitCall : null} // Disable onClick when agreedToTerms is false
                             >

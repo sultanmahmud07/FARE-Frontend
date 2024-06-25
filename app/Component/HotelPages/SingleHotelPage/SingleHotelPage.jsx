@@ -15,7 +15,7 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy,
     // console.log("hotelRooms:", slag)
 
     return (
-        <div id="singl_hotel_page" className="pt-7 md:pt-14">
+        <div id="singl_hotel_page" className="pt-7 md:pt-10">
             <div className="main_container">
                 <HotelImages singleHotelData={singleHotelData}></HotelImages>
                 <HotelManuBar></HotelManuBar>

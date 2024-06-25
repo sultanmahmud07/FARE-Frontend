@@ -42,9 +42,9 @@ const HotelDetails = ({ singleHotelData }) => {
       <div className="left_details md:col-span-4">
         <div className="flex justify-between">
           <div className="flex flex-col gap-3">
-            <h3 className='text-[#1A1B1A] text-2xl md:text-3xl md:py-1 capitalize flex justify-between items-center'>{name}</h3>
+            <h3 className='text-[#1A1B1A] text-2xl md:text-2xl md:py-1 capitalize flex justify-between items-center'>{name}</h3>
 
-            <div className=" flex items-center gap-2  font-semibold text-sm ">
+            <div className=" flex items-center gap-2  font-semibold text-xs ">
               <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
               <spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews?.length} Reviews)</spna>
             </div>
@@ -53,7 +53,7 @@ const HotelDetails = ({ singleHotelData }) => {
             <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span>
           </div>
           <div className="hotel_logo flex justify-center">
-           <div className="bg-white p-2 w-auto h-14 md:h-24 rounded-md shadow">
+           <div className="bg-white p-2 w-auto h-12 md:h-20 rounded-md shadow">
            <Image
               // src={logo ? "https://data.fare.com.bd/uploads/FARE.BD-1710921529938-460146854logo.jpeg" : defaultImage}
               src={logo ? logo : defaultImage}
@@ -70,7 +70,7 @@ const HotelDetails = ({ singleHotelData }) => {
       </div>
       <div className="right_side md:col-span-2">
         <div className="bg-white">
-          <div className="filter_map rounded-md  w-full ">
+          <div className="filter_map rounded-md h-40 w-full ">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14602.26601777838!2d90.40310325!3d23.798446300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1684226934699!5m2!1sen!2sbd"
               width={550}
@@ -82,7 +82,7 @@ const HotelDetails = ({ singleHotelData }) => {
             />
           </div>
           <div className="ll p-3">
-            <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span>{address}</span></p>
+            <p className='text-xs text-[#5A8695] flex items-center gap-1 my-1'><span>{address}</span></p>
             <HotelNearby hotelId={_id} address={address}></HotelNearby>
           </div>
         </div>

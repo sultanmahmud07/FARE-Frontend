@@ -20,7 +20,7 @@ const subArea = <FaSearchLocation />
         localStorage.setItem("location", JSON.stringify(location))
     }
     return (
-        <div className='search_box bg-white p-4 rounded shadow-md w-full md:w-80 max-h-[400px] z-30 absolute top-20 left-0'>
+        <div className='search_box bg-white text-xs p-4 rounded shadow-md w-full md:w-80 max-h-[400px] z-30 absolute top-20 left-0'>
             <div className="flex flex-col gap-0">
                 {
                     locations?.map((location, i) => {
@@ -32,9 +32,9 @@ const subArea = <FaSearchLocation />
                                             location?.level == "Country" && county ||  location?.level == "City" && city ||   location?.level == "Area" && area ||  location?.level == "Sub-Area" && subArea ||   location?.level == "Hotel" && hotel
                                         }
                                         </span>
-                                   <span> {location?.name}</span>
+                                   <span className=""> {location?.name}</span>
                                     </h6>
-                                <span className='text-xs'>{location?.parent}</span>
+                                <span className='text-[10px]'>{location?.parent}</span>
                                 <span className='absolute top-2 right-1 bg-white text-[10px]  text-success border border-success rounded-full px-2 p-[0px] '>{location?.level}</span>
                             </div>
                         )

@@ -136,10 +136,10 @@ useEffect(() => {
     }
 },[adult, available, total_rooms, total_guest])
     // console.log(total_guest, "total_guest")
-    console.log("roomHidden:", hiddenRoom)
+    // console.log("roomHidden:", hiddenRoom)
     return (
         <div className={`bg-white  shadow-md w-full rounded ${available == 0 || available < total_rooms ? "hidden" : "block"} ${adult < total_guest ? "hidden" : "block"}`}>
-            <div className="h-44 md:h-40 lg:min-h-64 ">
+            <div className="h-44 md:h-40 lg:min-h-52 ">
                 {
                     images[0]?.imageUrl ?
                         <Image
@@ -175,12 +175,12 @@ useEffect(() => {
                                         height={100}
                                         className="w-3 md:w-4"
                                     />
-                                    <span className="text-xs font-semibold">{item.title}</span>
+                                    <span className="text-[11px] font-semibold">{item.title}</span>
                                 </div>
                             )
                         })
                     }
-                    <button onClick={() => handleOpenModal(room)} className="flex items-center gap-1 text-primary font-semibold text-xs pt-5 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
+                    <button onClick={() => handleOpenModal(room)} className="flex items-center gap-1 text-primary font-semibold text-xs pt-2 cursor-pointer"><span>SEE MORE</span><span><IoIosArrowForward /></span></button>
                     {
                         openFacility &&
                         <RoomFacilityModalBox
@@ -211,9 +211,9 @@ useEffect(() => {
                     <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{newRoomPrices?.discValues ? newRoomPrices?.discValues.toFixed(0) : discValue.toFixed(0)}% OFF </span>
                     <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
                     <p className="text-[#204F5E] text-sm font-bold"> <del> BDT {newRoomPrices?.basePrices ? newRoomPrices?.basePrices : basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                    <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                    <p className="text-[#204F5E] text-sm font-bold mt-2"> BDT {newRoomPrices?.price ? newRoomPrices?.price : roomPrice}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
                    <div className="flex items-center justify-between my-2">
-                   <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
+                   <p className='text-[10px] text-[#5A8695]'>(Price includes TAX & Services)</p>
                    <p className="text-end text-red-500 text-xs font-semibold">Only {newRoomPrices?.available ? newRoomPrices?.available : available} Room Left</p>
                    </div>
                     <div className="bottom flex justify-between items-center  pt-2 text-[#204F5E] text-xl  font-semibold">

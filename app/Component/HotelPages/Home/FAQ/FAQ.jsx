@@ -28,7 +28,7 @@ const FAQ = () => {
     return (
         <section id="faq_section" className="mb-16 ">
             <div className="main_container  pt-2 rounded-md">
-                <h2 className="  text-center my-3 lg:my-8">Frequently Asked<span className="text-primary"> Questions</span> <span className="title_style bg-green-500 h-2 absolute bottom-0 left-0 w-6"></span></h2>
+                <h2 className="text-2xl md:text-3xl  text-center my-3 lg:my-8">Frequently Asked<span className="text-primary"> Questions</span> <span className="title_style bg-green-500 h-2 absolute bottom-0 left-0 w-6"></span></h2>
                 {/* All faq here  */}
                 <div className="faq_container m-4 ">
                     {/* {

@@ -9,7 +9,7 @@ const AboutProperty = ({singleHotelData}) => {
             </div>
             <div className="col-span-6">
                 <h3 className='text-base md:text-xl my-3'>{singleHotelData.data.name}</h3>
-                <p id="aminity" className='text-sm md:text-base'> {singleHotelData?.data?.description} </p>
+                <p id="aminity" className='text-xs md:text-sm'> {singleHotelData?.data?.description} </p>
             </div>
         </div>
     )

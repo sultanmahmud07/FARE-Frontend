@@ -64,10 +64,10 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
                 <div className="top_item flex flex-col md:flex-row gap-2 md:justify-between">
                     <div className="ll">
-                        <h6 className='text-black font-semibold'>{checkIn} - {checkOut}</h6>
-                        <p>Room {selectedRooms?.length}:  {adult} Adults, {child} child, 1 King Bed</p>
+                        <h6 className=' text-black font-semibold'>{checkIn} - {checkOut}</h6>
+                        <p className='text-sm mt-2'>Room {selectedRooms?.length}:  {adult} Adults, {child} child, 1 King Bed</p>
                     </div>
-                    <div className="ll border border-primary uppercase text-black font-semibold h-full p-5">
+                    <div className="text-sm border border-primary uppercase text-black font-semibold h-full p-4">
                         review your booking
                     </div>
                 </div>

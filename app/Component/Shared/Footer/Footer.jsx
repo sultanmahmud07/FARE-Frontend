@@ -113,7 +113,7 @@ const Footer = () => {
 
     }
     return (
-        <section id='footer' className=' text-sm mt-10  md:mt-20 relative mb-16 md:mb-0'>
+        <section id='footer' className=' text-xs mt-10  md:mt-20 relative mb-16 md:mb-0'>
             <div className="shap relative top-[-2px] md:top-0 left-0 w-full">
                 <Image
                     src={shap}
@@ -129,13 +129,13 @@ const Footer = () => {
                             src={logo}
                             alt="logo"
                             width={200}
-                            className="w-28"
+                            className="w-24"
                         />
-                        <div className="mt-2 flex flex-col gap-3 text-sm ">
+                        <div className="mt-2 flex flex-col gap-3">
                             {/* <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p> */}
-                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 9617 888 555</span></p>
-                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span>+880 1844 522 115</span></p>
-                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase">info@fare.com.bd</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span className="text-xs">+880 9617 888 555</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span className="text-xs">+880 1844 522 115</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase text-xs">info@fare.com.bd</span></p>
                         </div>
                     </div>
                     <div className="flex flex-col gap-3 font-normal">
@@ -155,18 +155,18 @@ const Footer = () => {
                     <div className=" flex flex-col gap-3">
                         <p className='text-white font-bold uppercase mb-2'>Stay in touch</p>
                         <div className="w-full">
-                            <div className="join text-black">
+                            <div className="join text-black w-full">
                                 <input
                                     onChange={(e) => setInputValue(e.target.value)}
                                     value={inputValue}
                                     type="email"
                                     required
                                     placeholder="Type your email"
-                                    className={`input input-sm lg:input-md input-bordered join-item w-full ${isValidEmail ? '' : 'border-red-500'}`} // Add red border when email is not valid
+                                    className={`input input-sm input-bordered join-item w-full ${isValidEmail ? '' : 'border-red-500'}`} // Add red border when email is not valid
                                 />
                                 <button
                                     onClick={handleSubscribe}
-                                    className="btn btn-sm lg:btn-md btn-primary join-item text-white"
+                                    className="btn btn-sm btn-primary join-item text-white"
                                 >
                                     Subscribe
                                 </button>
@@ -182,7 +182,7 @@ const Footer = () => {
                         <Image
                             src={locationImg}
                             alt="location"
-                            width={500}
+                            width={200}
                             className="w-11/12"
                         />
                     </div>
@@ -200,12 +200,12 @@ const Footer = () => {
                 <div className="footer_border py-2 md:py-4 w-full text-[#939393] flex flex-col-reverse md:flex-row justify-between items-center gap-3 mt-4 ">
                     <div className="md:w-1/2 md:flex flex-col items-start">
                         <div className=" flex items-center justify-center md:justify-start gap-3">
-                            <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
-                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
-                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
-                            <span className='flex items-center justify-center bg-primary text-white h-9 w-9 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
+                            <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
+                            <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
+                            <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
+                            <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
                         </div>
-                        <p className='text-xs md:text-sm text-center text-white mt-4'> © Copyright 2024 - United Saud Group. All Rights Reserved.</p>
+                        <p className='text-xs text-center text-white mt-4'> © Copyright 2024 - United Saud Group. All Rights Reserved.</p>
                     </div>
                     <div className="md:flex justify-end w-full md:w-1/2">
                         <Image

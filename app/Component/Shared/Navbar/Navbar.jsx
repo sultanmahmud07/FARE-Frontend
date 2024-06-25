@@ -193,7 +193,7 @@ const Navbar = () => {
               src={logo}
               alt="logo"
               width={200}
-              className="w-24 md:w-28"
+              className="w-20 md:w-24"
             />
           </Link>
         </div>
@@ -209,9 +209,9 @@ const Navbar = () => {
                   href={path}
                   activeClassName="nav_active bg-secondary"
                   exact={path === "/"}
-                  className="flex items-center bg-[#F3FDFD] gap-2 p-1  px-3 text-[#656565] rounded shadow uppercase"
+                  className="flex items-center text-xs md:text-sm font-semibold bg-[#F3FDFD] gap-2 p-1  px-3 text-[#656565] rounded shadow uppercase"
                 >
-                  <span className="text-xl md:text-2xl"> {icon}</span>
+                  <span className="text-md md:text-xl"> {icon}</span>
                   {title}
                 </NavLink>
               </li>
@@ -227,7 +227,7 @@ const Navbar = () => {
               token
                 ?
                 <div className="flex items-center gap-2">
-                 <Link href="/dashboard/profile" className="text-secondary hidden md:block font-bold text-sm uppercase">{userData?.name}</Link>
+                 <Link href="/dashboard/profile" className="text-secondary hidden md:block font-bold text-xs uppercase">{userData?.name}</Link>
                   <div className="dropdown dropdown-end">
                   <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 profile_border  rounded-full">
@@ -281,7 +281,7 @@ const Navbar = () => {
                 </div>
                 </div>
                 :
-                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-base btn-xs md:btn-sm font-semibold  md:px-5 p-2 text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-sm">SIGN IN</span></button></Link>
+                <Link href="/login"><button className="btn-active btn-secondary md:p-4 rounded-md shadow-lg text-xs md:text-sm btn-xs   md:px-5 p-[5px] text-white  hover:bg-primary transition flex items-center gap-1 md:gap-2"><span className="text-sm md:text-xl "><FaCircleUser /></span> <span className="text-[10px] md:text-xs">SIGN IN</span></button></Link>
             }
           </div>
         </div>

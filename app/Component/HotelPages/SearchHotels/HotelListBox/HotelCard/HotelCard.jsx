@@ -21,7 +21,7 @@ import { BASEURL } from "@/Constant";
 const HotelCard = ({ grid, hotel }) => {
     const [bookClicked, setBookClicked] = useState(false)
     const [reviews, setReviews] = useState([])
-    const { name, _id, id, description: des, images, logo, slag, address: location, basePrice,discValue, price, email, rating } = hotel;
+    const { name, _id, id, description: des, images, logo, slag, address: location, basePrice, discValue, price, email, rating } = hotel;
     const router = useRouter()
     const searchParams = useSearchParams()
     // Access the query parameters
@@ -56,7 +56,7 @@ const HotelCard = ({ grid, hotel }) => {
             fetchReviewData()
         }
     }, [_id]);
-    
+
     const facilityName = [`${hotel?.category}`, "Bathroom Facilities", "Bedroom Facilities", " Media & Technology",]
     const handleReditectHotel = () => {
         setBookClicked(true)
@@ -70,7 +70,7 @@ const HotelCard = ({ grid, hotel }) => {
     return (
         <div className={`hotel_card shadow-md bg-white grid grid-cols-1 rounded-md ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
             <div className="img col-span-2">
-                <div className="img h-full max-h-72">
+                <div className="img h-64">
                     {
                         images[0]?.imageUrl ?
                             <Image
@@ -95,9 +95,9 @@ const HotelCard = ({ grid, hotel }) => {
             <div className="contain col-span-4">
                 <div className={`containt   grid grid-cols-1  ${grid ? "md:grid-cols-1" : "md:grid-cols-6 md:gap-2"}`}>
                     <div className={`col-span-4 border_hotel_card p-2`}>
-                        <h3 onClick={handleReditectHotel} className='text-[#204F5E] cursor-pointer hover:text-secondary text-xl md:text-2xl md:py-1 capitalize flex justify-between items-center'>{name}<spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews.length} Reviews)</spna></h3>
-                        <p className='text-sm text-[#5A8695] flex items-center gap-1 my-2'><span className='text-base'><IoLocationSharp /></span><span>{location}</span></p>
-                        <p className='text-sm text-[#A6ABB4]'>{des.slice(0, 100)}</p>
+                        <h3 onClick={handleReditectHotel} className='text-[#204F5E] cursor-pointer hover:text-secondary text-md md:text-xl md:py-1 capitalize flex justify-between items-center'>{name}<spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews.length} Reviews)</spna></h3>
+                        <p className='text-xs text-[#5A8695] flex gap-1 my-2'><span className='text-base'><IoLocationSharp /></span><span>{location}</span></p>
+                        <p className='text-xs text-[#A6ABB4]'>{des.slice(0, 100)}</p>
                         <div className="facilities  flex items-center  gap-2 md:gap-5  md:my-2">
                             {
                                 facilities?.map((facility, i) => {
@@ -118,7 +118,7 @@ const HotelCard = ({ grid, hotel }) => {
                             {
                                 facilityName?.map((name, i) => {
                                     return (
-                                        <div key={i} className="flex items-center text-gray-400 text-xs gap-2 uppercase">
+                                        <div key={i} className="flex items-center text-gray-400 text-[10px] gap-2 uppercase">
                                             <span><FaCheck /></span>
                                             <span>{name}</span>
                                         </div>
@@ -127,19 +127,19 @@ const HotelCard = ({ grid, hotel }) => {
                             }
                         </div>
                     </div>
-                    <div className={`col-span-2 p-2`}>
+                    <div className={`col-span-2 p-2 text-xs`}>
 
-                        <div className=" flex items-center gap-2  px-2 font-semibold text-sm mb-2 md:mb-4 md:my-2">
+                        <div className=" flex items-center gap-2  px-2 font-semibold text-xs mb-2 md:mb-4 md:my-2">
                             <Rating rating={rating}></Rating> <span>({rating ? rating : 0})</span>
                         </div>
                         <span className="bg-green-600 text-white font-bold text-xs rounded-sm p-[2px] my-4 px-3">{discValue}% OFF </span>
-                        <p className='text-sm text-[#A6ABB4] mt-3 my-1'>Starts from </p>
-                        <p className="text-[#204F5E] text-sm font-bold"><del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                        <p className="text-[#204F5E] text-sm font-bold mt-3"> BDT {price}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
-                        <p className='text-xs text-[#5A8695] my-2'>(Price includes TAX & Services)</p>
-                        <div className="bottom flex justify-between items-center border-t-2 mt-2 md:mt-4 pt-2 text-[#204F5E] text-xl  font-semibold">
+                        <p className=' text-[#A6ABB4] mt-3 my-1'>Starts from </p>
+                        <p className="text-[#204F5E]  font-bold"><del> BDT {basePrice}</del><span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                        <p className="text-[#204F5E]  font-bold mt-3"> BDT {price}<span className='text-sm font-normal text-gray-400 '>/per night</span></p>
+                        <p className='text-[10px] text-[#5A8695] my-2'>(Price includes TAX & Services)</p>
+                        <div className="bottom flex justify-between items-center border-t-2 mt-2 md:mt-4 pt-2 text-[#204F5E]  font-semibold">
                             {/* <RedirectBtn slag={slag}></RedirectBtn> */}
-                            <button disabled={bookClicked} onClick={handleReditectHotel} type="button" className='btn h-9 bg-black text-white rounded-none uppercase text-xs hover:bg-secondary transition btn-sm w-full'>
+                            <button disabled={bookClicked} onClick={handleReditectHotel} type="button" className=' h-9 bg-black text-white rounded-none capitalize text-xs hover:bg-secondary transition w-full'>
                                 {bookClicked ? "Loading.." : "Book now"}
                             </button>
                         </div>

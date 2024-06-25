@@ -15,7 +15,7 @@ const HotelImages = ({ singleHotelData }) => {
     // console.log("first", singleHotelData)
     return (
         <div  className="grid grid-cols-1 md:grid-cols-2 gap-1">
-            <div id="hotel_overview" className="larg_img h-40 md:h-full cursor-pointer lg:h-[24.3rem]">
+            <div id="hotel_overview" className="larg_img h-40 md:h-full cursor-pointer lg:h-[22.3rem]">
                 <PhotoProvider>
                     <PhotoView src={primaryImage ? primaryImage : defaultImage}>
                         <Image
@@ -35,7 +35,7 @@ const HotelImages = ({ singleHotelData }) => {
                         images?.slice(1)?.map((img, index) => {
                             // const imageUrlWithoutDoubleSlashes = img?.imageUrl.replace(/\/\/+/g, '/');
                             return (
-                                <div style={{ display: index < 4 || showHidden ? 'block' : 'none' }} key={index} className="s_img cursor-pointer w-full h-20 md:h-40 lg:h-48">
+                                <div style={{ display: index < 4 || showHidden ? 'block' : 'none' }} key={index} className="s_img cursor-pointer w-full h-20 md:h-40 lg:h-[11rem]">
                                     <PhotoView src={img?.imageUrl}>
                                         <Image
                                             src={img?.imageUrl}

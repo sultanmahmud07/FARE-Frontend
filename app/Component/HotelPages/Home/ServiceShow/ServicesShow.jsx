@@ -55,7 +55,7 @@ const ServiceShow = () => {
     ]
 
     return (
-        <div id='services_show' className='mt-4 md:mt-12 py-5'>
+        <div id='services_show' className='mt-4 md:mt-5 py-5'>
             <div className="main_container">
                 <div className="md:grid-cols-5 grid grid-cols-2 gap-2 md:gap-5 gap-y-1 justify-between items-start">
                     {
