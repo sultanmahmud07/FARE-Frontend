@@ -21,9 +21,9 @@ export default function BookingLayout ({ children }) {
       <div className="main_container">
         <div className="grid md:grid-cols-10 grid-cols-1 md:gap-5">
           <div className="col-span-2 hidden md:block">
-            <AuthProvider>
             <ClientNavBar></ClientNavBar>
-            </AuthProvider>
+            {/* <AuthProvider>
+            </AuthProvider> */}
           </div>
           <div className="col-span-8">
             {children}

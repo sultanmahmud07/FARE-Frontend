@@ -4,9 +4,9 @@ import SignIn from '@/app/Component/Login/SignIn'
 const page = () => {
   return (
     <div>
-       <AuthProvider>
        <SignIn></SignIn>
-       </AuthProvider>
+       {/* <AuthProvider>
+       </AuthProvider> */}
     </div>
   )
 }

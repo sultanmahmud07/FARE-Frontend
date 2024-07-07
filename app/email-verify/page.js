@@ -4,9 +4,9 @@ import EmailVerify from '../Component/Shared/EmailVerify/EmailVerify'
 const page = () => {
   return (
     <div>
-       <AuthProvider>
        <EmailVerify></EmailVerify>
-       </AuthProvider>
+       {/* <AuthProvider>
+       </AuthProvider> */}
     </div>
   )
 }

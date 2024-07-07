@@ -317,7 +317,6 @@ const CheckAvailibilityBox = () => {
                         }
                     </div>
                     <div className="pl-3 hidden md:block">
-                        <AuthProvider>
                             <SearchButton
                                 setDateMsg={setDateMsg}
                                 roomData={roomData}
@@ -331,7 +330,8 @@ const CheckAvailibilityBox = () => {
                                 myLocation={myLocation}
                                 setMyLocation={setMyLocation}
                             ></SearchButton>
-                        </AuthProvider>
+                        {/* <AuthProvider>
+                        </AuthProvider> */}
                     </div>
                 </div>
                 {/* for only mobile device */}

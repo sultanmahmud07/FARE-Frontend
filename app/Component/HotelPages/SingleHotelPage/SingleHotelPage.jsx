@@ -21,15 +21,15 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy,
                 <HotelManuBar></HotelManuBar>
                 <HotelDetails singleHotelData={singleHotelData}></HotelDetails>
                 <Alart></Alart>
-                <AuthProvider>
-                    <SelectHotelRooms slag={slag} hotelId={singleHotelData.data._id} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
-                </AuthProvider>
+                <SelectHotelRooms slag={slag} hotelId={singleHotelData.data._id} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
+                {/* <AuthProvider>
+                </AuthProvider> */}
                 <AboutProperty singleHotelData={singleHotelData}></AboutProperty>
                 <PropertyAminities singleHotelData={singleHotelData}></PropertyAminities>
                 <PropertyAccessibility hotelAccessibility={hotelAccessibility}></PropertyAccessibility>
                 <PropertyPolicy hotelPolicy={hotelPolicy}></PropertyPolicy>
                 <ImportentInfo impotentInfo={impotentInfo}></ImportentInfo>
-                <PropertyFAQ  singleHotelData={singleHotelData}></PropertyFAQ>
+                <PropertyFAQ singleHotelData={singleHotelData}></PropertyFAQ>
             </div>
         </div>
     )

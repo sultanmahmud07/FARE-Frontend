@@ -53,7 +53,7 @@ const HotelListBox = ({ searchHotels }) => {
             return nameMatch && minPriceMatch && maxPriceMatch;
         });
     //======= this code for hotel slot high/low ============
-    const sortedHotels = filteredHotels.slice().sort((a, b) => {
+    const sortedHotels = filteredHotels?.slice()?.sort((a, b) => {
         if (priceOrder === "lowToHigh") {
             return a.price - b.price;
         } else if (priceOrder === "highToLow") {
