@@ -30,15 +30,15 @@ h1, h2, h3, h4, h5, h6{
 p{
     color: #5A8695;
 }
-button.slick-arrow.slick-prev {
-    /* background-color: #09a9ff60 !important;
+/* button.slick-arrow.slick-prev {
+    background-color: #09a9ff60 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     box-shadow: 0px 1px 6px -3px  black !important;
     width: 34px;
-    height: 28px; */
-}
+    height: 28px;
+} */
 button.slick-arrow.slick-prev {
     background-color: #D5F1F1 !important;
     display: flex;
@@ -112,13 +112,6 @@ button.slick-arrow.slick-next {
 .location_card div p{
     margin-top: 0px !important;
 }
-.slick-track{
-    
-}
-/* Apply green background to odd-numbered (1st, 3rd, 5th, ...) child elements */
-/* .slick-track :nth-child(odd) {
-    background-color: green;
-  } */
   
   /* Apply red background to even-numbered (2nd, 4th, 6th, ...) child elements */
   .project_slider .slick-track :nth-child(even) {
@@ -130,13 +123,8 @@ button.slick-arrow.slick-next {
   
   /* Apply red background to even-numbered (2nd, 4th, 6th, ...) child elements */
   .testimonial_slider .slick-track :nth-child(even) {
-    /* background-color: red; */
     margin-top: 40px;
   }
-/* .slick-slide {
-    width: 300px !important;
-    margin: 0px 20px !important;
-} */
 #check_box{
     border: 2px solid white;
 }
@@ -335,8 +323,6 @@ outline: none !important;
   text-transform: capitalize;
 }
 
-.payment-logo-new img {
-}
 .search_box{
   overflow-y: scroll;
 }
@@ -484,12 +470,7 @@ outline: none !important;
   /* color: #23BCEC; */
 }
 
-.label-design-two {
-  /* color: black; */
-}
-
 .active {
-  /*background-color: black;*/
   border-bottom: 2px solid #23BCEC;
 }
 
@@ -596,9 +577,6 @@ outline: none !important;
   font-weight: 700;
   text-align: center;
   padding: 20px 0;
-}
-#facility_modal{
-  /* align-items: end !important; */
 }
  .modal_box{
   /* height: 90% !important; */

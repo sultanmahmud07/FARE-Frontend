@@ -43,7 +43,7 @@ const AccommodationCard = ({ data }) => {
                         images[0]?.imageUrl ?
                             <Image
                                 src={images[0]?.imageUrl}
-                                alt="logo"
+                                alt={`${name} image`}
                                 width={300}
                                 height={100}
                                 className="w-full h-full md:rounded-t-md"
@@ -51,7 +51,7 @@ const AccommodationCard = ({ data }) => {
                             :
                             <Image
                                 src={defaultImage}
-                                alt="logo"
+                                alt="Hotel-image"
                                 width={300}
                                 height={200}
                                 className="w-full h-full md:rounded-t-md"

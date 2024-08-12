@@ -1,5 +1,9 @@
+"use client"
+import { useRouter } from 'next/navigation'
 
 const FlightPage = () => {
+    const router = useRouter();
+    router.push("https://www.unitedsaudglobal.com/flight");
     return (
         <div className='pt-52  flex items-center justify-center'>
             <div className=''>

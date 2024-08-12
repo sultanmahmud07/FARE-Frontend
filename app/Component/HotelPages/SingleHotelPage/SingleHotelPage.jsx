@@ -12,7 +12,7 @@ import PropertyPolicy from "./PropertyPolicy/PropertyPolicy"
 import SelectHotelRooms from "./SelectHotelRooms/SelectHotelRooms"
 
 const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy, hotelAccessibility, impotentInfo }) => {
-    // console.log("hotelRooms:", slag)
+    console.log("hotelRooms:", singleHotelData)
 
     return (
         <div id="singl_hotel_page" className="pt-7 md:pt-10">
