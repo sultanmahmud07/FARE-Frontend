@@ -14,7 +14,7 @@ const PropertyAccessibility = ({hotelAccessibility}) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 md:gap-2">
                     {
                         hotelAccessibility?.data?.description?.map((item, i) => {
-                            return(
+                            return(      
                                 <p key={item?._id} className='text-sm'>{item?.item}</p>
                             )
                         })

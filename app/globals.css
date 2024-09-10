@@ -157,6 +157,7 @@ outline: none !important;
 }
 .main_container{
   width: 81%;
+  max-width: 1240px;
   margin: auto;
 }
 .side_title{

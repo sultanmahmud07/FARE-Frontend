@@ -15,17 +15,19 @@ const OurAccomodation = async () => {
                         <h2 className='text-center text-2xl lg:text-3xl font-semibold '>Our Best <span className='text-primary'>Accommodations</span></h2>
                     </div>
 
-                    {/* <OurAccommodationSlider data={ourTopAccomodations?.data}></OurAccommodationSlider> */}
+                    <OurAccommodationSlider data={ourTopAccomodations?.data}></OurAccommodationSlider>
                     {/* projects card  */}
-                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 pt-6'>
-                        {
-                            ourTopAccomodations?.data?.map(deals => <Accomadation
-                                key={deals.id}
-                                data={deals}
-                            ></Accomadation>)
-                        }
+                    <div className="md:hidden">
+                        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-3 pt-6'>
+                            {
+                                ourTopAccomodations?.data?.map(deals => <Accomadation
+                                    key={deals.id}
+                                    data={deals}
+                                ></Accomadation>)
+                            }
 
 
+                        </div>
                     </div>
                 </div>
             </div>

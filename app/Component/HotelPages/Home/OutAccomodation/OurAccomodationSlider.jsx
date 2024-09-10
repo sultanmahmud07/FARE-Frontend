@@ -47,7 +47,7 @@ const OurAccommodationSlider = ({ data }) => {
 
 
     return (
-        <div className='pt-6'>
+        <div className='pt-6 hidden md:block'>
             <Slider {...settings}>
                 {
                     data?.map(deals => <AccommodationCard

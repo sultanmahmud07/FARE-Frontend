@@ -28,7 +28,7 @@ const SelectHotelRooms = ({ slag, hotelId, singleHotelRooms }) => {
   //   useEffect(() => {
   //     fetchHotelRooms();
   //   }, [hotelId]);
-  //   console.log(hotelRooms)
+    // console.log("Rooms List", singleHotelRooms)
   return (
     <div id="hotel_room_section" className="grid grid-cols-1 gap-5 md:gap-16 md:grid-cols-6 mt-5 md:my-7 md:mb-20">
       <div className="left_details md:col-span-4">
@@ -51,7 +51,7 @@ const SelectHotelRooms = ({ slag, hotelId, singleHotelRooms }) => {
               {
                 singleHotelRooms?.data?.map((room, i) => {
                   return (
-                    <SelectedRoomCard key={i} hiddenRoom={hiddenRoom} setHiddenRoom={setHiddenRoom} room={room}></SelectedRoomCard>
+                    <SelectedRoomCard key={i}  setHiddenRoom={setHiddenRoom} room={room}></SelectedRoomCard>
                   )
                 })
               }

@@ -1,9 +1,12 @@
 "use client"
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react';
 
 const FlightPage = () => {
     const router = useRouter();
-    router.push("https://www.unitedsaudglobal.com/flight");
+    useEffect(() => {
+        router.push("https://www.unitedsaudglobal.com/flight");
+    }, [router])
     return (
         <div className='pt-52  flex items-center justify-center'>
             <div className=''>

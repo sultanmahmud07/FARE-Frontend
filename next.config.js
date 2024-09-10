@@ -6,7 +6,7 @@ module.exports = {
   //   domains: ["192.168.0.131"],
   // },
   images: {
-    domains: ["office.iithost.com", "i.ibb.co", "localhost", "data.fare.com.bd"],
+    domains: ["office.iithost.com", "i.ibb.co", "localhost", "data.fare.com.bd", "unitedsaudglobal.com"],
     // remotePatterns: [
     //   {
     //     protocol: 'https',
