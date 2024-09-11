@@ -70,7 +70,7 @@ const HotelDetails = ({ singleHotelData }) => {
       </div>
       <div className="right_side md:col-span-2">
         <div className="bg-white">
-          <div className="filter_map rounded-md h-40 w-full ">
+          <div className="filter_map rounded-md h-40 w-full">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14602.26601777838!2d90.40310325!3d23.798446300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1684226934699!5m2!1sen!2sbd"
               width={550}
@@ -82,7 +82,7 @@ const HotelDetails = ({ singleHotelData }) => {
             />
           </div>
           <div className="ll p-3">
-            <p className='text-xs text-[#5A8695] flex items-center gap-1 my-1'><span>{address}</span></p>
+            <p className='text-xs pt-6 text-[#5A8695] flex items-center gap-1 my-1'><span>{address}</span></p>
             <HotelNearby hotelId={_id} address={address}></HotelNearby>
           </div>
         </div>
