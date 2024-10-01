@@ -13,7 +13,9 @@ import GuestReviewShow from "./GuestReviewShow/GuestReviewShow"
 const HotelDetails = ({ singleHotelData }) => {
   const [reviews, setReviews] = useState([])
   const { hotelId, _id, name, logo, images, price, amenities, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
-// console.log(singleHotelData.data.logo)
+  const defaultLocation = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3650.7297544220996!2d90.40193357373224!3d23.792635887156568!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c419a421d7c3%3A0xf3e1145be10849d5!2sUnited%20Saud%20Group!5e0!3m2!1sen!2sbd!4v1726048853799!5m2!1sen!2sbd"
+  
+  // console.log(singleHotelData.data.logo)
   const fetchReviewData = async () => {
     try {
       const response = await axios.get(`${BASEURL}/user/hotel-review/${_id}`,
@@ -36,7 +38,8 @@ const HotelDetails = ({ singleHotelData }) => {
       fetchReviewData()
     }
   }, [_id]);
-  console.log(logo)
+  // console.log(singleHotelData?.data?.locationSRC)
+  const mapLocation = singleHotelData?.data?.locationSRC;
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
       <div className="left_details md:col-span-4">
@@ -72,7 +75,7 @@ const HotelDetails = ({ singleHotelData }) => {
         <div className="bg-white">
           <div className="filter_map rounded-md h-40 w-full">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14602.26601777838!2d90.40310325!3d23.798446300000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1684226934699!5m2!1sen!2sbd"
+              src={mapLocation ? mapLocation : defaultLocation}
               width={550}
               height={250}
               style={{ border: 0 }}

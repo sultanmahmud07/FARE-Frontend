@@ -12,7 +12,7 @@ const HotelImages = ({ singleHotelData }) => {
 
     const primaryImage = images[0]?.imageUrl
     const imgDemo = [1, 2, 3, 4]
-    console.log("first", singleHotelData)
+    // console.log("first", singleHotelData)
     return (
         <div  className="grid grid-cols-1 md:grid-cols-2 gap-1">
             <div id="hotel_overview" className="larg_img h-40 md:h-full cursor-pointer lg:h-[22.3rem]">

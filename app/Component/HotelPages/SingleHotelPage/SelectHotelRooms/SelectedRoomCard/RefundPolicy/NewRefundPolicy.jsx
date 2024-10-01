@@ -4,7 +4,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import { MdOutlineLocalPolice } from "react-icons/md";
 
 const NewRefundPolicy = ({policy, closeModal}) => {
-  console.log(policy);
+  // console.log(policy);
   const router = useRouter()
   const searchParams = useSearchParams()
   const startDate = searchParams.get('checkin');
