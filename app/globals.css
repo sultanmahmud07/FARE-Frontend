@@ -244,7 +244,7 @@ outline: none !important;
     transition: background-image 2s ease; 
   }
   #footer a:hover{
-   color: #23BCEC;
+   /* color: #23BCEC; */
    font-weight: 600;
    transition: 0.5s;
   }

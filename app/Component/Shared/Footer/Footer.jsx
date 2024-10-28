@@ -201,11 +201,11 @@ const Footer = () => {
                     <div className="md:w-1/2 md:flex flex-col items-start">
                         <div className=" flex items-center justify-center md:justify-start gap-3">
                             <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
-                            <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></span>
+                            <Link href={"https://www.linkedin.com/company/farexyz"} className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></Link>
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
                         </div>
-                        <p className='text-xs text-center text-white mt-4'> © Copyright 2024 - United Saud Group. All Rights Reserved.</p>
+                        <p className='text-xs text-center text-white mt-4'> © Copyright 2024 - FARE. All Rights Reserved.</p>
                     </div>
                     <div className="md:flex justify-end w-full md:w-1/2">
                         <Image
