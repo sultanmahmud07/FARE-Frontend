@@ -11,10 +11,10 @@ const HotelImages = ({ singleHotelData }) => {
     const { hotelId, name, images, price, description, slag, rating, address, facilities, policies, accessibility } = singleHotelData?.data;
 
     const primaryImage = images[0]?.imageUrl
-    const imgDemo = [1, 2, 3, 4]
+    const imgDemo = [1, 2, 3, 4];
     // console.log("first", singleHotelData)
     return (
-        <div  className="grid grid-cols-1 md:grid-cols-2 gap-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
             <div id="hotel_overview" className="larg_img h-40 md:h-full cursor-pointer lg:h-[22.3rem]">
                 <PhotoProvider>
                     <PhotoView src={primaryImage ? primaryImage : defaultImage}>

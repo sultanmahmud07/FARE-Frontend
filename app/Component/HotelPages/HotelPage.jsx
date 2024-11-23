@@ -20,7 +20,7 @@ const HotelPage = () => {
         <ExclusiveDeals></ExclusiveDeals>
         <ServiceShow></ServiceShow>
         <OurAccomodation></OurAccomodation>
-        <PopulerLocations></PopulerLocations>
+        {/* <PopulerLocations></PopulerLocations> */}
         <Banner2></Banner2>
         <AboutUs></AboutUs>
         <OurPurpose></OurPurpose>
