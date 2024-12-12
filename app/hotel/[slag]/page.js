@@ -7,19 +7,17 @@ import getSingleHotelRooms from "@/app/lib/getSingleHotelRooms"
 
 
 
-export default async function page(props) {
-  const singleHotelData = await getSingleHotel(props.params.slag)
-  // console.log("hello",singleHotelData.data._id)
-  const singleHotelRooms = await getSingleHotelRooms(singleHotelData.data._id)
+export default async function page({searchParams, params}) {
+  const singleHotelData = await getSingleHotel(params.slag)
+  const singleHotelRooms = await getSingleHotelRooms({hotelId:singleHotelData.data._id, searchParams})
   const hotelPolicy = await getHotelPolicy(singleHotelData.data._id)
   const hotelAccessibility = await getHotelAccessibility(singleHotelData.data._id)
   const impotentInfo = await getImpotentInfo(singleHotelData.data._id)
   // const hotelFaq = await getHotelFaq(singleHotelData.data._id)
-  // console.log("hotel Rooms:",hotelFaq)
   return (
     <div className="pt-14">
       <SingleHotelPage
-        slag={props.params.slag}
+        slag={params.slag}
         singleHotelData={singleHotelData}
         singleHotelRooms={singleHotelRooms}
         hotelPolicy={hotelPolicy}

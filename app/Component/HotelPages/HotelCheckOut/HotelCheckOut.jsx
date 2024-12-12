@@ -9,7 +9,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { BASEURL } from "@/Constant";
 import defaultImage from "@@/assets/default-img/default-img.png"
 import axios from 'axios';
-
 import Cookies from 'js-cookie';
 import toast from 'react-hot-toast';
 
@@ -22,7 +21,6 @@ const HotelCheckOut = () => {
     const rooms = searchParams.get('rooms');
     const adult = searchParams.get('adult');
     const child = searchParams.get('child');
-    const pathname = usePathname();
 
     const [totalPriceWithDay, setTotalPriceWithDay] = useState(null)
     if (!token) {
@@ -121,7 +119,7 @@ const HotelCheckOut = () => {
     // Calculate the total price using reduce
     const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
-        return acc + parseFloat(room?.newRoomPrices?.price);
+        return acc + parseFloat(room?.roomPrice);
     }, 0); // Initial accumulator value is 0
 
     const totalExtraServicePrice = selectedExtraService?.reduce((acc, service) => {
@@ -245,11 +243,12 @@ const HotelCheckOut = () => {
     useEffect(() => {
         const day = daysDifference == 0 ? 1 : daysDifference;
         setTotalPriceWithDay(totalPrice * day)
-        // console.log(day)
     }, [totalPrice, daysDifference])
 
     // console.log(userData.present_address)
-    // console.log(phone)
+    console.log(selectedRooms)
+    const avgDays = daysDifference == 0 ? 1 : daysDifference
+    const avgExtraServicePrice = totalExtraServicePrice * avgDays * selectedRooms?.length
     return (
         <div className="pt-6">
             <div className='main_container'>
@@ -302,7 +301,7 @@ const HotelCheckOut = () => {
                                 <div className="flex flex-col gap-2 text-xs font-semibold uppercase">
                                     <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check in :</span> <span className="text-[#5A8695]">{formattedCheckIn}</span></p>
                                     <p className="flex items-center justify-between text-[#1A1B1A]"><span>Check out :</span> <span className="text-[#5A8695]">{formattedCheckOut}</span></p>
-                                    <p className="flex items-center justify-between text-[#1A1B1A]"><span>stay :</span> <span className="text-[#5A8695]"> {daysDifference == 0 ? 1 : daysDifference} night</span></p>
+                                    <p className="flex items-center justify-between text-[#1A1B1A]"><span>stay :</span> <span className="text-[#5A8695]"> {avgDays} night</span></p>
                                     <p className="flex items-center justify-end gap-2 text-xs font-normal capitalize md:my-2 text-[#5A8695]"><span>Non-refundable</span> <span className=""> <BsExclamationCircle /></span></p>
                                 </div>
                                 <div className="flex flex-col gap-2 text-xs md:text-sm font-semibold uppercase">
@@ -319,11 +318,11 @@ const HotelCheckOut = () => {
 
                                 </div>
                                 <div className="pament_amount flex flex-col text-xs gap-2 my-4">
-                                    <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {daysDifference == 0 ? 1 : daysDifference} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {daysDifference == 0 ? 1 : daysDifference}</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {avgDays} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {avgDays}</span></p>
                                     {/* <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p> */}
-                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT {totalExtraServicePrice}</span></p>
+                                    <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT {avgExtraServicePrice}</span></p>
                                     <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
-                                    <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay + totalExtraServicePrice}</span></h5>
+                                    <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay + avgExtraServicePrice}</span></h5>
                                 </div>
                                 <div className="flex">
                                     <label className="label cursor-pointer items-center text-xs">
@@ -353,7 +352,7 @@ const HotelCheckOut = () => {
                                     className=" hidden"
                                 />
                                 <p className="text-white">pay now                                                                       </p>
-                                <p className="text-white">BDT {totalPriceWithDay + totalExtraServicePrice}</p>
+                                <p className="text-white">BDT {totalPriceWithDay + avgExtraServicePrice}</p>
                             </div>
 
                         </div>

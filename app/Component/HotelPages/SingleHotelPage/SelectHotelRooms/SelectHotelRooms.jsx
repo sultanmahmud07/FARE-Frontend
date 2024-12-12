@@ -1,61 +1,31 @@
-"use client"
 import SelectedRoomCard from "./SelectedRoomCard/SelectedRoomCard"
 import SelectBoxWithContine from "./SelectBoxWithContine/SelectBoxWithContine"
 import RoomChecking from "./RoomChecking/RoomChecking"
-import { useEffect, useState } from "react"
-import { BASEURL } from "@/Constant"
-import axios from "axios"
-import { useSearchParams } from "next/navigation"
+import { IoWarningOutline } from "react-icons/io5";
 
-const SelectHotelRooms = ({ slag, hotelId, singleHotelRooms }) => {
-  const [hotelRooms, setHotelRooms] = useState([])
-  const [hiddenRoom, setHiddenRoom] = useState(false)
-  const searchParams = useSearchParams()
-  const total_guest = searchParams.get('total_guest');
-  // console.log("hotelRoomsPage:", hotelId)
-  // User profile data load here =======================
-  const fetchHotelRooms = async () => {
-    try {
-      const response = await axios.get(`${BASEURL}/user/room/${hotelId}`
-      );
-      //   console.log(response)
-      setHotelRooms(response?.data?.data);
-    } catch (error) {
-      console.error('Error fetching data:', error);
-    }
-  };
+const SelectHotelRooms = ({ slag, singleHotelRooms }) => {
 
-  //   useEffect(() => {
-  //     fetchHotelRooms();
-  //   }, [hotelId]);
-    // console.log("Rooms List", singleHotelRooms)
   return (
     <div id="hotel_room_section" className="grid grid-cols-1 gap-5 md:gap-16 md:grid-cols-6 mt-5 md:my-7 md:mb-20">
       <div className="left_details md:col-span-4">
-        {/* {
-          hiddenRoom
-            ?
-            <p className="capitalize font-semibold text-md text-red-500">The available rooms can't accommodate {total_guest} guests.</p>
-            :
+        {
+          singleHotelRooms?.data.length > 0 ?
             <div className="rooms grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
               {
                 singleHotelRooms?.data?.map((room, i) => {
                   return (
-                    <SelectedRoomCard key={i} hiddenRoom={hiddenRoom} setHiddenRoom={setHiddenRoom} room={room}></SelectedRoomCard>
+                    <SelectedRoomCard key={i} room={room}></SelectedRoomCard>
                   )
                 })
               }
             </div>
-        } */}
- <div className="rooms grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-4">
-              {
-                singleHotelRooms?.data?.map((room, i) => {
-                  return (
-                    <SelectedRoomCard key={i}  setHiddenRoom={setHiddenRoom} room={room}></SelectedRoomCard>
-                  )
-                })
-              }
+            :
+            <div className="flex flex-col gap-2 w-full items-center py-5 md:py-10">
+             <span className="text-3xl md:text-5xl text-yellow-500"><IoWarningOutline /></span>
+              <h5 className="text-center text-lg text-gray-400">Ops, Bad luck! No rooms available on your selected dates.</h5>
+              <p className="text-yellow-500 text-xs text-center">(please change your given data and try again)</p>
             </div>
+        }
       </div>
       <div className="right_side md:col-span-2 flex flex-col-reverse gap-5 md:flex-col">
         <RoomChecking slag={slag}></RoomChecking>

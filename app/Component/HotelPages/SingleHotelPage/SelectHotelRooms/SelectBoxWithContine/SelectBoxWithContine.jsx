@@ -28,13 +28,9 @@ const SelectBoxWithContine = () => {
     const handleExtranServiceOnOff = () => {
         setServiceOpen(!serviceOpen)
     }
-    // console.log(userData)
-
     const totalPrice = selectedRoom?.reduce((acc, room) => {
-        // console.log(room?.newRoomPrices?.price)
-        // Parse the roomPrice to a number and add it to the accumulator
-        return acc + parseFloat(room?.newRoomPrices?.price);
-    }, 0); // Initial accumulator value is 0
+        return acc + parseFloat(room?.roomPrice);
+    }, 0);
 
 
 
@@ -64,11 +60,10 @@ const SelectBoxWithContine = () => {
         // const queryParams = `checkin=${checkIn}&checkout=${checkOut}&rooms=${selectedRoom?.length}&adult=${adult}&child=${child}`;
         router.push(`/hotel/hotel-chekout?${queryParams}`)
     }
-    useEffect( () => {
+    useEffect(() => {
         const day = daysDifference == 0 ? 1 : daysDifference;
         setTotalPriceWithDay(totalPrice * day)
-        // console.log(day)
-    },[totalPrice, daysDifference])
+    }, [totalPrice, daysDifference])
     // console.log("selected Rooms:", selectedRoom)
     return (
         <div className="selectd_room md:sticky md:top-[75px] md:left-0  w-full flex flex-col p-3  shadow-md bg-white rounded">

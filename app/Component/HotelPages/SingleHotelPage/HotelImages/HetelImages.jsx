@@ -35,7 +35,7 @@ const HotelImages = ({ singleHotelData }) => {
                         images?.slice(1)?.map((img, index) => {
                             // const imageUrlWithoutDoubleSlashes = img?.imageUrl.replace(/\/\/+/g, '/');
                             return (
-                                <div style={{ display: index < 4 || showHidden ? 'block' : 'none' }} key={index} className="s_img cursor-pointer w-full h-20 md:h-40 lg:h-[11rem]">
+                                <div style={{ display: index < 4 || showHidden ? 'block' : 'none' }} key={index} className="s_img cursor-pointer w-full h-24 md:h-40 lg:h-[11rem]">
                                     <PhotoView src={img?.imageUrl}>
                                         <Image
                                             src={img?.imageUrl}

@@ -155,10 +155,19 @@ outline: none !important;
 .textarea:focus{
 outline: none !important;
 }
+.react-datepicker__month-container{
+  width: 100%;
+}
 .main_container{
-  width: 81%;
-  max-width: 1240px;
+  width: 85%;
+  max-width: 1400px;
   margin: auto;
+}
+/* Media query for mobile devices */
+@media (max-width: 768px) {
+  .main_container {
+    width: 92%; /* Adjust as needed */
+  }
 }
 .side_title{
     font-size: 36px;
