@@ -8,7 +8,7 @@ import { useState } from 'react';
 
 const BookingCard = ({ item, fetchBookingData }) => {
     const [cancelBooking, setCancelBooking] = useState(null);
-    const { hotel_name, bookingId, check_in_date,  totalPrice,createdAt, bookingStatus, check_out_date, bookingInfo, booking_date, paymentStatus, amount, adult, child, room, number, booking_id, booking_status } = item;
+    const { hotel_name, bookingId, check_in_date, dueAmount, paybleAmount, totalPrice, createdAt, bookingStatus, check_out_date, bookingInfo, booking_date, paymentStatus, amount, adult, child, room, number, booking_id, booking_status } = item;
    
     // console.log(item)
     const paymentUrl = `/hotel/select-payment?booking_id=${bookingId}`
@@ -41,26 +41,42 @@ const BookingCard = ({ item, fetchBookingData }) => {
             console.error('Booking cancel error:', error);
         }
     };
-    console.log('booking_status', item);
+ 
+ // Calculate how many days ago
+ const calculateDaysAgo = (date) => {
+     const currentDate = new Date();
+     const givenDate = new Date(date);
+
+     // Calculate the difference in time (milliseconds)
+     const differenceInTime = currentDate - givenDate;
+
+     // Convert milliseconds to days
+     const differenceInDays = Math.floor(differenceInTime / (1000 * 60 * 60 * 24));
+
+     return differenceInDays;
+ };
+
+ const daysAgo = calculateDaysAgo(createdAt);
+ console.log(item)
     return (
         <div className='grid md:grid-cols-7 grid-cols-2 gap-3 boking-data-main '>
             <div className="booking-data">
                 <h5 className="booking-data-title">Hotel name</h5>
-                <p>{item?.hotelName}</p>
-                <Link href={`/dashboard/booking/${bookingId}`}><p className='hover:text-primary font-semibold'>Booking id:{item.bookingId}</p></Link>
+                <Link href={`/hotel/${item?.hotelSlag}`}><p className='hover:text-primary transition font-semibold'>{item?.hotelName}</p></Link>
+                <Link href={`/dashboard/booking/${bookingId}`}><p className='hover:text-primary underline font-semibold'>Booking id:{item.bookingId}</p></Link>
                 {/* <p>Booking Status: <span className='text-secondary font-bold capitalize'>{item?.bookingStatus}</span></p> */}
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">amount</h5>
-                <p>Total amount : {totalPrice}</p>
-                <div>
+                <p>
                     {paymentStatus === 'paid' ? (
-                        <span>Due amount:0</span>
+                        <span>Paid amount: {paybleAmount}</span>
                     ) : (
-                        <p>Due amount: {totalPrice}</p>
+                        <span>Payable amount: {paybleAmount}</span>
                     )}
-                </div>
-
+                </p>
+                <p>Due amount: {dueAmount}</p>
+                <p>Total amount : {totalPrice}</p>
             </div>
 
             <div className="booking-data">
@@ -80,12 +96,14 @@ const BookingCard = ({ item, fetchBookingData }) => {
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">Availability</h5>
-                <p>Check In: {check_in_date}</p>
-                <p>Check Out: {check_out_date}</p>
+                <p>{check_in_date}</p>
+                <p className='ml-5'>To</p>
+                <p>{check_out_date}</p>
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">booking date</h5>
-                <p>{createdAt}</p>
+                <span>{new Date(createdAt).toLocaleString()}</span>
+                <p>{daysAgo == 0 ? "Today" : `${daysAgo} days ago`}</p>
             </div>
             <div className="booking-data">
                 <h5 className="booking-data-title">Number</h5>
@@ -94,7 +112,7 @@ const BookingCard = ({ item, fetchBookingData }) => {
             <div className="booking-data">
                 <h5 className="booking-data-title">status</h5>
                 <div className="flex flex-col items-start">
-                    <button className="booking-data-btn bg-primary text-white ">{item?.bookingStatus}</button>
+                    <button className={`${bookingStatus == "canceled" ? "bg-red-500" : "bg-primary"} booking-data-btn  text-white `}>{item?.bookingStatus}</button>
                     {
                         bookingStatus == "pending" &&
                         <>

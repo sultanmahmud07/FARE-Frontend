@@ -88,7 +88,7 @@ const BookingDetails = ({ bookingId }) => {
         return (<Spinner></Spinner>)
     }
 
-    console.log(bookingData)
+    console.log(bookingData?.result?.dueAmount)
     const paymentUrl = `/hotel/select-payment?booking_id=${bookingId}`
     return (
         <div className='flex flex-col gap-5'>
@@ -110,6 +110,7 @@ const BookingDetails = ({ bookingId }) => {
                         <div className="flex flex-col gap-1 ">
                             <p className='text-[#A6A6A6] font-semibold uppercase'>Primary contact</p>
                             <span>{bookingData?.result?.primaryContact?.name}</span>
+                            <span>{bookingData?.result?.address}</span>
                         </div>
                         <div className="flex flex-col gap-1 ">
                             <p className='text-[#A6A6A6] font-semibold uppercase'>contact number</p>
@@ -195,6 +196,10 @@ const BookingDetails = ({ bookingId }) => {
                                                 <span>Room Fee</span>
                                                 <span>BDT {item?.roomPrice} X ({item?.totalDays} days)</span>
                                             </p>
+                                            <p className='grid grid-cols-2 gap-2'>
+                                                <span>Due Amount</span>
+                                                <span>BDT {bookingData?.result?.dueAmount}</span>
+                                            </p>
                                         </div>
                                     </div>
                                 </div>
@@ -207,7 +212,7 @@ const BookingDetails = ({ bookingId }) => {
                         </div>
                         <div className="col-span-2">
                             <p className='grid grid-cols-2 gap-2 border-b pb-2'>
-                                <span>Extra Service included</span>
+                                <span className='text-xs'>Extra Service included</span>
                                 {/* <span>BDT 0</span> */}
                             </p>
                             <p className='grid grid-cols-2 gap-2 text-black my-2 font-bold'>

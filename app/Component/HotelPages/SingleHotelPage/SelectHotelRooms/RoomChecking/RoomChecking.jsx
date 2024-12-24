@@ -205,7 +205,7 @@ const RoomChecking = ({ slag }) => {
             </div>
             {/* This is calander show div  */}
             <div
-                className="date-picker-reservation  absolute  left-0 "
+                className="date-picker-reservation top-0 absolute  left-0 "
                 style={{ display: isCalenderShown ? "block" : "none" }}
                 ref={datePickerRef}
             >

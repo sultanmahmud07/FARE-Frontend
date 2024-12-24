@@ -15,14 +15,14 @@ const SingleHotelPage = ({ slag, singleHotelData, singleHotelRooms, hotelPolicy,
     // console.log("hotelRooms:", singleHotelRooms)
 
     return (
-        <div id="singl_hotel_page" className="pt-7 md:pt-10">
+        <div id="single_hotel_page" className="pt-7 md:pt-10">
             <div className="main_container">
                 <HotelImages singleHotelData={singleHotelData}></HotelImages>
                 <HotelManuBar></HotelManuBar>
                 <HotelDetails singleHotelData={singleHotelData}></HotelDetails>
                 <Alart></Alart>
                 <SelectHotelRooms slag={slag} hotelId={singleHotelData.data._id} singleHotelRooms={singleHotelRooms}></SelectHotelRooms>
-                {/* <AuthProvider>
+                {/* <AuthProvider> 
                 </AuthProvider> */}
                 <AboutProperty singleHotelData={singleHotelData}></AboutProperty>
                 <PropertyAminities singleHotelData={singleHotelData}></PropertyAminities>
