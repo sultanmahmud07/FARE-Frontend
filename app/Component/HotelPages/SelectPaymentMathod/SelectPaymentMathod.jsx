@@ -181,9 +181,9 @@ const SelectPaymentMathod = () => {
                                 <span className="">
                                     <Image className="w-7" src={manuCard} alt="visa card" />
                                 </span>
-                                <span className="">Debit/Credit Card (USD)</span>{" "}
+                                <span className="">Debit/Credit Card</span>{" "}
                             </button>
-                            <button
+                            {/* <button
                                 className={`w-full text-gray-600 font-semibold p-2 px-4 flex gap-2 items-center ${activeTab === 3 ? "bg-secondary text-white" : ""
                                     }`}
                                 onClick={() => handleTabChange(3)}
@@ -212,7 +212,7 @@ const SelectPaymentMathod = () => {
                                     <Image className="w-7" src={manuNagad} alt="visa card" />
                                 </span>
                                 <span className="">Nagad</span>{" "}
-                            </button>
+                            </button> */}
                         </div>
                     </div>
                     {/* ======== Payment Method ======= */}
