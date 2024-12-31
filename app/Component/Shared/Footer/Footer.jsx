@@ -133,8 +133,8 @@ const Footer = () => {
                         />
                         <div className="mt-2 flex flex-col gap-3">
                             {/* <p className='flex items-start gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><FaLocationDot /></span><span>House 04, Road 15, Block-D, (2nd floor), banani, dhaka-1213</span></p> */}
-                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span className="text-xs">+880 9617 888 555</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span className="text-xs">+880 1844 522 115</span></p>
+                            <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlinePhonelinkRing /></span><span className="text-xs">+880 9617 888 555</span></p>
                             <p className='flex items-center gap-3 text-[#FFFFFFE5]'><span className="text-xl font-semibold text-primary"><MdOutlineEmail /></span><span className="lowercase text-xs">info@fare.com.bd</span></p>
                         </div>
                     </div>
