@@ -8,7 +8,6 @@ import toast from "react-hot-toast";
 import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
 import { useSearchParams } from "next/navigation";
 import Spinner from '@/app/Component/Shared/Spinner';
-import DownloadPDF from '../DownloadPDF/DownloadPDF';
 
 const BookingDetails = ({ bookingId }) => {
     // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
