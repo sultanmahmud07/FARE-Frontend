@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import ConfirmationModal from '../BookingCancelConfermation/BookingCancelConfermation';
 import { useSearchParams } from "next/navigation";
 import Spinner from '@/app/Component/Shared/Spinner';
+import DownloadPDF from '../DownloadPDF/DownloadPDF';
 
 const BookingDetails = ({ bookingId }) => {
     // http://localhost:3000/dashboard/booking/5577?message=Your%20Payment%20Is%20successful
@@ -141,7 +142,7 @@ const BookingDetails = ({ bookingId }) => {
                             <Link href={paymentUrl}>
                                 <button type="button" className='btn btn-xs btn-success text-white'>Pay Now</button>
                             </Link>
-                            {/* <button onClick={() => handleBookingCancel()} type="button" className='btn btn-xs border border-black text-black bg-none'>Cancel</button> */}
+                           {/* <DownloadPDF></DownloadPDF> */}
                         </div>
                     </div>
                     <div className="time">

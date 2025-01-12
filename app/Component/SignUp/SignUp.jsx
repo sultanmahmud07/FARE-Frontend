@@ -1,9 +1,8 @@
 
 "use client"
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { AiOutlineEye } from "react-icons/ai";
 import { AiOutlineEyeInvisible } from "react-icons/ai";
-// import axios from "axios";
 import Link from "next/link";
 import { BASEURL } from "@/Constant";
 import Cookies from 'js-cookie';
@@ -15,7 +14,6 @@ import { CiUser } from "react-icons/ci";
 import logo from "@@/assets/logo/logo.png"
 import axios from "axios";
 import Image from "next/image";
-import { FcGoogle } from "react-icons/fc";
 import GoogleSignIn from "../Shared/GoogleSignIn/GoogleSignIn";
 import toast from "react-hot-toast";
 
@@ -59,7 +57,6 @@ const SignUp = () => {
       phone: data.phone,
       password: data.password,
     };
-    console.log(registerData)
     if (data.phone.length == 11) {
       try {
         const response = await axios.post(
@@ -67,45 +64,30 @@ const SignUp = () => {
           registerData
         );
         console.log(response.data.data);
-        const email = response?.data?.data?.newUser?.email;
+        const id = response?.data?.data?._id;
+        const name = response?.data?.data?.name;
+        const token = response?.data?.data?.accessToken;
 
-        if (email) {
+        if (response?.data?.data?.accessToken) {
           setMsg(null);
-          localStorage.setItem("email", email);
-          router.push("/email-verify");
+          localStorage.setItem("user_id", id);
+          localStorage.setItem("user_name", name);
+          localStorage.setItem("token", token);
+          Cookies.set('token', token, { expires: 7 }); 
+          if (preRoute) {
+            router.push(preRoute);
+          } else {
+            router.push("/dashboard");
+          }
           localStorage.removeItem("pre_route");
         }
-        // const id = response?.data?.data?.newUser?._id;
-        // const name = response?.data?.data?.newUser?.name;
-        // const token = response?.data?.data?.accessToken;
 
-        // if (response?.data?.data?.accessToken) {
-        //   setMsg(null);
-        //   localStorage.setItem("user_id", id);
-        //   localStorage.setItem("user_name", name);
-        //   localStorage.setItem("token", token);
-        //   localStorage.setItem("email", email);
-        //   // Set a cookie
-        //   Cookies.set('token', token, { expires: 7 }); // expires in 7 days
-        //   if (preRoute) {
-        //     router.push(preRoute);
-        //   } else {
-        //     console.log("hello")
-        //     router.push("/dashboard");
-        //   }
-        //   localStorage.removeItem("pre_route");
-        //   // page reload 
-        //   // window.location.reload()
-        // }
-      
-
-        return <div>Loading................</div>;
       } catch (error) {
         setDetailsButtonDisabled(false);
         console.log(error)
         setMsg(error?.response?.data?.message);
         if (error?.response?.data) {
-          error.response?.data?.errorMessages.map(msg =>  toast.error(msg?.message))
+          error.response?.data?.errorMessages.map(msg => toast.error(msg?.message))
         } else {
 
           toast.error(error?.response?.data?.message)
@@ -145,17 +127,17 @@ const SignUp = () => {
                 <label className="label">
                   <span className="label-text font-semibold">Name</span>
                 </label>
-               <div className="relative w-full">
-               <input
-                  placeholder="Enter your name"
-                  type="text"
-                  {...register("name", { required: true })}
-                  className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
-                />
-                 <span className=" absolute right-4 top-2 ">
-                 <CiUser />
+                <div className="relative w-full">
+                  <input
+                    placeholder="Enter your name"
+                    type="text"
+                    {...register("name", { required: true })}
+                    className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
+                  />
+                  <span className=" absolute right-4 top-2 ">
+                    <CiUser />
                   </span>
-               </div>
+                </div>
                 {errors.name && (
                   <span className="text-red-700">
                     Please provited your name
@@ -187,17 +169,17 @@ const SignUp = () => {
                 <label className="label">
                   <span className="label-text font-semibold">Phone</span>
                 </label>
-               <div className="relative w-full"> 
-               <input
-                  type="tel"
-                  placeholder="+88 01********"
-                  {...register("phone", { required: true })}
-                  className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
-                />
-                 <span className=" absolute right-4 top-2 ">
-                 <IoPhonePortraitOutline />
+                <div className="relative w-full">
+                  <input
+                    type="tel"
+                    placeholder="+88 01********"
+                    {...register("phone", { required: true })}
+                    className="input w-full input-bordered bg-[#d8e7ff7d] rounded shadow input-sm"
+                  />
+                  <span className=" absolute right-4 top-2 ">
+                    <IoPhonePortraitOutline />
                   </span>
-               </div>
+                </div>
                 {errors.phone && (
                   <span className="text-red-700">
                     Please provited your phone number
@@ -264,7 +246,7 @@ const SignUp = () => {
                   </Link>
                 </span>
               </div>
-             <GoogleSignIn></GoogleSignIn>
+              <GoogleSignIn></GoogleSignIn>
             </div>
           </div>
         </div>

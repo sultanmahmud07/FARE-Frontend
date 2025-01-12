@@ -5,7 +5,7 @@ import Link from "next/link";
 import { BsExclamationCircle } from "react-icons/bs";
 import { useEffect, useState } from "react";
 import FormDataHandle from "./FormDataHandle/FormDataHandle";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { BASEURL } from "@/Constant";
 import defaultImage from "@@/assets/default-img/default-img.png"
 import axios from 'axios';
@@ -53,6 +53,15 @@ const HotelCheckOut = () => {
                 const roomDataFromLocalStorage = localStorage.getItem('selected_rooms');
                 return roomDataFromLocalStorage
                     && JSON.parse(roomDataFromLocalStorage)
+            }
+        }
+    );
+    const [searchData, setSearchData] = useState(
+        () => {
+            if (typeof window !== 'undefined') {
+                const searchDataFromLocalStorage = localStorage.getItem('room_data');
+                return searchDataFromLocalStorage
+                    && JSON.parse(searchDataFromLocalStorage)
             }
         }
     );
@@ -116,6 +125,12 @@ const HotelCheckOut = () => {
         fetchHotelData();
 
     }, [userId, selectedRooms]);
+
+
+
+
+
+
     // Calculate the total price using reduce
     const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
@@ -128,31 +143,28 @@ const HotelCheckOut = () => {
     const extraServiceIds = selectedExtraService.map(item => ({ service_id: item._id }));
  
     const totalPrice = totalRoomPrice //* daysDifference == 0 ? 1 : daysDifference
-    const totalRooms = selectedRooms?.reduce((acc, room) => {
-        const existingRoomIndex = acc.findIndex(r => r.roomId === room.roomId);
-        if (existingRoomIndex !== -1) {
-            // If room with the same ID exists, add roomPrice to the existing room
-            // acc[existingRoomIndex].roomPrice += room.roomPrice;
-            acc[existingRoomIndex].totalRoom += 1;
-        } else {
-            // If room with the same ID doesn't exist, add a new room object
-            acc.push({
-                roomId: room.roomId,
-                totalRoom: 1,
-                totalDays: Number(daysDifference),
-                roomPrice: room.roomPrice,
-                total_adult: Number(adult),
-                total_child: Number(child)
-            });
-        }
-        return acc;
-    }, []);
-
-    // console.log("fromPrimaryData", fromPrimaryData?.name)
+   
+    const totalRooms = selectedRooms?.map((room, index) => {
+        // Use the index to access the corresponding searchDataExample entry
+        const searchRoomData = searchData[index];
+    
+        return {
+            roomId: room.roomId,
+            totalRoom: 1, // Default to 1, as each entry represents one room
+            totalDays: Number(daysDifference), // Replace with the actual days difference
+            roomPrice: room.roomPrice, // Use roomPrice from selectedRooms
+            total_adult: searchRoomData ? Number(searchRoomData.adult) : 0, // Extract totalAdult if available
+            total_child: searchRoomData ? searchRoomData.child.length : 0       // Calculate total_child from child array length
+        };
+    });
+    
+  
+    // console.log("Rooms Info:", totalRooms);
+    // console.log("Search Info:", searchData);
+    
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
-        const totalRoom = selectedRooms?.length
         const parts1 = checkIn.split('/');
         const parts2 = checkOut.split('/');
         const formattedDateCheckIn = `${parts1[1]}/${parts1[0]}/${parts1[2]}`;
@@ -245,10 +257,14 @@ const HotelCheckOut = () => {
         setTotalPriceWithDay(totalPrice * day)
     }, [totalPrice, daysDifference])
 
-    // console.log(userData.present_address)
-    console.log(selectedRooms)
+
     const avgDays = daysDifference == 0 ? 1 : daysDifference
     const avgExtraServicePrice = totalExtraServicePrice * avgDays * selectedRooms?.length
+   useEffect(() => {
+    if(!totalRooms){
+ router.push(`/`)
+    }
+   },[totalRooms])
     return (
         <div className="pt-6">
             <div className='main_container'>
