@@ -6,11 +6,11 @@ import { BsExclamationCircle } from "react-icons/bs";
 import { useEffect, useState } from "react";
 import FormDataHandle from "./FormDataHandle/FormDataHandle";
 import { useRouter, useSearchParams } from "next/navigation";
-import { BASEURL } from "@/Constant";
 import defaultImage from "@@/assets/default-img/default-img.png"
 import axios from 'axios';
 import Cookies from 'js-cookie';
 import toast from 'react-hot-toast';
+import { BASEURL } from "@/Constant";
 
 const HotelCheckOut = () => {
     const [token, setToken] = useState(Cookies.get('token'))
@@ -99,6 +99,7 @@ const HotelCheckOut = () => {
                         }
                     }
                 );
+                // console.log("User Data:", response?.data?.data)
                 setUserData(response?.data?.data);
             } catch (error) {
                 console.error('Error fetching data:', error);
@@ -130,7 +131,6 @@ const HotelCheckOut = () => {
 
 
 
-
     // Calculate the total price using reduce
     const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
         // Parse the roomPrice to a number and add it to the accumulator
@@ -141,13 +141,13 @@ const HotelCheckOut = () => {
         return acc + parseFloat(service?.price);
     }, 0); // Initial accumulator value is 0
     const extraServiceIds = selectedExtraService.map(item => ({ service_id: item._id }));
- 
+
     const totalPrice = totalRoomPrice //* daysDifference == 0 ? 1 : daysDifference
-   
+
     const totalRooms = selectedRooms?.map((room, index) => {
         // Use the index to access the corresponding searchDataExample entry
         const searchRoomData = searchData[index];
-    
+
         return {
             roomId: room.roomId,
             totalRoom: 1, // Default to 1, as each entry represents one room
@@ -157,11 +157,8 @@ const HotelCheckOut = () => {
             total_child: searchRoomData ? searchRoomData.child.length : 0       // Calculate total_child from child array length
         };
     });
-    
-  
-    // console.log("Rooms Info:", totalRooms);
-    // console.log("Search Info:", searchData);
-    
+
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
@@ -186,9 +183,6 @@ const HotelCheckOut = () => {
             },
             // totalPrice: totalPriceWithDay,
             // total_roo m: totalRoom,
-            // total_days: Number(daysDifference),
-            // total_child: Number(child),
-            // total_adult: Number(adult),
             services: extraServiceIds,
             request: [
                 "",
@@ -242,13 +236,7 @@ const HotelCheckOut = () => {
             }
 
         }
-
-
-
-
-        // console.log("first:", bookingData)
-
-    }
+ }
     const handleSubmitCall = (e) => {
         handleSubmit(e);
     };
@@ -260,11 +248,12 @@ const HotelCheckOut = () => {
 
     const avgDays = daysDifference == 0 ? 1 : daysDifference
     const avgExtraServicePrice = totalExtraServicePrice * avgDays * selectedRooms?.length
-   useEffect(() => {
-    if(!totalRooms){
- router.push(`/`)
-    }
-   },[totalRooms])
+    useEffect(() => {
+        if (!totalRooms) {
+            router.push(`/`)
+        }
+    }, [totalRooms])
+    // console.log(userData)
     return (
         <div className="pt-6">
             <div className='main_container'>

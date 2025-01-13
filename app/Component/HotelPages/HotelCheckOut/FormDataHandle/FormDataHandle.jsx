@@ -7,44 +7,11 @@ import ExtraServices from './ExtraServices/ExtraServices'
 import PhoneInput from "react-phone-input-2";
 // import "react-phone-input-2/lib/bootstrap.css";
 import 'react-phone-input-2/lib/style.css'
+import GetCoupon from './GetCoupon/GetCoupon'
 
 const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setUserAddress, setPhone, phone, userAddress, setFromPrimaryData }) => {
     const [selectedCoupon, setSelectedCoupon] = useState(null);
-    // const [phone, setPhone] = useState("");
 
-    const handleCouponSelection = (id) => {
-        setSelectedCoupon(id);
-    };
-    const coupons = [
-        {
-            id: 1,
-            title: "STAYDOMO1234",
-            icon: couponIcon,
-            des: "Extra 4% discount for Nagad, Rocket, tap & upay payment.",
-            terms: "Terms & Condition"
-        },
-        {
-            id: 2,
-            title: "STAYDOMO1234",
-            icon: couponIcon,
-            des: "Extra 4% discount for Nagad, Rocket, tap & upay payment.",
-            terms: "Terms & Condition"
-        },
-        {
-            id: 3,
-            title: "STAYDOMO1234",
-            icon: couponIcon,
-            des: "Extra 4% discount for Nagad, Rocket, tap & upay payment.",
-            terms: "Terms & Condition"
-        },
-        {
-            id: 4,
-            title: "STAYDOMO1234",
-            icon: couponIcon,
-            des: "Extra 4% discount for Nagad, Rocket, tap & upay payment.",
-            terms: "Terms & Condition"
-        },
-    ]
 
     useEffect(() => {
         if (userData) {
@@ -58,7 +25,7 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
     }, [userData, setFromPrimaryData, setPhone, setUserAddress]);
     // console.log("select", fromPrimaryData.name)
     // console.log("select", fromPrimaryData.number)
-    // console.log("select", phone)
+    // console.log("select", userData)
     return (
         <div className='flex flex-col gap-5 w-full'>
             <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
@@ -159,42 +126,13 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
                     }
                 </div>
             </div>
-            <div className="box bg-white shadow-md rounded-md p-5 md:p-6">
-                <h2 className="text-center bg-primary p-2 my-2 md:my-6 uppercase font-semibold text-base text-white">Get Your Coupon</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-5">
-                    {
-                        coupons.map((item, i) => {
-                            return (
-                                <div id='box' key={item.id} className={`form-control  bg-[#F1F1F1] hover:bg-[#E9F8FD] rounded  ${selectedCoupon === item.id ? 'bg-[#E9F8FD] ring  ring-secondary' : ''
-                                    }`}
-                                    onClick={() => handleCouponSelection(item.id)}>
-                                    <label className="label flex gap-2 cursor-pointer p-3 w-full">
-                                        <div className="w-5 h-full mt-1 flex items-start">
-                                            <Image
-                                                src={item.icon}
-                                                alt="logo"
-                                                width={100}
-                                                placeholder="blur"
-                                                className="w-full"
-                                                sizes="100vw"
-                                            />
-                                        </div>
-                                        <div className="l">
-                                            <h5 className='flex blur-sm justify-between items-center w-full'>
-                                                <span className="label-text">{item.title}</span>
-                                                <input type="radio" name="radio-10" className="radio checked:bg-secondary" />
-                                            </h5>
-                                            <span className='text-xs blur-sm'>{item.des}</span>
-                                            <Link href={""} className='text-[10px] blur-sm text-primary block mt-2'>{item.terms}</Link>
-                                        </div>
-                                    </label>
-                                </div>
-                            )
-                        })
-                    }
-                </div>
-            </div>
-
+            {/* GEt coupon component here ============== */}
+            <GetCoupon
+                selectedCoupon={selectedCoupon}
+                setSelectedCoupon={setSelectedCoupon}
+                selectedRooms={selectedRooms}
+            ></GetCoupon>
+              {/* Extra service component here ============== */}
             <ExtraServices
                 selectedExtraService={selectedExtraService}
                 setSelectedExtraService={setSelectedExtraService}
