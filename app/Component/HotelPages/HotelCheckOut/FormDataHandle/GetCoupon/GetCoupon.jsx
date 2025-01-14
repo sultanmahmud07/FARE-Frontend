@@ -79,8 +79,8 @@ const GetCoupon = ({ selectedRooms }) => {
                         {
                               allCoupons?.map((item, i) => {
                                     return (
-                                          <div className="ll">
-                                                <div id='box' key={i} className={`form-control  bg-[#F1F1F1] hover:bg-[#E9F8FD] rounded  ${selectedCoupon === item.id ? 'bg-[#E9F8FD] ring  ring-secondary' : ''
+                                          <div key={i} className="ll">
+                                                <div id='box'  className={`form-control  bg-[#F1F1F1] hover:bg-[#E9F8FD] rounded  ${selectedCoupon === item.id ? 'bg-[#E9F8FD] ring  ring-secondary' : ''
                                                       }`}
                                                       onClick={() => handleCouponSelection(item)}>
                                                       <label className="label flex gap-2 cursor-pointer p-3 w-full">
