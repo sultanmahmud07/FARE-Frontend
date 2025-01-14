@@ -17,8 +17,8 @@ const AuthProvider = ({ children }) => {
   const [searchClicked, setSearchClicked] = useState(false);
   const [userData, setUserData] = useState([]);
   const [newRoomPrices, setNewRoomPrices] = useState(null)
-
-
+  const [docForCoupon, setDocForCoupon] = useState(null);
+   const [selectedCoupon, setSelectedCoupon] = useState(null);
   const handleRemoveRoom = (room) => {
     setSelectedRoom((prevSelectedRooms) =>
         prevSelectedRooms.filter((selectedRoom) => selectedRoom._id !== room._id)
@@ -57,6 +57,10 @@ const AuthProvider = ({ children }) => {
     UserProfileData,
     selectedRoom,
     setSelectedRoom,
+    docForCoupon,
+    setDocForCoupon,
+    selectedCoupon, 
+    setSelectedCoupon,
     searchClicked,
     setSearchClicked,
     handleRemoveRoom, newRoomPrices, setNewRoomPrices

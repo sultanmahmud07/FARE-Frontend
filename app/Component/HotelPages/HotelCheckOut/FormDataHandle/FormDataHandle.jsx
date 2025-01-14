@@ -1,16 +1,12 @@
 'use client'
-import React, { useEffect, useState } from 'react'
-import couponIcon from "@@/assets/payment2/coupon/icon.png"
-import Image from 'next/image'
-import Link from 'next/link'
+import React, { useEffect } from 'react'
 import ExtraServices from './ExtraServices/ExtraServices'
 import PhoneInput from "react-phone-input-2";
-// import "react-phone-input-2/lib/bootstrap.css";
 import 'react-phone-input-2/lib/style.css'
 import GetCoupon from './GetCoupon/GetCoupon'
 
 const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn, checkOut, adult, child, userData, selectedRooms, fromPrimaryData, setUserAddress, setPhone, phone, userAddress, setFromPrimaryData }) => {
-    const [selectedCoupon, setSelectedCoupon] = useState(null);
+
 
 
     useEffect(() => {
@@ -128,8 +124,6 @@ const FormDataHandle = ({ selectedExtraService, setSelectedExtraService, checkIn
             </div>
             {/* GEt coupon component here ============== */}
             <GetCoupon
-                selectedCoupon={selectedCoupon}
-                setSelectedCoupon={setSelectedCoupon}
                 selectedRooms={selectedRooms}
             ></GetCoupon>
               {/* Extra service component here ============== */}

@@ -3,7 +3,7 @@ import Swal from 'sweetalert2'
 import Image from "next/image";
 import Link from "next/link";
 import { BsExclamationCircle } from "react-icons/bs";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import FormDataHandle from "./FormDataHandle/FormDataHandle";
 import { useRouter, useSearchParams } from "next/navigation";
 import defaultImage from "@@/assets/default-img/default-img.png"
@@ -11,6 +11,7 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 import toast from 'react-hot-toast';
 import { BASEURL } from "@/Constant";
+import { AuthContext } from '@/Context/AuthProvider';
 
 const HotelCheckOut = () => {
     const [token, setToken] = useState(Cookies.get('token'))
@@ -68,6 +69,9 @@ const HotelCheckOut = () => {
     const [selectedExtraService, setSelectedExtraService] = useState([]);
     const [userData, setUserData] = useState(null);
     const [hotelData, setHotelData] = useState(null);
+    const [finalPrice, setFinalPrice] = useState(0);
+    const { selectedCoupon, docForCoupon } = useContext(AuthContext);
+    console.log(selectedRooms)
     // Convert the date strings to Date objects
     const startDateString = checkIn;
     const endDateString = checkOut;
@@ -127,23 +131,6 @@ const HotelCheckOut = () => {
 
     }, [userId, selectedRooms]);
 
-
-
-
-
-    // Calculate the total price using reduce
-    const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
-        // Parse the roomPrice to a number and add it to the accumulator
-        return acc + parseFloat(room?.roomPrice);
-    }, 0); // Initial accumulator value is 0
-
-    const totalExtraServicePrice = selectedExtraService?.reduce((acc, service) => {
-        return acc + parseFloat(service?.price);
-    }, 0); // Initial accumulator value is 0
-    const extraServiceIds = selectedExtraService.map(item => ({ service_id: item._id }));
-
-    const totalPrice = totalRoomPrice //* daysDifference == 0 ? 1 : daysDifference
-
     const totalRooms = selectedRooms?.map((room, index) => {
         // Use the index to access the corresponding searchDataExample entry
         const searchRoomData = searchData[index];
@@ -159,6 +146,31 @@ const HotelCheckOut = () => {
     });
 
 
+
+    // Calculate the total price using reduce
+    const totalRoomPrice = selectedRooms?.reduce((acc, room) => {
+        // Parse the roomPrice to a number and add it to the accumulator
+        return acc + parseFloat(selectedCoupon ? room?.basePrice : room?.roomPrice);
+    }, 0); // Initial accumulator value is 0
+
+    let totalPrice = totalRoomPrice // Without coupon 
+    if (selectedCoupon) {
+        if (selectedCoupon.discType === 'percent') {
+          totalPrice = totalRoomPrice - (totalRoomPrice * selectedCoupon.discAmount) / 100;
+        } else if (selectedCoupon.discType === 'fixedAmount') {
+          totalPrice = totalRoomPrice - selectedCoupon.discAmount;
+        }
+      }
+
+    const totalExtraServicePrice = selectedExtraService?.reduce((acc, service) => {
+        return acc + parseFloat(service?.price);
+    }, 0); // Initial accumulator value is 0
+    const extraServiceIds = selectedExtraService.map(item => ({ service_id: item._id }));
+
+   
+    
+
+
     const handleSubmit = async (e) => {
         e.preventDefault();
         setAgreedToTerms(false)
@@ -170,10 +182,18 @@ const HotelCheckOut = () => {
             name: fromPrimaryData?.name,
             number: phone,
         }
+        if(selectedCoupon?._id){
+            if(docForCoupon?.type == "defense" || docForCoupon?.type == "membership"){
+                toast.error("Please upload your document for coupon verification")
+                return;
+            }
+        }
+        // console.log("Ok")
         const bookingData = {
             check_in_date: formattedDateCheckIn,
             check_out_date: formattedDateCheckOut,
-            couponCode: "",
+            couponID: selectedCoupon?._id || null,
+            docForCoupon: docForCoupon || null,
             address: userAddress,
             primaryContact: primaryContact,
             userId: userData?._id,
@@ -188,7 +208,6 @@ const HotelCheckOut = () => {
                 "",
             ]
         }
-        // console.log(bookingData)
         try {
             const response = await axios.post(`${BASEURL}/user/booking`, bookingData,
                 {
@@ -236,7 +255,7 @@ const HotelCheckOut = () => {
             }
 
         }
- }
+    }
     const handleSubmitCall = (e) => {
         handleSubmit(e);
     };
@@ -253,7 +272,9 @@ const HotelCheckOut = () => {
             router.push(`/`)
         }
     }, [totalRooms])
-    // console.log(userData)
+
+    // console.log("Coupon Doc:",docForCoupon)
+    console.log("Selected Coupon:", selectedCoupon)
     return (
         <div className="pt-6">
             <div className='main_container'>
@@ -324,7 +345,15 @@ const HotelCheckOut = () => {
                                 </div>
                                 <div className="pament_amount flex flex-col text-xs gap-2 my-4">
                                     <p className=" flex items-center justify-between  text-[#242424] font-semibold"><span>{selectedRooms?.length} Room * {avgDays} night</span> <span className="w-1/3">BDT {totalRoomPrice} x {avgDays}</span></p>
-                                    {/* <p className=" flex items-center justify-between  text-[#242424]"><span>Hotel offer</span> <span className="w-1/3 text-red-500">BDT -0.00</span></p> */}
+                                    <p className=" flex items-center justify-between  text-[#242424]">
+                                        <span>Spacial coupon</span>
+                                        {
+                                            selectedCoupon ?
+                                                <span className="w-1/3 text-red-500">{selectedCoupon?.discType == "fixedAmount" && "BDT"} - {selectedCoupon?.discAmount} {selectedCoupon?.discType == "percent" && "%"}</span>
+                                                :
+                                                <span className="w-1/3 text-red-500">BDT 0.00</span>
+                                        }
+                                    </p>
                                     <p className=" flex items-center justify-between  text-[#242424]"><span>Extra service</span> <span className="w-1/3 text-red-500">BDT {avgExtraServicePrice}</span></p>
                                     <p className='text-xs text-[#5A8695]'>(Price includes TAX & Services)</p>
                                     <h5 className=" flex items-center justify-between font-bold border-t-2 py-2 text-[#242424]"><span>Total Cost</span> <span className="w-1/3">BDT {totalPriceWithDay + avgExtraServicePrice}</span></h5>
