@@ -105,14 +105,18 @@ const RoomChecking = ({ slag }) => {
         // localStorage.setItem("roomsData", JSON.stringify(formattedRooms));
     };
 
+ // Check localStorage for `room_data` and initialize if not present
+ useEffect(() => {
+    if (typeof window !== "undefined" && window.localStorage) {
+        const storedRoomData = localStorage.getItem("room_data");
 
-
-
-
-
-
-
-    // console.log(isOpenBox)
+        if (!storedRoomData) {
+            // Set default room data if not present
+            localStorage.setItem("room_data", JSON.stringify(defaultRoomData));
+            setRoomData(defaultRoomData);
+        }
+    }
+}, []);
     // Check if localStorage is available
     useEffect(() => {
         if (typeof window !== 'undefined' && window.localStorage) {
@@ -142,9 +146,6 @@ const RoomChecking = ({ slag }) => {
 
     }, [roomData, adult, child])
 
-    const handleRoomSearch = () => {
-
-    }
     return (
         <div className="check_available_box p-3 py-2 md:pt-8 shadow rounded bg-white relative">
             <h3 className="text-black font-semibold flex items-center justify-between text-xl ">

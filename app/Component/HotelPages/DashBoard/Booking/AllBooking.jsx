@@ -46,7 +46,7 @@ const AllBooking = () => {
     if(isLoading){
         return(<Spinner></Spinner>)
     }
-    // console.log(bookingData)
+    console.log(bookingData)
     return (
         <div className="bg-white md:p-5 mt-5">
             <h2 className='common-title-css p-5 md:p-0 mb-5 text-center md:text-start'>All Booking</h2>

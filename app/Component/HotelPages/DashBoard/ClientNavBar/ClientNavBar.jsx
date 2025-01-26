@@ -86,7 +86,6 @@ const ClientNavBar = () => {
         router.push("/login");
         window.location.reload()
     };
-console.log("profile:", userData?.image)
     return (
         <div className="client-nav-bar-main">
             <div className="client-nav-bar-main-inner flex items-center">

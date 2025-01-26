@@ -69,9 +69,7 @@ const HotelCheckOut = () => {
     const [selectedExtraService, setSelectedExtraService] = useState([]);
     const [userData, setUserData] = useState(null);
     const [hotelData, setHotelData] = useState(null);
-    const [finalPrice, setFinalPrice] = useState(0);
     const { selectedCoupon, docForCoupon } = useContext(AuthContext);
-    console.log(selectedRooms)
     // Convert the date strings to Date objects
     const startDateString = checkIn;
     const endDateString = checkOut;
@@ -273,8 +271,6 @@ const HotelCheckOut = () => {
         }
     }, [totalRooms])
 
-    // console.log("Coupon Doc:",docForCoupon)
-    console.log("Selected Coupon:", selectedCoupon)
     return (
         <div className="pt-6">
             <div className='main_container'>
