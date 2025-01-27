@@ -5,14 +5,19 @@ import Footer from "./Component/Shared/Footer/Footer";
 import AuthProvider from "@/Context/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import ThemeProvider from "@/Context/ThemProvider";
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 const inter = Inter({ subsets: ["latin"] });
+
 export const metadata = {
-  title: "FARE",
-  description: "",
+  title: "Best Online Hotel Booking in Bangladesh | Fare.com.bd",
+  description: "Book hotels online with Fare, Bangladesh's trusted hotel booking platform. Explore the best deals on accommodations in Dhaka, Cox Bazar, Sylhet, and more.",
 };
+
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId="GTM-XYZ" />
       <body style={{ position: "relative" }} className={inter.className}>
         <Toaster position="top-center" />
         <ThemeProvider>
@@ -23,6 +28,7 @@ export default function RootLayout({ children }) {
           </AuthProvider>
         </ThemeProvider>
       </body>
+      <GoogleAnalytics gaId="G-XYZ" />
     </html>
   );
 }

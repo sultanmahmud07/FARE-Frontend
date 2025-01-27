@@ -1,5 +1,10 @@
 
 
+export const metadata = {
+    title: "Terms and Conditions | Fare.com.bd - Online Hotel Booking Platform",
+    description: "Review the terms and conditions for using Fare.com.bd, Bangladesh's leading online hotel booking platform. Understand your rights and responsibilities as a user.",
+  };
+  
 const TermsAndConditions = () => {
     return (
         <div className='my-8 mt-10 md:mt-32'>

@@ -1,4 +1,9 @@
 
+export const metadata = {
+    title: "Privacy Policy | Fare.com.bd - Protecting Your Data",
+    description: "Learn how Fare.com.bd protects your personal information. Our privacy policy ensures your data is safe while using our online hotel booking services.",
+  };
+  
 
 const PrivacyPolicy = () => {
     return (

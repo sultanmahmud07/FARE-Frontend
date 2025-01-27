@@ -1,5 +1,10 @@
 
 
+export const metadata = {
+    title: "About Us | Fare.com.bd - Best Online Hotel Booking Platform in Bangladesh",
+    description: "Learn about Fare.com.bd, Bangladesh's trusted platform for online hotel bookings. Discover our journey and commitment to providing seamless travel experiences.",
+  };
+  
 const AboutPage = () => {
     return (
             <div className='my-8 mt-32'>

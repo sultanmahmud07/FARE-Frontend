@@ -1,5 +1,10 @@
 import {FaRegDotCircle} from "react-icons/fa";
 
+export const metadata = {
+    title: "Refund Policy | Fare.com.bd - Online Hotel Booking in Bangladesh",
+    description: "Learn about Fare.com.bd's refund policy for online hotel and flight bookings. Understand the terms for cancellations and refunds.",
+  };
+  
 const RefundPolicy = () => {
     return (
         <div className='my-8 mt-14 md:mt-32'>

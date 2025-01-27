@@ -1,6 +1,11 @@
 
 import {FaRegDotCircle} from "react-icons/fa";
 
+export const metadata = {
+    title: "Our Mission and Vision | Fare.com.bd - Online Hotel Booking in Bangladesh",
+    description: "Explore Fare.com.bd's mission to provide the best online hotel booking experience in Bangladesh. Learn about our vision for growth and customer satisfaction.",
+  };
+  
 const MissionAndVision = () => {
     return (
         <>
