@@ -112,7 +112,7 @@ const SignIn = () => {
   // console.log(preRoute)
   return (
     <>
-      <div className="h-screen flex justify-center items-center">
+      <div className="min-h-screen pt-16 flex justify-center items-center">
         <div className="card flex-shrink-0 w-full max-w-md shadow-2xl bg-white text-gray-600">
           <div className="card-body">
             {isLoading ? (
@@ -133,6 +133,10 @@ const SignIn = () => {
               <h3 className="text-xl my-2 font-bold text-[#1A1B1A] ">
                 Sign In
               </h3>
+              <h1 className="text-sm my-2 font-normal text-[#4d4d4d] ">
+              Login to Your Account | Fare.com.bd - Online Hotel Booking in Bangladesh
+
+              </h1>
             </div>
 
             <form onSubmit={handleSubmit(handleSignIn)}>

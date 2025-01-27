@@ -19,11 +19,14 @@ const Banner2 = () => {
                 />
             </div>
             <div className="main_container">
-                <div className="flex items-center justify-center flex-col gap-6 py-20">
-                    <h2 className="text-xl md:text-2xl w-full md:w-3/4 text-center">
-                        Plan your vacation, Choose your destination & make your booking on
-                        Fare.com.bd
-                    </h2>
+                <div className="flex items-center justify-center flex-col gap-4 py-20">
+                    <h1 className="text-xl md:text-3xl w-full md:w-3/4 text-center">
+                    Best Online Hotel Booking in Bangladesh | Fare.com.bd
+
+                    </h1>
+                    <p className="text-sm md:text-base w-full text-black text-center">
+                        Plan your vacation, Choose your destination & make your booking.
+                    </p>
                     {/* <button
                         onClick={playAudio}
                         type="button"

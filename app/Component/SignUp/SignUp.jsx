@@ -119,6 +119,11 @@ const SignUp = () => {
               <h3 className="text-xl mt-2 font-bold text-[#1A1B1A] ">
                 Sign Up
               </h3>
+              <h1 className="text-sm my-2 font-normal text-[#4d4d4d] ">
+              Create an Account | Fare.com.bd - Online Hotel Booking in Bangladesh
+
+
+              </h1>
             </div>
 
 
