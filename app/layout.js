@@ -6,6 +6,7 @@ import AuthProvider from "@/Context/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import ThemeProvider from "@/Context/ThemProvider";
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import Head from "next/head";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -17,7 +18,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <GoogleTagManager gtmId="GTM-XYZ" />
+      <Head>
+        <meta name="google-site-verification" content="PyqZAugDpcwa2zRbm-EYZU_ZMeJctcAulp89YebJHss" />
+      </Head>
+      <GoogleTagManager gtmId="G-GTPF730R5W" />
       <body style={{ position: "relative" }} className={inter.className}>
         <Toaster position="top-center" />
         <ThemeProvider>
@@ -28,7 +32,7 @@ export default function RootLayout({ children }) {
           </AuthProvider>
         </ThemeProvider>
       </body>
-      <GoogleAnalytics gaId="G-XYZ" />
+      {/* <GoogleAnalytics gaId="G-XYZ" /> */}
     </html>
   );
 }
