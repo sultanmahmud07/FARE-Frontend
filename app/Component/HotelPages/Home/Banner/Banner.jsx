@@ -8,7 +8,7 @@ const Banner = () => {
         <div className="flex flex-col items-center justify-center w-full ">
           <div className="w-full text-white flex flex-col items-center mt-16 md:mt-60 mb-3 uppercase font-normal">
             <h3 className='text-sm md:text-md font-normal tracking-[14px] text-white'>DISCOVER WHERE TO STAY NEXT</h3>
-            <h1 className='text-xl md:text-2xl my-2 md:mb-6 font-semibold text-white'>Search for the best deals on hotels, resorts, and much more...</h1>
+            <h2 className='text-xl md:text-2xl my-2 md:mb-6 font-semibold text-white'>Search for the best deals on hotels, resorts, and much more...</h2>
           </div>
           <CheckAvailibilityBox></CheckAvailibilityBox>
         </div>

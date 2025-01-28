@@ -155,9 +155,7 @@ outline: none !important;
 .textarea:focus{
 outline: none !important;
 }
-.react-datepicker__month-container{
-  /* width: 100%; */
-}
+
 .main_container{
   width: 85%;
   max-width: 1400px;

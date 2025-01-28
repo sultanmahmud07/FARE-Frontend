@@ -10,6 +10,7 @@ import icon from "@@/assets/home-img/Testimonial/icon.png"
 // import img6 from "@@/assets/home-img/our-accomodation/6.png"
 import arafat from "@@/assets/home-img/Testimonial/arafat.png"
 import ashfak from "@@/assets/home-img/Testimonial/ashfak.png"
+import imran from "@@/assets/home-img/Testimonial/imran.jpeg"
 import mezba from "@@/assets/home-img/Testimonial/mezba.png"
 import muntasir from "@@/assets/home-img/Testimonial/muntasir.png"
 import nasim from "@@/assets/home-img/Testimonial/nasim.png"
@@ -112,6 +113,14 @@ const Testimonial = () => {
             des: "I booked my groupe guest booking, it's was very smooth process",
             img: muntasir,
             rating: 4.5,
+            link: "/"
+        },
+        {
+            id: 11,
+            name: "Md Imran Hossain",
+            des: "Seamless booking experience with great deals and excellent customer service!",
+            img: imran,
+            rating: 5,
             link: "/"
         },
     ]

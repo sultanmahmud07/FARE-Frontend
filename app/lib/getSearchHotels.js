@@ -1,4 +1,4 @@
-// import { BASEURL } from "@/Constant";
+import { BASEURL } from "@/Constant";
 
 export default async function getSearchHotels(props) {
     const { checkin, checkout, location, adult, child, total_rooms } = props;
@@ -11,5 +11,6 @@ export default async function getSearchHotels(props) {
     if (!result.ok) {
         throw new Error("There was an error fetching hotel search")
     }
+    // console.log(result.json())
     return result.json();
 }
