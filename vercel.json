@@ -1,8 +1,9 @@
 {
       "redirects": [
         {
-          "source": "https://joltorongo.fare.com.bd",
+          "source": "/",
           "destination": "https://www.fare.com.bd/hotel/jol_torongo_awt_rest_house",
+          "has": [{ "type": "host", "value": "joltorongo.fare.com.bd" }],
           "permanent": true
         }
       ]
