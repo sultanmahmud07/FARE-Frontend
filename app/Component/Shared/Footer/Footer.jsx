@@ -202,7 +202,7 @@ const Footer = () => {
                     <div className="md:w-1/2 md:flex flex-col items-start">
                         <div className=" flex items-center justify-center md:justify-start gap-3">
                             <Link href={"https://www.facebook.com/fare.com.bd"} target="blank"><span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaFacebookF /></span></Link>
-                            <Link href={"https://www.linkedin.com/company/farexyz"} className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></Link>
+                            <Link href={"https://www.linkedin.com/company/fareofficial"} target="blank" className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaLinkedinIn /></Link>
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
                         </div>
