@@ -16,18 +16,18 @@ const KnowledgeBase = () => {
             id: 1,
             header: 'Why do I need a travel agent?',
             content: 'o\tA good travel agent is a travel expert who understands everything associated with planning and booking the perfect trip.<br>' +
-                'o\tThere are many reasons to book your trip with Fare.com.bd<br>' +
+                'o\tThere are many reasons to book your trip with FARE<br>' +
                 'o\tThe fully hassle-free booking and budget-friendly price, so that the customers can enjoy the travel very well.<br>' +
-                'o\tFare.com.bd works day & night to make it more user-friendly for our valuable customers.<br>'
+                'o\tFARE works day & night to make it more user-friendly for our valuable customers.<br>'
         },
         {
             id: 2,
-            header: 'Why should I book my trip with Fare.com.bd?',
-            content: 'Convenience, price comparison, and the ability to book multiple travel services in one place are some of the advantages. Fare.com.bd may also offer exclusive deals and discounts.'
+            header: 'Why should I book my trip with FARE?',
+            content: 'Convenience, price comparison, and the ability to book multiple travel services in one place are some of the advantages. FARE may also offer exclusive deals and discounts.'
         },
         {
             id: 3,
-            header: 'How do I book my room on Fare.com.bd?',
+            header: 'How do I book my room on FARE?',
             content: 'Please follow the below steps:<br>' +
                 'o\tClick the <b>Hotel\'s</b> tab from our homepage.<br>' +
                 'o\tEnter your destination and expected date.<br>' +
@@ -38,7 +38,7 @@ const KnowledgeBase = () => {
         },
         {
             id: 4,
-            header: 'When can I book my trip with Fare.com.bd?',
+            header: 'When can I book my trip with FARE?',
             content: 'You can book your trip with us at any time. We are available to help you plan your next adventure, and we offer a wide range of services, including flight, hotel bookings, and car rental services.'
         },
         {
@@ -48,8 +48,8 @@ const KnowledgeBase = () => {
         },
         {
             id: 6,
-            header: 'For a check-in date of today, is it possible to make a booking on the Fare.com.bd website?',
-            content: 'You can book your preferred room if you can see the room available on the Fare.com.bd website.'
+            header: 'For a check-in date of today, is it possible to make a booking on the FARE website?',
+            content: 'You can book your preferred room if you can see the room available on the FARE website.'
         },
         {
             id: 7,
@@ -59,7 +59,7 @@ const KnowledgeBase = () => {
         {
             id: 8,
             header: 'What should I do if I want to book 01 more rooms?',
-            content: 'We don\'t have any restrictions for more than one room booking. But before confirming a booking must be confirmed as per hotel rules and policies. For cancelation must be followed hotels and Fare.com.bd policies. '
+            content: 'We don\'t have any restrictions for more than one room booking. But before confirming a booking must be confirmed as per hotel rules and policies. For cancelation must be followed hotels and FARE policies. '
         },
         {
             id: 9,
@@ -73,7 +73,7 @@ const KnowledgeBase = () => {
         },
         {
             id: 11,
-            header: 'Is this the net price of the room price on the Fare.com.bd website?',
+            header: 'Is this the net price of the room price on the FARE website?',
             content: 'Yes, every room rate is inclusive of tax, service charges, and others.'
         },
         {
@@ -103,13 +103,13 @@ const KnowledgeBase = () => {
         },
         {
             id: 17,
-            header:'What is the cancellation policy for hotel booking on Fare.com.bd?',
+            header:'What is the cancellation policy for hotel booking on FARE?',
             content: 'In the room details section, you will find the cancellation policy for the room. Each room type has different types of cancellation policies.'
         },
         {
             id: 18,
-            header: 'How do I apply for a refund/cancellation on Fare.com.bd?',
-            content: 'Yes, you can reach us through Customer Support or send an email to sales@fare.com.bd'
+            header: 'How do I apply for a refund/cancellation on FARE?',
+            content: 'Yes, you can reach us through Customer Support or send an email to sales@FARE'
         }
     ];
 

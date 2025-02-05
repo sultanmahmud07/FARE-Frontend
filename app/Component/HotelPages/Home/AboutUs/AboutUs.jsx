@@ -18,7 +18,7 @@ const AboutUs = () => {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6">
                     <div className="w-full md:pr-32">
-                        <h4 className='text-md lg:text-xl font-semibold my-3 md:mb-6'>For hassle free and cost saving, people depend on Fare.com.bd and confirm their booking.</h4>
+                        <h4 className='text-md lg:text-xl font-semibold my-3 md:mb-6'>For hassle free and cost saving, people depend on FARE and confirm their booking.</h4>
                         <div className="flex flex-col gap-3 md:gap-6 mt-3 lg:mt-5">
                             <div className="flex gap-2 md:gap-4">
                                 <div className="w-8 text-sm md:w-11 text-primary font-bold">01.</div>
@@ -67,7 +67,7 @@ const AboutUs = () => {
                                 <div className="">
                                     <h6 className="text- font-semibold mb-2">Cost Savings :</h6>
                                     <ul className="text-sm list-disc">
-                                        <li>Fare.com.bd can be save money, Fare.com.bd have access to various discounts and can often find the best deals on hotel booking.</li>
+                                        <li>FARE can be save money, FARE have access to various discounts and can often find the best deals on hotel booking.</li>
                                     </ul>
                                 </div>
                             </div>

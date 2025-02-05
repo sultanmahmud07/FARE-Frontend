@@ -2,8 +2,8 @@
 import {FaRegDotCircle} from "react-icons/fa";
 
 export const metadata = {
-    title: "Our Mission and Vision | Fare.com.bd - Online Hotel Booking in Bangladesh",
-    description: "Explore Fare.com.bd's mission to provide the best online hotel booking experience in Bangladesh. Learn about our vision for growth and customer satisfaction.",
+    title: "Our Mission and Vision | FARE - Online Hotel Booking in Bangladesh",
+    description: "Explore FARE's mission to provide the best online hotel booking experience in Bangladesh. Learn about our vision for growth and customer satisfaction.",
   };
   
 const MissionAndVision = () => {
@@ -11,8 +11,8 @@ const MissionAndVision = () => {
         <>
               <div className='my-8 mt-32'>
                   <div className='main_container mission-vision-main'>
-                      <h1 className='text-3xl font-semibold mb-4'>Mission of Fare.com.bd</h1>
-                      <p className='mission-and-vision-des'>Fare.com.bd mission is to provide travelers with the tools and
+                      <h1 className='text-3xl font-semibold mb-4'>Mission of FARE</h1>
+                      <p className='mission-and-vision-des'>FARE mission is to provide travelers with the tools and
                           support they need to make their travel plans and bookings with ease and assurance. We offer a
                           comprehensive platform to facilitate the discovery, comparison, and booking of a variety of
                           travel
@@ -22,38 +22,38 @@ const MissionAndVision = () => {
                           innovation, so that travel can be accessible to all.</p>
                       <div className='ps-4 my-5 fare-mission-and-vision'>
                           <ul>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd make ensure planning and
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE make ensure planning and
                                   booking
                                   a trip should be as simple as possible, with an easy-to-use website or app that has
                                   search
                                   and navigation features for our customer.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd here to help you save money
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE here to help you save money
                                   on
                                   your trips by offering best prices and exclusive deals.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd always trying to take care
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE always trying to take care
                                   for
                                   all your travel needs, whether you're looking for a flight, a hotel, a car rental or
                                   something else, we are wait for serve you.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd trying to make sure you know
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE trying to make sure you know
                                   exactly where you're going, where you're staying, and what kind of transportation you
                                   can
                                   get.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd providing top-notch customer
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE providing top-notch customer
                                   service from start to finish, from booking to after-trip questions and support.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd used of technology and
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE used of technology and
                                   innovation
                                   to improve the travel booking process, including mobile applications and personalized
                                   recommendations.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd making travel available to
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE making travel available to
                                   everyone, no matter what their budget is, what they need, or what they're looking for.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd trying to promote sustainable
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE trying to promote sustainable
                                   travel alternatives and responsible tourism practices in order to reduce the
                                   environmental
                                   footprint of travel.
@@ -65,27 +65,27 @@ const MissionAndVision = () => {
               </div>
               <div className='my-8'>
                   <div className='main_container mission-vision-main'>
-                      <h1 className='text-3xl font-semibold mb-4'>Vision of Fare.com.bd</h1>
-                      <p className='mission-and-vision-des'>Fare.com.bd want to change the way people travel and
+                      <h1 className='text-3xl font-semibold mb-4'>Vision of FARE</h1>
+                      <p className='mission-and-vision-des'>FARE want to change the way people travel and
                           experience the country by becoming the most reliable and creative Online Travel Agency in the
                           world. We want to make travel easy, personalized, and unforgettable for everyone by making
                           travel affordable, fun, and sustainable.</p>
                       <div className='ps-4 my-5 fare-mission-and-vision'>
                           <ul>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd put our customers first. Our
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE put our customers first. Our
                                   goal is to create A to Z that anticipates and meets every traveler's needs, offering
                                   unbeatable convenience, selection, and value.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd always looking for new ways
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE always looking for new ways
                                   to make it easier for people to plan, book, and enjoy their trips. Our goal is to create
                                   an easy-to-use, AI-powered platform that gives people real-time information.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd want to be establish strong
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE want to be establish strong
                                   relationships with hotels, airlines as well as local businesses. Our goal is to build a
                                   collaborative ecosystem that works for both our partners and our customers, helping them
                                   to grow and succeed together.
                               </li>
-                              <li><span className='pe-2'><FaRegDotCircle/></span>Fare.com.bd commitment to transparency
+                              <li><span className='pe-2'><FaRegDotCircle/></span>FARE commitment to transparency
                                   and trust is reflected in our pricing, information and customer reviews, as well as our
                                   commitment to ethical practices. Our goal is to build and maintain trust with our
                                   clients and partners by setting the industry standard for integrity.

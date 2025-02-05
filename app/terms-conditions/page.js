@@ -1,8 +1,8 @@
 
 
 export const metadata = {
-    title: "Terms and Conditions | Fare.com.bd - Online Hotel Booking Platform",
-    description: "Review the terms and conditions for using Fare.com.bd, Bangladesh's leading online hotel booking platform. Understand your rights and responsibilities as a user.",
+    title: "Terms and Conditions | FARE - Online Hotel Booking Platform",
+    description: "Review the terms and conditions for using FARE, Bangladesh's leading online hotel booking platform. Understand your rights and responsibilities as a user.",
   };
   
 const TermsAndConditions = () => {
@@ -10,14 +10,14 @@ const TermsAndConditions = () => {
         <div className='my-8 mt-10 md:mt-32'>
                 <div className='main_container mission-vision-main'>
                     <h1 className='text-3xl font-semibold mb-4 text-center'>Terms & Conditions</h1>
-                    <p className='mission-and-vision-des leading-normal'>Greetings from Fare.com.bd, which is help to customers for
+                    <p className='mission-and-vision-des leading-normal'>Greetings from FARE, which is help to customers for
                         find and book accommodations, flight, car rental service around the world. Here, these terms and
                         conditions govern your use of our platform and services, so please read them carefully before
                         using our platform.</p>
                     <br/>
-                    <p className='leading-normal'><strong>Acceptance of terms,</strong> by using fare.com.bd platform, you agree to these terms and conditions. If
+                    <p className='leading-normal'><strong>Acceptance of terms,</strong> by using FARE platform, you agree to these terms and conditions. If
                         you do not agree to these terms and conditions, please do not use our platform.</p><br/>
-                    <p className='leading-normal'><strong>Use of fare.com.bd platform,</strong> our platform is intended solely for your personal, non-commercial
+                    <p className='leading-normal'><strong>Use of FARE platform,</strong> our platform is intended solely for your personal, non-commercial
                         use. You may not use our platform for any commercial purpose without our prior written consent.
                         You may not use our platform in any manner that violates these terms and conditions or
                         applicable law.</p><br/>
@@ -27,10 +27,10 @@ const TermsAndConditions = () => {
                         information for your bookings, including your payment information. We may charge a service fee
                         for your bookings, which will be disclosed to you before you confirm your booking.</p><br/>
 
-                    <p className='leading-normal'> <strong>Cancellations and refunds,</strong> Fare.com.bd will follow proper Hotel's, Airlines and transport policy
+                    <p className='leading-normal'> <strong>Cancellations and refunds,</strong> FARE will follow proper Hotel's, Airlines and transport policy
                         for cancellation.<br/>
                         No refund will be given for non-refundable bookings. <br/>
-                        For cancellation, Fare.com.bd will not charge any additional service fee. <br/>
+                        For cancellation, FARE will not charge any additional service fee. <br/>
                         We will process your refund within 7 working days. Your refund will be credited back to the main
                         payment method used for your booking, unless you request otherwise. <br/>
                         For any kind of refund, convenience charge or Service Charge is non-refundable. <br/>

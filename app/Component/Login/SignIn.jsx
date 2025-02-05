@@ -134,7 +134,7 @@ const SignIn = () => {
                 Sign In
               </h3>
               <h1 className="text-sm my-2 font-normal text-[#4d4d4d] ">
-              Login to Your Account | Fare.com.bd - Online Hotel Booking in Bangladesh
+              Login to Your Account | FARE - Online Hotel Booking in Bangladesh
 
               </h1>
             </div>

@@ -9,7 +9,7 @@ import { GoogleTagManager } from '@next/third-parties/google'
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Best Online Hotel Booking in Bangladesh | Fare.com.bd",
+  title: "Best Online Hotel Booking in Bangladesh | FARE",
   description: "Book hotels online with Fare, Bangladesh's trusted hotel booking platform. Explore the best deals on accommodations in Dhaka, Cox Bazar, Sylhet, and more.",
   siteName: 'FARE',
   url: 'https://www.fare.com.bd',

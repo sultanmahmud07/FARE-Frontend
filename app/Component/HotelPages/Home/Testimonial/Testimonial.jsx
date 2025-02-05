@@ -29,7 +29,7 @@ const Testimonial = () => {
     const [showTestimonial, setShowTestimonial] = useState({
         id: 1,
         name: "Mezbahuddin Ahmad",
-        des: "I will book again because fare.com.bd booking process is very fast and smooth",
+        des: "I will book again because FARE booking process is very fast and smooth",
         img: mezba,
         rating: 4.5,
         link: "/"
@@ -38,7 +38,7 @@ const Testimonial = () => {
         {
             id: 1,
             name: "Mezbahuddin Ahmad",
-            des: "I will book again because fare.com.bd booking process is very fast and smooth",
+            des: "I will book again because FARE booking process is very fast and smooth",
             img: mezba,
             rating: 4.5,
             link: "/"
@@ -54,7 +54,7 @@ const Testimonial = () => {
         {
             id: 3,
             name: "Asfaqur Rahman",
-            des: "I visited a few other websites including fare.com.bd, which I found the fare.com.bd prices to be affordable.",
+            des: "I visited a few other websites including FARE, which I found the FARE prices to be affordable.",
             img: ashfak,
             rating: 4.5,
             link: "/"
@@ -62,7 +62,7 @@ const Testimonial = () => {
         {
             id: 4,
             name: "Ruhul Amin",
-            des: "Fare.com.bd is a hassle-free booking system.",
+            des: "FARE is a hassle-free booking system.",
             img: ruhul,
             rating: 3.5,
             link: "/"
@@ -70,7 +70,7 @@ const Testimonial = () => {
         {
             id: 5,
             name: "Arafat Chowdhury",
-            des: "I used lots of online travel agency websites, but fare.com.bd is much more user-friendly.",
+            des: "I used lots of online travel agency websites, but FARE is much more user-friendly.",
             img: arafat,
             rating: 4.5,
             link: "/"
@@ -102,7 +102,7 @@ const Testimonial = () => {
         {
             id: 9,
             name: "Pomel",
-            des: "My booking experience was very good, request fare.com.bd to keep this customer service continuously.",
+            des: "My booking experience was very good, request FARE to keep this customer service continuously.",
             img: pomal,
             rating: 4.5,
             link: "/"

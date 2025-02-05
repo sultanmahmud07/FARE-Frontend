@@ -1,6 +1,6 @@
 "use client"
 import CheckAvailibilityBox from '@/app/Component/Shared/CheckAvailibilityBox/CheckAvailibilityBox'
-import HotelListBox from './HotelListBox/HotelListBox'
+import HotelListBox from './HotelListBox/HotelListBox';
 const SearchHotels = ({ props, searchHotels }) => {
 
     // console.log("my hotel", searchHotels)

@@ -49,7 +49,7 @@ const FAQ = () => {
                     <div  className="collapse  collapse-arrow bg-[#EAFBFB] rounded-md shadow px-5 my-2">
                         <input type="radio" name="my-accordion-2" />
                         <div className="collapse-title p-0 py-4 text-[#204F5E]  font-semibold">
-                            {"How do I book my room on Fare.com.bd?"}
+                            {"How do I book my room on FARE?"}
                         </div>
                         <div className="collapse-content text-sm text-[]">
                             <span className="font-semibold text-base mb-2">Please follow the below steps</span>
@@ -73,25 +73,25 @@ const FAQ = () => {
                         <div className="collapse-content text-sm text-[]">
                             <ul className="list-disc">
                                 <li>A good travel agent is a travel expert who understands everything associated with planning and booking the perfect trip.</li>
-                                <li>There are many reasons to book your trip with Fare.com.bd</li>
+                                <li>There are many reasons to book your trip with FARE</li>
                                 <li>The fully hassle-free booking and budget-friendly price, so that the customers can enjoy the travel very well.</li>
-                                <li>Fare.com.bd works day & night to make it more user-friendly for our valuable customers.</li>
+                                <li>FARE works day & night to make it more user-friendly for our valuable customers.</li>
                             </ul>
                         </div>
                     </div>
                     <div className="collapse  collapse-arrow bg-[#EAFBFB] rounded-md shadow px-5 my-2">
                         <input type="radio" name="my-accordion-2" />
                         <div className="collapse-title p-0 py-4 text-[#204F5E]  font-semibold">
-                            {"Why should I book my trip with Fare.com.bd?"}
+                            {"Why should I book my trip with FARE?"}
                         </div>
                         <div className="collapse-content text-sm text-[]">
-                            <p>{"Convenience, price comparison, and the ability to book multiple travel services in one place are some of the advantages. Fare.com.bd may also offer exclusive deals and discounts."}</p>
+                            <p>{"Convenience, price comparison, and the ability to book multiple travel services in one place are some of the advantages. FARE may also offer exclusive deals and discounts."}</p>
                         </div>
                     </div>
                     <div className="collapse  collapse-arrow bg-[#EAFBFB] rounded-md shadow px-5 my-2">
                         <input type="radio" name="my-accordion-2" />
                         <div className="collapse-title p-0 py-4 text-[#204F5E]  font-semibold">
-                            {"When can I book my trip with Fare.com.bd?"}
+                            {"When can I book my trip with FARE?"}
                         </div>
                         <div className="collapse-content text-sm text-[]">
                             <p>{"You can book your trip with us at any time. We are available to help you plan your next adventure, and we offer a wide range of services, including flight, hotel bookings, and car rental services."}</p>

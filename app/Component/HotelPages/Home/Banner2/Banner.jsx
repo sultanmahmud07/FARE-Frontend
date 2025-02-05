@@ -21,7 +21,7 @@ const Banner2 = () => {
             <div className="main_container">
                 <div className="flex items-center justify-center flex-col gap-4 py-20">
                     <h1 className="text-xl md:text-3xl w-full md:w-3/4 text-center">
-                    Best Online Hotel Booking in Bangladesh | Fare.com.bd
+                    Best Online Hotel Booking in Bangladesh | FARE
 
                     </h1>
                     <p className="text-sm md:text-base w-full text-black text-center">
