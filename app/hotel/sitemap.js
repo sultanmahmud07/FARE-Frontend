@@ -15,10 +15,10 @@ export default async function sitemap({ id }) {
   const end = start + 50000
 
   const hotels = await getHotelForSitemap()
-
+// console.log(hotels)
   return hotels.map((hotel) => ({
-    url: `https://www.fare.com.bd/hotel/${hotel.slag}`,
-    lastModified: new Date(hotel.createdAt).toISOString(),
+    url: `https://www.fare.com.bd/hotel/${hotel?.slag}`,
+    lastModified: new Date(hotel?.createdAt).toISOString(),
     changeFrequency: 'weekly',
     priority: 0.8,
   }))
