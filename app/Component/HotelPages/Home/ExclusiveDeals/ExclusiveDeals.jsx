@@ -96,10 +96,14 @@ const ExclusiveDeals = async () => {
                     </div>
                     <div className='md:hidden grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-5 pt-6'>
                         {
-                            exclusiveDeals?.map(deals => <Card
-                                key={deals._id}
-                                deals={deals}
-                            ></Card>)
+                            exclusiveDeals?.map((deals, i) => {
+                                return (
+                                    <Card
+                                        key={i}
+                                        deals={deals}
+                                    ></Card>
+                                )
+                            })
                         }
                     </div>
                     <ExclusiveDealsSlider data={exclusiveDeals}></ExclusiveDealsSlider>

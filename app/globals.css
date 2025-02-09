@@ -242,6 +242,14 @@ outline: none !important;
     transition: background-image 2s ease; 
   }
   /* BAnner section css ==================== */
+  #Blog_banner{
+    background-image:  url(../public/assets/blogs/blog-banner-bg.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    height: 35vh;
+    transition: background-image 2s ease; 
+  }
   #footer{
     background-image:  url(../public/assets/footer-img/footer-bg.png);
     background-repeat: no-repeat;
