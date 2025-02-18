@@ -206,7 +206,10 @@ const Footer = () => {
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaSquareXTwitter /></span>
                             <span className='flex items-center justify-center bg-primary text-white h-8 w-8 text-lg rounded-full font-bold shadow'><FaYoutube /></span>
                         </div>
-                        <p className='text-xs text-center text-white mt-4'> © Copyright 2024 - FARE. All Rights Reserved.</p>
+                        <p className='text-xs text-center text-white mt-4'>
+  © Copyright {new Date().getFullYear()} - FARE. All Rights Reserved.
+</p>
+
                     </div>
                     <div className="md:flex justify-end w-full md:w-1/2">
                         <Image
