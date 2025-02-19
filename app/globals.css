@@ -490,67 +490,6 @@ outline: none !important;
   border-bottom: 2px solid #23BCEC;
 }
 
-.all-review-number {
-  width: 20px;
-  height: 20px;
-  background: #23BCEC;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-}
-
-.review-reserv {
-  box-shadow: 0 0 5px gray;
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 10px;
-}
-
-.review-title {
-  margin-bottom: 10px;
-}
-
-.review-btn {
-  background: #23BCEC;
-  padding: 5px 20px;
-  color: white;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-}
-.popupwindow{
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-.popup-overlay{
-  background-color: white;
-  padding: 20px;
-  box-shadow: 10px 10px 10px gray;
-}
-.popup-header{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.star-row{
-  display: flex;
-  justify-content: center;
-}
-.popup-header h2{
-  font-size: 20px;
-}
-.submit-btn{
-  border:1px solid #23BCEC;
-  padding: 5px 20px;
-  color: white;
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-}
 .common-title-css{
   font-size: 25px;
 }

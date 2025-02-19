@@ -7,8 +7,9 @@ import { useEffect, useState } from "react";
 import Spinner from "@/app/Component/Shared/Spinner";
 import { BASEURL } from "@/Constant";
 import axios from "axios";
+import ReviewPopup from "../ReviewPopup";
 
-const RecentReview = ({ reviewData: reviewDataDemo }) => {
+const RecentReview = () => {
     const [userId, setUserId] = useState(
         () => {
             if (typeof window !== 'undefined') {
@@ -19,11 +20,13 @@ const RecentReview = ({ reviewData: reviewDataDemo }) => {
     );
     const [isLoading, setIsLoading] = useState(true)
     const [reviewData, setReviewData] = useState([]);
+
+    const [isPopupOpen, setIsPopupOpen] = useState(false);
     // User profile data load here =======================
     const fetchReviewData = async () => {
         setIsLoading(true)
         try {
-            const response = await axios.get(`${BASEURL}/user/my-transaction/${userId}`,
+            const response = await axios.get(`${BASEURL}/user/my-pending-reviews/${userId}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -40,37 +43,57 @@ const RecentReview = ({ reviewData: reviewDataDemo }) => {
             setIsLoading(false)
         }
     };
+    const openPopup = () => {
+        setIsPopupOpen(true);
+    };
+    const closePopup = () => {
+        setIsPopupOpen(false);
+    };
     useEffect(() => {
         if (userId) {
             fetchReviewData()
         }
-    }, [userId]);
+    }, [userId,]);
     if (isLoading) {
         return (<Spinner></Spinner>)
     }
+    // console.log(reviewData)
     return (
-        <div>
+        <div className="flex flex-col gap-3 md:gap-5">
             {
-                // reviewDataDemo.map((item, index) => (
-                //     <div className='review-reserv'>
-                //         <h5 className='review-title'>Booking on {item.date}</h5>
-                //         <div className='flex items-center justify-between'>
-                //             <div>
-                //                 <Image src={item.images} width={75} height={75} className='rounded'
-                //                     alt='review-image' />
-                //             </div>
-                //             <div>
-                //                 <h5>{item.hotelName}</h5>
-                //                 <p className='flex items-center'><span
-                //                     className='me-2'><IoLocationOutline /></span>{item.address}</p>
-                //             </div>
-                //             <div className='me-10' >
-                //                 <button className='review-btn'>Review</button>
-                //             </div>
-                //         </div>
-                //     </div>
-                // ))
-                <h3 className='text-center text-gray-400 mt-4 py-24'>No Review available</h3>
+                reviewData?.length > 0 ?
+                    reviewData.map((item, index) => {
+                        const formatDate = (dateString) => {
+                            if (!dateString) return "";
+                            const date = new Date(dateString);
+                            return `Booking on ${date.getDate()} ${date.toLocaleString('en-US', { month: 'short' })} ${date.getFullYear()}`;
+                          };
+                          
+                        return(
+                            <div key={index} className='p-2 rounded px-5 md:pl-10 shadow md:shadow-lg'>
+                            <h5 className="text-sm font-normal">{formatDate(item?.createdAt)}</h5>
+                            <div className='flex items-center justify-between text-sm'>
+                                <div className="flex items-center justify-start gap-2 md:gap-4">
+                                    <div className=" w-20 h-20">
+                                        <Image src={item?.hotelLogoFile} width={100} height={100} className='rounded w-full object-cover'
+                                            alt='Hotel-image' />
+                                    </div>
+                                    <div>
+                                        <h5 className="text-lg">{item.hotelName}</h5>
+                                        <p className='flex items-center'><span
+                                            className='me-2'><IoLocationOutline /></span>{item.hotelAddress}</p>
+                                    </div>
+                                </div>
+                                <div className='me-10' >
+                                    <button onClick={() => openPopup()} className='bg-primary rounded text-white p-2 px-7'>Review</button>
+                                </div>
+                            </div>
+                            {isPopupOpen && <ReviewPopup refetch={fetchReviewData} roomData={item} onClose={closePopup} />}
+                        </div>
+                        )
+                    })
+                    :
+                    <h3 className='text-center text-gray-400 mt-4 py-24'>No Review available</h3>
             }
         </div>
     )

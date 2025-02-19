@@ -1,92 +1,105 @@
-
-import {IoLocationOutline} from "react-icons/io5";
-import {SlDislike, SlLike} from "react-icons/sl";
-import { FaRegEdit } from "react-icons/fa";
+import { IoLocationOutline } from "react-icons/io5";
+import { SlDislike, SlLike } from "react-icons/sl";
+import { FaRegEdit, FaStar } from "react-icons/fa";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Image from "next/image";
 import { BASEURL } from "@/Constant";
 import Spinner from "@/app/Component/Shared/Spinner";
 
-const ReviewHistory = ({historyData}) => {
-    const [userId, setUserId] = useState(
-        () => {
-            if (typeof window !== 'undefined') {
-                const userIdFromLocalStorage = localStorage.getItem('user_id');
-                return userIdFromLocalStorage
-            }
+const ReviewHistory = () => {
+    const [userId, setUserId] = useState(() => {
+        if (typeof window !== 'undefined') {
+            return localStorage.getItem('user_id');
         }
-    );
-    const [isLoading, setIsLoading] = useState(true)
+    });
+
+    const [isLoading, setIsLoading] = useState(true);
     const [reviewData, setReviewData] = useState([]);
-    // User profile data load here =======================
+
     const fetchReviewData = async () => {
-        setIsLoading(true)
+        setIsLoading(true);
         try {
-            const response = await axios.get(`${BASEURL}/user/my-transaction/${userId}`,
-                {
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization: localStorage.getItem("token")
-                    }
+            const response = await axios.get(`${BASEURL}/user/my-review/${userId}`, {
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: localStorage.getItem("token")
                 }
-            );
-            // console.log(response)
+            });
             setReviewData(response?.data?.data);
-            setIsLoading(false)
         } catch (error) {
             console.error('Error fetching data:', error);
-            setIsLoading(false)
+        } finally {
+            setIsLoading(false);
         }
     };
+
     useEffect(() => {
         if (userId) {
-            fetchReviewData()
+            fetchReviewData();
         }
     }, [userId]);
+
     if (isLoading) {
-        return (<Spinner></Spinner>)
+        return <Spinner />;
     }
-  return (
-    <div>
-        {
-            //    historyData.map((item, index) => (
-            //     <div className='review-reserv'>
-            //         <h5 className='review-title  mt-2'>Booking on {item.date}</h5>
-            //         <div className='flex items-center'>
-            //             <div className='me-5'>
-            //                 <Image src={item.images} width={75} height={75} className='rounded'
-            //                        alt='review-image'/>
-            //             </div>
-            //             <div>
-            //                 <h5>{item.hotelName}</h5>
-            //                 <p className='flex items-center'><span
-            //                     className='me-2'><IoLocationOutline/></span>{item.address}</p>
-            //             </div>
 
-            //         </div>
-            //         <div className='mt-10'>
-            //             <div className='flex items-center justify-between'>
-            //                 <p> Rating {item.rating}</p>
-            //                 <div className='flex items-center'>
-            //                     <div className='flex items-center'>
-            //                         <SlLike className='me-4'/>
-            //                         <SlDislike className='me-4'/>
-            //                     </div>
-            //                     <button className='review-btn'><span className='me-2'><FaRegEdit /></span>Edit</button>
-            //                 </div>
-            //             </div>
-            //             <div className='my-5'>
-            //                 <p className='text-justify'>{item.dec}</p>
-            //             </div>
-            //         </div>
-            //     </div>
-            // ))
-            <h3 className='text-center text-gray-400 mt-4 py-24'>No Review available</h3>
-        }
-    </div>
-  )
-}
+    const formatDate = (dateString) => {
+        if (!dateString) return "";
+        const date = new Date(dateString);
+        return `Booking on ${date.getDate()} ${date.toLocaleString('en-US', { month: 'short' })} ${date.getFullYear()}`;
+    };
 
-export default ReviewHistory
+    return (
+        <div className="flex flex-col gap-3 md:gap-5">
+            {reviewData?.length > 0 ? (
+                reviewData.map((item, index) => (
+                    <div key={index} className="p-5 md:px-8 shadow-md rounded border">
+                        <h5 className="text-sm font-normal my-2">{formatDate(item?.createdAt)}</h5>
+                        <div className="flex items-center text-sm">
+                            <div className="w-20 h-20">
+                                <Image src={item?.hotelLogo} width={100} height={100} className="rounded w-full object-cover" alt="Hotel-image" />
+                            </div>
+                            <div>
+                                <h5 className="text-lg">{item?.hotelName}</h5>
+                                <p className="flex items-center">
+                                    <span className="me-2"><IoLocationOutline /></span>{item.hotelAddress}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div className="mt-10">
+                            <div className="flex items-center justify-between">
+                            <div className="flex">
+                                        {/* Display stars based on the rating */}
+                                        {[1, 2, 3, 4, 5].map((star) => (
+                                            <FaStar
+                                                key={star}
+                                                className={star <= item.ratting ? "text-yellow-500" : "text-gray-300"}
+                                            />
+                                        ))}
+                                    </div>
+                                <div className="flex items-center gap-5">
+                                  
+                                    <div className="flex items-center gap-6">
+                                        <SlLike className="me-4" />
+                                        <SlDislike className="me-4" />
+                                    </div>
+                                    <button className="review-btn flex items-center gap-2 bg-primary p-2 px-7 rounded shadow text-white"><span className="me-2"><FaRegEdit /></span>Edit</button>
+                                </div>
+                            </div>
+                            <div className="my-5">
+                                <p className="text-sm">{item.texts}</p>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            ) : (
+                <h3 className="text-center text-gray-400 mt-4 py-24">No Review available</h3>
+            )}
+        </div>
+    );
+};
+
+export default ReviewHistory;
