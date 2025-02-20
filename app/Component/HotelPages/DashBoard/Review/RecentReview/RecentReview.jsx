@@ -72,8 +72,8 @@ const RecentReview = () => {
                         return(
                             <div key={index} className='p-2 rounded px-5 md:pl-10 shadow md:shadow-lg'>
                             <h5 className="text-sm font-normal my-2">{formatDate(item?.createdAt)}</h5>
-                            <div className='flex items-center justify-between text-sm'>
-                                <div className="flex items-center justify-start gap-2 md:gap-4">
+                            <div className='flex flex-col md:flex-row md:items-center justify-between text-sm'>
+                                <div className="flex flex-col md:flex-row md:items-center justify-start gap-2 md:gap-4">
                                     <div className=" w-20 h-20">
                                         <Image src={item?.hotelLogoFile} width={100} height={100} className='rounded w-full object-cover'
                                             alt='Hotel-image' />
@@ -84,7 +84,7 @@ const RecentReview = () => {
                                             className='me-2'><IoLocationOutline /></span>{item.hotelAddress}</p>
                                     </div>
                                 </div>
-                                <div className='me-10' >
+                                <div className='md:me-10 py-2' >
                                     <button onClick={() => openPopup()} className='bg-primary rounded text-white p-2 px-7'>Review</button>
                                 </div>
                             </div>

@@ -40,8 +40,8 @@ const GuestReviewShow = ({reviews}) => {
                                                        <span className='text-[#333333]'>{formatDate(review?.createdAt)}</span>
                                                        </div>
                                                        <div className="right_s flex flex-col items-end gap-2">
-                                                       <p className='bg-[#EFEFEF] rounded px-2'>Stayed {review?.days} night in Aug 2023</p>
-                                                       <Rating rating={review?.rating || 4}></Rating>
+                                                       <p className='bg-[#EFEFEF] rounded px-2'>Stayed {review?.days} night in ({review?.checkIn})</p>
+                                                       <Rating rating={review?.ratting || 4}></Rating>
                                                        {/* <p className='bg-[#C9C9C9] text-[#000000] p-1 px-2 rounded-lg text-end'>Good</p> */}
                                                        </div>
                                                     </div>

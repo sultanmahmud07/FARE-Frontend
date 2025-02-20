@@ -57,7 +57,7 @@ const ReviewHistory = () => {
                 reviewData.map((item, index) => (
                     <div key={index} className="p-5 md:px-8 shadow-md rounded border">
                         <h5 className="text-sm font-normal my-2">{formatDate(item?.createdAt)}</h5>
-                        <div className="flex items-center gap-3 text-sm">
+                        <div className="flex flex-col md:flex-row md:items-center gap-3 text-sm">
                             <div className="w-20 h-20">
                                 <Image src={item?.hotelLogo} width={100} height={100} className="rounded w-full object-cover" alt="Hotel-image" />
                             </div>
@@ -69,7 +69,7 @@ const ReviewHistory = () => {
                             </div>
                         </div>
 
-                        <div className="mt-10">
+                        <div className="mt-4 md:mt-10">
                             <div className="flex items-center justify-between">
                             <div className="flex">
                                         {/* Display stars based on the rating */}
@@ -80,13 +80,12 @@ const ReviewHistory = () => {
                                             />
                                         ))}
                                     </div>
-                                <div className="flex items-center gap-5">
-                                  
-                                    <div className="flex items-center gap-6">
-                                        <SlLike className="me-4" />
-                                        <SlDislike className="me-4" />
+                                <div className="flex items-center gap-2 md:gap-5">
+                                  <div className="flex items-center gap-3 md:gap-5">
+                                        <SlLike className="" />
+                                        <SlDislike className="" />
                                     </div>
-                                    <button className="review-btn flex items-center gap-2 bg-primary p-2 px-7 rounded shadow text-white"><span className="me-2"><FaRegEdit /></span>Edit</button>
+                                    <button className="review-btn flex items-center gap-2 bg-primary p-2 px-3 md:px-7 text-sm rounded shadow text-white"><span className=""><FaRegEdit /></span>Edit</button>
                                 </div>
                             </div>
                             <div className="my-5">
