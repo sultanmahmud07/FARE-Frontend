@@ -52,9 +52,9 @@ const ReviewPopup = ({ onClose, roomData, refetch }) => {
 
     return (
         <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50">
-            <div className="bg-white rounded-lg p-6 shadow-lg w-96">
+            <div className="bg-white rounded-lg p-6 shadow-lg w-96 md:w-1/3">
                 <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-lg font-bold">SUBMIT A REVIEW</h2>
+                    <h2 className="text-lg font-semibold text-center">SUBMIT A REVIEW</h2>
                     <button onClick={onClose} className="text-gray-500 hover:text-gray-800">
                         <FaTimes />
                     </button>

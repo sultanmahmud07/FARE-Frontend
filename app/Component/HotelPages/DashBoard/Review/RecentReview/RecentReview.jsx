@@ -71,7 +71,7 @@ const RecentReview = () => {
                           
                         return(
                             <div key={index} className='p-2 rounded px-5 md:pl-10 shadow md:shadow-lg'>
-                            <h5 className="text-sm font-normal">{formatDate(item?.createdAt)}</h5>
+                            <h5 className="text-sm font-normal my-2">{formatDate(item?.createdAt)}</h5>
                             <div className='flex items-center justify-between text-sm'>
                                 <div className="flex items-center justify-start gap-2 md:gap-4">
                                     <div className=" w-20 h-20">

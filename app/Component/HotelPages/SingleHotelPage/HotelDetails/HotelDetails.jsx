@@ -18,7 +18,7 @@ const HotelDetails = ({ singleHotelData }) => {
   // console.log(singleHotelData.data.logo)
   const fetchReviewData = async () => {
     try {
-      const response = await axios.get(`${BASEURL}/user/hotel-review/${_id}`,
+      const response = await axios.get(`${BASEURL}/user/hotel-review/${hotelId}`,
         {
           headers: {
             Accept: 'application/json',
@@ -38,7 +38,7 @@ const HotelDetails = ({ singleHotelData }) => {
       fetchReviewData()
     }
   }, [_id]);
-  // console.log(singleHotelData?.data?.locationSRC)
+  // console.log(reviews)
   const mapLocation = singleHotelData?.data?.locationSRC;
   return (
     <div id="hotel_details" className="grid grid-cols-1 md:gap-16 md:grid-cols-6 mt-5 md:mt-10">
@@ -52,7 +52,7 @@ const HotelDetails = ({ singleHotelData }) => {
               <spna className='text-xs font-semibold capitalize text-[#5A8695] '>({reviews?.length} Reviews)</spna>
             </div>
             {/* <p className="text-xs font-semibold text-primary">SEE ALL GUEST REVIEW</p> */}
-            <GuestReviewShow></GuestReviewShow>
+            <GuestReviewShow reviews={reviews}></GuestReviewShow>
             <span className="text-xs font-semibold capitalize text-[#53624E]">{facilities?.slice(0, 4)?.map((item, i) => <span key={i}>{item?.facility_item}/</span>)}</span>
           </div>
           <div className="hotel_logo flex justify-center">

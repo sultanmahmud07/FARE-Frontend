@@ -57,7 +57,7 @@ const ReviewHistory = () => {
                 reviewData.map((item, index) => (
                     <div key={index} className="p-5 md:px-8 shadow-md rounded border">
                         <h5 className="text-sm font-normal my-2">{formatDate(item?.createdAt)}</h5>
-                        <div className="flex items-center text-sm">
+                        <div className="flex items-center gap-3 text-sm">
                             <div className="w-20 h-20">
                                 <Image src={item?.hotelLogo} width={100} height={100} className="rounded w-full object-cover" alt="Hotel-image" />
                             </div>
