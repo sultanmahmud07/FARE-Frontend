@@ -26,9 +26,20 @@ export const metadata = {
 
 
 export default function RootLayout({ children }) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Online travel agency',
+    name: "FARE",
+    image: "https://www.fare.com.bd/assets/logo/logo.png",
+    description: "Book hotels online with Fare, Bangladesh's trusted hotel booking platform. Explore the best deals on accommodations in Dhaka, Cox Bazar, Sylhet, and more.",
+  }
   return (
     <html lang="en">
       <GoogleTagManager gtmId="G-GTPF730R5W" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <body style={{ position: "relative" }} className={inter.className}>
         <Toaster position="top-center" />
         <ThemeProvider>
