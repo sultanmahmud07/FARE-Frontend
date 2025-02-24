@@ -30,7 +30,7 @@ const GuestReviewShow = ({reviews}) => {
                                         return (
                                             <div key={i} className="flex gap-2 border-b p-2 shadow-sm">
                                                     <div className="review_image w-16 h-16 ">
-                                                        <Image src={review?.image || profileImg} width={100} height={100} className='rounded-full w-full'
+                                                        <Image src={review?.image || profileImg} width={100} height={100} className='object-cover rounded-full w-full'
                                                             alt='user-profile' />
                                                     </div>
                                                 <div className="review_content text-sm w-full">

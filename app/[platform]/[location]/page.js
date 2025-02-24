@@ -1,5 +1,13 @@
-import React from 'react'
 import SearchHotelsForGoogle from '@/app/Component/HotelPages/SearchHotelsForGoogle/SearchHotelsForGoogle';
+
+export async function generateMetadata({ params }) {
+  const slag = (await params).slag
+  
+  return {
+    title: `THE 10 BEST Hotels in Dhaka - FARE`,
+    description: ``
+  }
+}
 
 const page = async ({searchParams}) => {
   // const searchHotels = await getSearchHotels(searchParams)

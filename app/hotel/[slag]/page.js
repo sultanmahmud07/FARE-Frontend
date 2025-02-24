@@ -11,8 +11,7 @@ export async function generateMetadata({ params }, parent) {
   
   return {
     title: `${hotel?.data?.name} | FARE`,
-    description: hotel?.data?.description,
-    // url: `https://www.fare.com.bd/hotel/${hotel?.data?.slag}`
+    description: hotel?.data?.description
   }
 }
 
@@ -37,6 +36,7 @@ export default async function page({searchParams, params}) {
       addressCountry: singleHotelData?.data?.address?.country || "BD",
     },
   }
+  
   return (
     <div className="pt-14">
        <script
