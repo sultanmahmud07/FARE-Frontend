@@ -1,4 +1,3 @@
-import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/app/Component/Shared/Navbar/Navbar";
 import Footer from "./Component/Shared/Footer/Footer";
@@ -6,7 +5,7 @@ import AuthProvider from "@/Context/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import ThemeProvider from "@/Context/ThemProvider";
 import { GoogleTagManager } from '@next/third-parties/google'
-const inter = Inter({ subsets: ["latin"] });
+import Head from "next/head";
 
 export const metadata = {
   title: "Best Online Hotel Booking in Bangladesh | FARE",
@@ -36,11 +35,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <GoogleTagManager gtmId="G-GTPF730R5W" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <body style={{ position: "relative" }} className={inter.className}>
+      <Head>
+        <script
+         type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </Head>
+      <body style={{ position: "relative" }}>
         <Toaster position="top-center" />
         <ThemeProvider>
           <AuthProvider>
