@@ -1,8 +1,10 @@
-"use client"
+// "use client"
 import CheckAvailibilityBox from '@/app/Component/Shared/CheckAvailibilityBox/CheckAvailibilityBox'
 import HotelListBox from './HotelListBox/HotelListBox';
-const SearchHotels = ({ props, searchHotels }) => {
+import getSearchHotels from '@/app/lib/getSearchHotels';
 
+const SearchHotels  = async ({ searchParams, }) => {
+ const searchHotels = await getSearchHotels(searchParams)
     // console.log("my hotel", searchHotels)
     return (
         <div id='search_hotel' className='pt-10 md:pt-20'>
